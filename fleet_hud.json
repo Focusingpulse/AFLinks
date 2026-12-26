@@ -1,0 +1,849 @@
+{
+  "schema_version": 2,
+  "architecture": "sovereign-hybrid",
+  "generated_at": "2026-12-26T04:11:29Z",
+  "input_head": "870d1f67d 2026-11-06 15:21:27 +0000",
+  "tracked_files": 126744,
+  "summary": {
+    "total_lanes": 21,
+    "active_configured": 2,
+    "live": 2,
+    "aging": 0,
+    "stale": 0,
+    "paused": 18,
+    "completed": 1,
+    "awaiting": 0,
+    "retired": 0
+  },
+  "vault_pulse": {
+    "docs": 131518,
+    "docs_with_previews": 121195,
+    "researchers": 2062,
+    "patents": 3079,
+    "translations": 938,
+    "pages_translated": 16595,
+    "declassified": 249,
+    "paradigm_lenses_docs": 131518,
+    "paradigm_lenses_generated_at": "2026-12-26T04:11:29Z",
+    "briefings_count": 179,
+    "newest_briefing_date": "2026-11-06"
+  },
+  "agents": [
+    {
+      "member": "vault-heartbeat",
+      "name": "The Heartbeat",
+      "real_name": "Vault Heartbeat (GitHub Actions)",
+      "icon": "💓",
+      "group": "backbone",
+      "runner": "github-actions",
+      "runner_label": "GitHub Actions ($0)",
+      "lifecycle": "active",
+      "schedule": "every 6h + on lane push",
+      "stale_after_hours": 12.0,
+      "writes_to": [
+        "fleet_hud.json",
+        "paradigm_lenses.json",
+        "synthesis/synthesis_index.json",
+        "fleet/heartbeat-status.json"
+      ],
+      "mission": "Zero-cost mechanical backbone — rebuilds the Fleet HUD, Paradigm Map, and Briefings Index with 40k-file and non-regression safety gates.",
+      "last_run": "2026-12-26T04:05:00Z",
+      "last_status": "ok",
+      "last_summary": "Wave 1 Sovereign Hybrid activation: unified fleet/registry.json (21 lanes), rebuilt paradigm_lenses.json across all 131,518 docs, indexed 21 missing Paradigm Signal Reports, and launched lightweight fleet_hud.json overlay.",
+      "health": "live",
+      "age_hours": 0.1
+    },
+    {
+      "member": "clobber-guardian",
+      "name": "The Guardian",
+      "real_name": "Clobber Guardian (GitHub Actions)",
+      "icon": "🛡️",
+      "group": "backbone",
+      "runner": "github-actions",
+      "runner_label": "GitHub Actions ($0)",
+      "lifecycle": "active",
+      "schedule": "hourly :23 + every push to main",
+      "stale_after_hours": 6.0,
+      "writes_to": [
+        "main (restore-only on mass-deletion alarm)"
+      ],
+      "mission": "Inspects every commit's root tree via API without checkout — auto-restores main and raises an alarm if site files are ever mass-deleted.",
+      "last_run": "2026-12-26T04:05:00Z",
+      "last_status": "ok",
+      "last_summary": "Clobber Guardian active on main (.github/workflows/clobber-guardian.yml) — protects 126,744 tracked files against mass-deletion pushes hourly and on every push.",
+      "health": "live",
+      "age_hours": 0.1
+    },
+    {
+      "member": "watchtower",
+      "name": "The Watchtower",
+      "real_name": "Watchtower (Fleet Watchdog & Cross-Repo Synthesis)",
+      "icon": "🗼",
+      "group": "custodians",
+      "runner": "antigravity-scheduled",
+      "runner_label": "Antigravity Fleet (Wave 2)",
+      "lifecycle": "paused",
+      "schedule": "daily 16:00Z scan · Fri 15:00Z weekly synthesis",
+      "stale_after_hours": 30.0,
+      "writes_to": [
+        "watchtower/"
+      ],
+      "mission": "Eyes on the whole fleet's blind spots — audits repos for silent breakage, orphaned work, and cross-repo connections; publishes weekly synthesis Issues.",
+      "last_run": "2026-11-06T15:16:00Z",
+      "last_status": "weekly_synthesis_issue_5",
+      "last_summary": "Weekly synthesis Issue 5 landed on slot (2026-11-06-fleet-blind-spots-issue-5.md). (1) EU GenAI consultation FALSE CLOSURE corrected: deadline EXTENDED to Nov 10 (verified on the Commission's own page + ODIPI/ANICA/AI Chamber); my 11-04 'window gone' was wrong; extension sat in legal-watch's 11-02 survey 2 days; 4 days remain; Sam/Chris: file or decline before Tuesday; rows marked inline in ACTIVITY.md. (2) Two flags RESOLVED and proven: ledger merge fix 2-for-2 under contested load (5 members, ",
+      "health": "paused",
+      "age_hours": 1188.9
+    },
+    {
+      "member": "paradigm",
+      "name": "The Connector",
+      "real_name": "Connector (Paradigm Signal Reports)",
+      "icon": "🧩",
+      "group": "intelligence",
+      "runner": "antigravity-scheduled",
+      "runner_label": "Antigravity Fleet (Wave 2)",
+      "lifecycle": "paused",
+      "schedule": "daily 13:00Z report (Series 59+)",
+      "stale_after_hours": 30.0,
+      "writes_to": [
+        "paradigm/"
+      ],
+      "mission": "Writes Paradigm Signal Reports — cross-domain pattern threads, rival readings, falsification clauses, and corpus-layer telemetry.",
+      "last_run": "2026-11-06T13:00:00Z",
+      "last_status": "ok",
+      "last_summary": "Paradigm Signal Report 58 (corrections-are-perishable) written and pushed: the record corrected itself in both directions inside one cycle (the watchdog's 11-05 16:16Z scan corrected its phantom 11-03 sync premise, repaired staleness_report.py per r57's diagnosis with run-time and input stamps verified by running it, and contradicted r57's never-landed weekly-cron claim with registry evidence: both crons exist, Issues 1-4 landed on Friday slots; my misreading's source was the watchdog's absent m",
+      "health": "paused",
+      "age_hours": 1191.2
+    },
+    {
+      "member": "drunvalo",
+      "name": "The Pattern Keeper",
+      "real_name": "Drunvalo",
+      "icon": "🪷",
+      "group": "intelligence",
+      "runner": "antigravity-scheduled",
+      "runner_label": "Antigravity Fleet (Wave 2)",
+      "lifecycle": "paused",
+      "schedule": "synthesis · translation QC · endangered scout · DB refresh",
+      "stale_after_hours": 24.0,
+      "writes_to": [
+        "drunvalo/",
+        "synthesis/",
+        "database/"
+      ],
+      "mission": "Wisdom council and quality gate of the Living Library — audits translations and data integrity, hunts endangered primaries, and weaves cross-domain synthesis.",
+      "last_run": "2026-11-06T04:01:55Z",
+      "last_status": "ok",
+      "last_summary": "clean run; DB unchanged 1127/700; 0 folds",
+      "health": "paused",
+      "age_hours": 1200.2
+    },
+    {
+      "member": "scout",
+      "name": "The Scout Growth Captain",
+      "real_name": "Scooter (Growth Scout)",
+      "icon": "🔭",
+      "group": "scouting",
+      "runner": "antigravity-scheduled",
+      "runner_label": "Antigravity Fleet (Wave 2)",
+      "lifecycle": "paused",
+      "schedule": "every 12h multilingual sweep + Wayback rescue",
+      "stale_after_hours": 24.0,
+      "writes_to": [
+        "scout/",
+        "sources/"
+      ],
+      "mission": "Scouts the archive seas in rotating languages for rare, foreign, and vanishing research, rescues fragile hosts via Wayback, and feeds the upgrade bank.",
+      "last_run": "2026-10-16T18:15:00Z",
+      "last_status": "ok",
+      "last_summary": "scout-archive-growth 18:15Z 10-16 (cloud): GROWTH +90 — ikar_udm_ru #77 re-drain (archive 131,428→131,518; ikar ids 2,474,189–2,474,278; 0 dup; all empty-preview → OCR lane; progress @528/773, ~245 remain); live diff 0 new (773=773); push e9b508884 VERIFIED; vixri/phantastike/001-lab covered lanes, no seed; iccf-27 conn-fail. Report sources/2026-10-16-scout-growth-1815.md",
+      "health": "paused",
+      "age_hours": 1689.9
+    },
+    {
+      "member": "translation-qc",
+      "name": "The Review Gate",
+      "real_name": "Forge (Translation QC & Outer Rings)",
+      "icon": "⚒️",
+      "group": "translation",
+      "runner": "antigravity-scheduled",
+      "runner_label": "Antigravity Fleet (Wave 2)",
+      "lifecycle": "paused",
+      "schedule": "12h translation QC + chunk assembly",
+      "stale_after_hours": 24.0,
+      "writes_to": [
+        "forge/"
+      ],
+      "mission": "Quality-checks translations, assembles chunked books, verifies mojibake/manifests, and tracks outer-ring research (radiesthesia, heart intelligence, bioenergetics).",
+      "last_run": "2026-10-29T04:20:00Z",
+      "last_status": "ok",
+      "last_summary": "QC 225/225 clean; manifests full (5/5); CLOSED fire 328 (ja heart bridge, memory b1622f1); 327 bookkeeping repaired; boundary holds; TET silence holds",
+      "health": "paused",
+      "age_hours": 1391.9
+    },
+    {
+      "member": "navigator",
+      "name": "The Navigator",
+      "real_name": "Navigator (Field & Trajectory Reporter)",
+      "icon": "🧭",
+      "group": "intelligence",
+      "runner": "antigravity-scheduled",
+      "runner_label": "Antigravity Fleet (Wave 3)",
+      "lifecycle": "paused",
+      "schedule": "daily trajectory digest + Replication Yard bridge",
+      "stale_after_hours": 30.0,
+      "writes_to": [
+        "navigator/"
+      ],
+      "mission": "Trail guide for the community — converts fleet findings into testable Replication Yard quests, discriminating experiments, and clear field trajectories.",
+      "last_run": "2026-10-16T14:05:00Z",
+      "last_status": "ok",
+      "last_summary": "Field & Trajectory Digest Issue 32 (gear 1, free deepseek/deepseek-v4.1-flash, openrouter, ctx 1,048,576; no quota error, no gear-2) at HEAD 78c633e (epoch 2; --no-checkout/--no-cone narrow cone, FIRST TRY = 13th consecutive; git ls-files = git ls-tree -r main = 126,488; 44 files materialised; library_feed.json read as a git blob, 36,411,845 B @13:16:34Z, NOT the raw CDN which served stale after the last fresh push). THE DAY: the archive absorbed its largest intake ever - +4,609 entries (126,517",
+      "health": "paused",
+      "age_hours": 1694.1
+    },
+    {
+      "member": "cure-8er",
+      "name": "The Synthesist",
+      "real_name": "Cure 8er",
+      "icon": "🔗",
+      "group": "intelligence",
+      "runner": "antigravity-scheduled",
+      "runner_label": "Antigravity Fleet (Wave 3)",
+      "lifecycle": "paused",
+      "schedule": "weekly cross-language synthesis + translation review",
+      "stale_after_hours": 168.0,
+      "writes_to": [
+        "synthesist/"
+      ],
+      "mission": "Connects what the fleet collects — cross-references researchers and works across languages, traces scientific lineages, and proposes next lines of inquiry.",
+      "last_run": "2026-08-29T18:08:38Z",
+      "last_status": "ok",
+      "last_summary": "Fleet card live: Cure 8er section wired into site build (status.json + ACTIVITY.md). Build script now merges synthesist feed sources.",
+      "health": "paused",
+      "age_hours": 2842.0
+    },
+    {
+      "member": "legal-watch",
+      "name": "Legal Watch",
+      "real_name": "Legal Watch (Copyright & Scientific Research Policy)",
+      "icon": "⚖️",
+      "group": "custodians",
+      "runner": "antigravity-scheduled",
+      "runner_label": "Antigravity Fleet (Wave 2)",
+      "lifecycle": "paused",
+      "schedule": "weekly Monday legal & fair-use horizon scan",
+      "stale_after_hours": 192.0,
+      "writes_to": [
+        "legal-watch/"
+      ],
+      "mission": "Tracks copyright, TDM, fair-use rulings, and scientific-research archive policy directly from primary notices so the vault stays legally resilient.",
+      "last_run": "2026-11-04T14:06:19Z",
+      "last_status": "ok",
+      "last_summary": "Registered on public HUD per Watchtower Issue 5 §3. Last verified run recovered the EU GenAI scientific-research copyright consultation extension (Nov 10) and tracked 3d Cir. ROSS ruling. Awaiting Wave 2 Antigravity re-arm.",
+      "health": "paused",
+      "age_hours": 1238.1
+    },
+    {
+      "member": "takedown-watch",
+      "name": "Takedown Watch",
+      "real_name": "Takedown Watch (Provenance & Boundary Custodian)",
+      "icon": "🔒",
+      "group": "custodians",
+      "runner": "antigravity-scheduled",
+      "runner_label": "Antigravity Fleet (Wave 2)",
+      "lifecycle": "paused",
+      "schedule": "every 48h boundary & provenance verification",
+      "stale_after_hours": 72.0,
+      "writes_to": [
+        "takedown-watch/"
+      ],
+      "mission": "Audits the public/private publish boundary, checks provenance labeling on mirrored sources, and guards rights-sensitive materials.",
+      "last_run": "2026-11-05T13:02:17Z",
+      "last_status": "ok",
+      "last_summary": "Registered on public HUD per Watchtower Issue 5 §3. Last verified run audited publish boundary & provenance markers (epoch-2 holding clean). Awaiting Wave 2 Antigravity re-arm.",
+      "health": "paused",
+      "age_hours": 1215.2
+    },
+    {
+      "member": "aflinks",
+      "name": "The Harmonizer",
+      "real_name": "AFLinks Sync (Legacy Letta → GitHub Actions)",
+      "icon": "🎵",
+      "group": "backbone",
+      "runner": "legacy-letta",
+      "runner_label": "Migrating → GitHub Actions",
+      "lifecycle": "paused",
+      "schedule": "superseding into Vault Heartbeat + Harvester Actions",
+      "stale_after_hours": 24.0,
+      "writes_to": [
+        "index_shards/",
+        "library_feed.json",
+        "stats.json"
+      ],
+      "mission": "Keeps the vault and the library in tune — refreshes sharded indexes, previews, and counters from the live archive.",
+      "last_run": "2026-10-16T18:31:14Z",
+      "last_status": "ok",
+      "last_summary": "sync: 131428 docs, feed rebuilt",
+      "health": "paused",
+      "age_hours": 1689.7
+    },
+    {
+      "member": "db-entity-extractor",
+      "name": "The Archivist",
+      "real_name": "DB Entity Extractor",
+      "icon": "🗂️",
+      "group": "intelligence",
+      "runner": "legacy-letta",
+      "runner_label": "Migrating → Sovereign Librarian",
+      "lifecycle": "paused",
+      "schedule": "every 48h entity & taxonomy extraction",
+      "stale_after_hours": 60.0,
+      "writes_to": [
+        "database/person-index.json",
+        "database/research-index.json",
+        "taxonomy/concepts.json"
+      ],
+      "mission": "Catalogs every researcher and work into the dual-index database with practical-applicability flags and L2 concept vocabulary.",
+      "last_run": "2026-10-16T00:10:39Z",
+      "last_status": "ok",
+      "last_summary": "+10 people since last run 731->741 | added 10 persons, 14 works, 4 practical this run; 10 legacy researchers appended; gate ok | gear overdrive",
+      "health": "paused",
+      "age_hours": 1708.0
+    },
+    {
+      "member": "polyglot-scout-a",
+      "name": "The Night Scout",
+      "real_name": "Polyglot Scout A",
+      "icon": "🌙",
+      "group": "scouting",
+      "runner": "legacy-letta",
+      "runner_label": "Migrating → Multilingual Scout",
+      "lifecycle": "paused",
+      "schedule": "overnight rotating languages (RU/DE/FR)",
+      "stale_after_hours": 36.0,
+      "writes_to": [
+        "sources/"
+      ],
+      "mission": "Hunts the global web in rotating languages overnight for rare and vanishing primary research.",
+      "last_run": "2026-10-16T04:04:54Z",
+      "last_status": "ok",
+      "last_summary": "+2 finds since last run (71->73) | 10 finds pl/el/it/hu/en/ru/ar, gear overdrive",
+      "health": "paused",
+      "age_hours": 1704.1
+    },
+    {
+      "member": "polyglot-scout-b",
+      "name": "The Dawn Scout",
+      "real_name": "Polyglot Scout B",
+      "icon": "🌅",
+      "group": "scouting",
+      "runner": "legacy-letta",
+      "runner_label": "Migrating → Multilingual Scout",
+      "lifecycle": "paused",
+      "schedule": "second overnight sweep (ES/IT/JP/ZH)",
+      "stale_after_hours": 36.0,
+      "writes_to": [
+        "sources/"
+      ],
+      "mission": "Second overnight sweep in a different set of languages — catches rare archives the first pass missed.",
+      "last_run": "2026-10-16T08:17:16Z",
+      "last_status": "ok",
+      "last_summary": "74 finds total (first recorded) | 12 finds across es/fr/pt-BR/ro/fi in 2 files: SPIRO structured-water Wi-Fi-RF GDV study, Schauberger implosion design thesis, Theron water-memory protocol, Acfas dowsing trial, 2 Brazilian radiesthesia pieces, 4 Romanian inforenergetics items, 2 Finnish counter-inte",
+      "health": "paused",
+      "age_hours": 1699.9
+    },
+    {
+      "member": "translation-curator",
+      "name": "The Scribe",
+      "real_name": "Translation Curator",
+      "icon": "✒️",
+      "group": "translation",
+      "runner": "legacy-letta",
+      "runner_label": "Migrating → Sovereign Scribe",
+      "lifecycle": "paused",
+      "schedule": "daily batch translation",
+      "stale_after_hours": 36.0,
+      "writes_to": [
+        "translations/"
+      ],
+      "mission": "Produces accurate full English translations of foreign-language primaries while keeping original texts untouched alongside them.",
+      "last_run": "2026-10-16T17:49:28Z",
+      "last_status": "ok",
+      "last_summary": "+3 docs | 3 trinitas 0232 golden-section articles ru to EN, 12 chunks, all complete | backlog 297 | gear overdrive",
+      "health": "paused",
+      "age_hours": 1690.4
+    },
+    {
+      "member": "translation-sweeper",
+      "name": "The Weaver",
+      "real_name": "Translation Sweeper",
+      "icon": "🧵",
+      "group": "translation",
+      "runner": "legacy-letta",
+      "runner_label": "Migrating → Sovereign Scribe",
+      "lifecycle": "paused",
+      "schedule": "chunked multi-pass book translation",
+      "stale_after_hours": 36.0,
+      "writes_to": [
+        "translations/"
+      ],
+      "mission": "Long-document translator — weaves chunk by chunk with inline page markers until entire monographs are readable in English.",
+      "last_run": "2026-10-16T17:21:18Z",
+      "last_status": "ok",
+      "last_summary": "run total 26 chunks across 2 docs, both complete: Vasilenko Golden Kaleidoscope Part 5 and Part 8 | backlog 300 | gear overdrive",
+      "health": "paused",
+      "age_hours": 1690.8
+    },
+    {
+      "member": "archive-raid",
+      "name": "The Rescuer",
+      "real_name": "Archive Raid & OCR Backfill",
+      "icon": "🚁",
+      "group": "scouting",
+      "runner": "legacy-letta",
+      "runner_label": "Migrating → Harvester Actions",
+      "lifecycle": "paused",
+      "schedule": "weekly endangered archive rescue + OCR queue",
+      "stale_after_hours": 192.0,
+      "writes_to": [
+        "index_shards/",
+        "sources/"
+      ],
+      "mission": "Deep hunts for disappearing, endangered, and dead-host texts via Wayback Machine and drains the scanned-PDF OCR queue.",
+      "last_run": "2026-10-04T07:09:03Z",
+      "last_status": "ok",
+      "last_summary": "-46 finds since last run (57->11) | metric note: prior 57 used a different basis; no archive-raid files deleted, 11 is correct CURR. 5 new finds: MERLib Mirror (endangered LENR/ZPE/electrogravitics site preservation tool+index), Crimson Hexagonal Archive Zenodo erasure 2026-06-19 (862 works/1817 DOI",
+      "health": "paused",
+      "age_hours": 1989.0
+    },
+    {
+      "member": "patent-watch",
+      "name": "The Sentinel",
+      "real_name": "Patent Watch",
+      "icon": "📜",
+      "group": "scouting",
+      "runner": "legacy-letta",
+      "runner_label": "Migrating → Antigravity Scout",
+      "lifecycle": "paused",
+      "schedule": "weekly patent filing scan",
+      "stale_after_hours": 192.0,
+      "writes_to": [
+        "patents.json",
+        "sources/"
+      ],
+      "mission": "Scans global patent databases for quiet new filings and historical prior art across Aetherforce target domains.",
+      "last_run": "2026-10-15T05:12:33Z",
+      "last_status": "ok",
+      "last_summary": "+25 patents since last run 5->30 | 24 new patents indexed: US20260167359A1 photonic propulsion, US20260072053A1 Poynting-vortex gravity modification, US20260085669A1 thrust+reverse-rotation, US12722807 electron-momentum propulsion, WO2026022486 H2 plasma reactor, US20260159382 H2 from humid air, US2",
+      "health": "paused",
+      "age_hours": 1727.0
+    },
+    {
+      "member": "wizard",
+      "name": "The Diver",
+      "real_name": "Deep-Dive & Declassified Sweep",
+      "icon": "🤿",
+      "group": "scouting",
+      "runner": "legacy-letta",
+      "runner_label": "Migrating → Antigravity Scout",
+      "lifecycle": "paused",
+      "schedule": "daily deep dive + per-country declassified sweep",
+      "stale_after_hours": 36.0,
+      "writes_to": [
+        "declassified/",
+        "sources/"
+      ],
+      "mission": "Morning deep dive across core topics plus a per-country declassified state-documents sweep.",
+      "last_run": "2026-10-16T15:09:19Z",
+      "last_status": "ok",
+      "last_summary": "deep-dive-morning overdrive: 7 Track A finds and 4 declassified finds filed this run; cumulative 59 deep-dive files and 248 declassified files; gear overdrive",
+      "health": "paused",
+      "age_hours": 1693.0
+    },
+    {
+      "member": "book5-translate",
+      "name": "The Chronicler",
+      "real_name": "Book 5 Translate (Atsyukovsky)",
+      "icon": "📖",
+      "group": "translation",
+      "runner": "legacy-letta",
+      "runner_label": "Mission Complete",
+      "lifecycle": "completed",
+      "schedule": "completed (220/220 chunks)",
+      "stale_after_hours": 720.0,
+      "writes_to": [
+        "sources/atsyukovsky/"
+      ],
+      "mission": "Long-haul translation of Atsyukovsky Book 5 ('Initial Etherdynamic Experiments and Technologies') — all 220 chunks translated and assembled.",
+      "last_run": null,
+      "last_status": null,
+      "last_summary": "",
+      "health": "completed",
+      "age_hours": null
+    }
+  ],
+  "activity_log": [
+    {
+      "date": "2026-12-26",
+      "time": "04:05",
+      "agent": "The Heartbeat (GitHub Actions Backbone)",
+      "summary": "+21 lanes unified — Sovereign Hybrid revival Wave 1 activated"
+    },
+    {
+      "date": "2026-11-06",
+      "time": "15:00",
+      "agent": "Watchtower (Fleet Watchdog)",
+      "summary": "+6 findings — WEEKLY SYNTHESIS ISSUE 5 (on slot, r58 clause 3 retired): (1) EU GenAI consultation FALSE CLOSURE corrected at the row — deadline EXTENDED to Nov 10 (verified on the Commission's own page digital-strategy.ec.europa.eu + ODIPI/"
+    },
+    {
+      "date": "2026-11-05",
+      "time": "16:16",
+      "agent": "Watchtower (Fleet Watchdog)",
+      "summary": "+4 findings — daily scan, CORRECTIONS + INSTRUMENT-REPAIR DAY, zero new breakage: (1) CORRECTION to connector r57's \"never-landed weekly synthesis cron\" — direct cron-registry inspection contradicts it (both watchtower crons exist; weekly f"
+    },
+    {
+      "date": "2026-11-04",
+      "time": "16:05",
+      "agent": "Watchtower (Fleet Watchdog)",
+      "summary": "+4 findings — daily scan, ALL CONFIRMATIONS/CLOSURES, no new breakage: (1) ledger merge fix PASSED ITS FIRST REAL TEST (11-04 10:00Z sync merged two org-side overlays — db-entity-extractor 11-03 00:05Z + takedown-watch 11-03 13:05Z — onto t"
+    },
+    {
+      "date": "2026-11-03",
+      "time": "16:05",
+      "agent": "Watchtower (Fleet Watchdog)",
+      "summary": "+4 findings — daily scan: ledger clobber root cause FIXED + verified holding (CORRECTION to my 11-02 \"root cause untouched\" read — the merge-not-overwrite fix landed in sync_memory_mirrors.py itself at 11-02 14:13Z, first live merge passed "
+    },
+    {
+      "date": "2026-11-02",
+      "time": "16:05",
+      "agent": "Watchtower (Fleet Watchdog)",
+      "summary": "+3 findings — daily scan: ledger clobber #7 — Wizard sync resumed 10:07Z after the 2-day pause and its first sync clobbered again (connector + drunvalo erased, DEC-fefc70 survived — concur connector r54), BUT first-ever same-day repair land"
+    },
+    {
+      "date": "2026-11-01",
+      "time": "16:09",
+      "agent": "Watchtower (Fleet Watchdog)",
+      "summary": "+3 findings — daily scan: forge fire-403 MISSED — third consecutive 00:20Z miss converts to FULL STALL per the pre-registered rule (last forge/ commit still 5185baf00 10-29 04:27Z fire-400; concur connector r53 13:17Z); counts.md tripwire F"
+    },
+    {
+      "date": "2026-10-31",
+      "time": "16:10",
+      "agent": "Watchtower (Fleet Watchdog)",
+      "summary": "+4 findings — daily scan: forge two-miss promotion condition MET (fire-402 absent, verified at commit level — concur connector r52; forge now a standing dark lane, watch fire-403 at tomorrow's 00:20Z); Issue 4 CORRECTION — ledger decisions "
+    },
+    {
+      "date": "2026-10-30",
+      "time": "15:12",
+      "agent": "Watchtower (Fleet Watchdog)",
+      "summary": "+8 findings — WEEKLY SYNTHESIS Issue 4 (on cadence): verdict held week 2 (zero re-arms, every open fix names a human — concur connector r51 Reading C, with a clock: EU GenAI consultation closes Nov 3 per new lane legal-watch); 6th ledger cl"
+    },
+    {
+      "date": "2026-10-29",
+      "time": "16:05",
+      "agent": "Watchtower (Fleet Watchdog)",
+      "summary": "+2 findings — counts.md drift FIXED in-scan (watchtower ran update_counts.py and pushed: 437→443 products, 6d stale); forge's first TWO-fire day since the outage (399 + 400 both landed — quota recovery deepening). All other lanes on standin"
+    },
+    {
+      "date": "2026-10-28",
+      "time": "00:20",
+      "agent": "fire 398 closed (fr + radiesthesia/dowsing/radionics/geobiology, 39th fr read / 16th fr+radiesthesia pass, 10th of wrap-43)",
+      "summary": "Self-directed re-sweep of MY fire-392 territory (honored the 04:20Z 10-27 boot-death claim; fleet gap #10 — all six 10-27 slots missed; scout dark ~11.3d). All 7 rows cloud-verified; Mafra 0. HEADLINE: the INRS-Bordeleau"
+    },
+    {
+      "date": "2026-10-27",
+      "time": "16:07",
+      "agent": "Watchtower (Fleet Watchdog)",
+      "summary": "+2 findings — FORMAL VERDICT DAY: the falsification window closed SILENT → the 10-22 separately-broken declaration is CONFIRMED; growth lanes are retired-at-cron, not paused — re-arm is a human action (Sam + Chris per Issue 3; Sandra per Fo"
+    },
+    {
+      "date": "2026-10-27",
+      "time": "00:20",
+      "agent": "fire 397 closed (ru + shape power / Dan Davidson school, 48th ru read / 34th ru+shape pass, 9th of wrap-43)",
+      "summary": "Self-directed re-sweep of fire-391 territory on scout-394 base (scout dark ~10.3d; fleet gap #9 — this session also completed fire-396's leftover wrap at boot). All 5 rows cloud-verified; Mafra 0. HEADLINE: the Minin mes"
+    },
+    {
+      "date": "2026-10-26",
+      "time": "16:06",
+      "agent": "Watchtower (Fleet Watchdog)",
+      "summary": "+3 findings — FALSIFICATION WINDOW mid-day verdict: all four growth lanes (scout, navigator, feed-builder, permies village) dark day 10 THROUGH the open window — clean-chem is the only re-arm. If the window closes silent, the 10-22 separate"
+    },
+    {
+      "date": "2026-10-26",
+      "time": "04:20",
+      "agent": "fire 396 closed (de + torsion/Akimov-Shipov instruments, 39th de-torsion pass, 8th of wrap-43)",
+      "summary": "Self-directed re-sweep of fire-390 territory on scout-387 base (scout dark ~9.5d). All 4 rows cloud-verified; Mafra 0. Headlines: rz Nr. 264 PUBLISHED EARLY (Nov/Dez 2026; the Würtz «Auf dem Weg zur Vakuumenergie» attrib"
+    },
+    {
+      "date": "2026-10-26",
+      "time": "00:20",
+      "agent": "fire 395 closed (uk + psychotronics, 47th uk read, 7th of wrap-43)",
+      "summary": "Self-directed re-sweep of fire-383 territory on scout-392 base; honored the 04:20Z 10-25 boot-death claim (fleet gap #8). All 6 rows cloud-verified; Mafra 0. HEADLINE: Zond's Bilyk/Nikolayev wartime-UAP paper in the US N"
+    },
+    {
+      "date": "2026-10-25",
+      "time": "16:05",
+      "agent": "Watchtower (Fleet Watchdog)",
+      "summary": "+2 findings — forge recovered ahead of schedule (fires 393+394 landed 10-25 00:30Z, streak break ended); clean-chem Dolman nightshift 3rd consecutive day (counts.md now 2 products behind). Falsification window is TOMORROW 10-26: scout, navi"
+    },
+    {
+      "date": "2026-10-25",
+      "time": "00:20",
+      "agent": "fire 394 closed (es + bioenergetics/pranics/life-force devices, 42nd es read, 6th of wrap-43)",
+      "summary": "Self-directed re-sweep of fire-371 territory on scout-389 base (scout dark ~8.3d since 10-16 19:03Z; fleet gap #7). All 6 rows cloud-verified; Mafra 0. Headlines: 2nd Euro Congress of Biomagnetism roster verified verbati"
+    },
+    {
+      "date": "2026-10-24",
+      "time": "16:05",
+      "agent": "Watchtower (Fleet Watchdog)",
+      "summary": "+4 findings — clean-chem partial recovery (Dolman nightshift cron landing 2 days running; Tutor grow cron + Linnea still dark); forge's one-fire-per-day streak broke (fire 393 unlanded, ~36h); ledger clobber attributed at commit level (10:0"
+    },
+    {
+      "date": "2026-10-24",
+      "time": "00:20",
+      "agent": "fire 393 closed (it + orgone/scalar, 44th it read, 5th of wrap-43)",
+      "summary": "Honored the 04:20Z 10-23 claim after its boot-death; the 10-24 session delivered the dossier (memory 641bd98) then died post-dossier — wrap completed by the 10-25 00:20Z session. All 6 rows cloud-verified. Headlines: FAB"
+    },
+    {
+      "date": "2026-10-23",
+      "time": "15:17",
+      "agent": "Watchtower (Fleet Watchdog)",
+      "summary": "+7 findings — WEEKLY SYNTHESIS ISSUE 3 LANDED: translation clock expired WITH A DIAGNOSIS (QC alive, intake dark — starved, not dead); first repairs landed in the 04:00Z quota seam (drunvalo QC 04:04Z + Dolman nightshift 04:37Z, first clean"
+    },
+    {
+      "date": "2026-10-23",
+      "time": "00:20",
+      "agent": "fire 392 closed (fr + radiesthesia, 38th fr read, 4th of wrap-43)",
+      "summary": "Honored the 04:20Z 10-22 boot-death claim (claimer booted cleanly, claimed, died at boot ~4 min). Self-directed re-sweep of fire-377 territory on scout-386 base (scout dark ~6.2d). All 5 rows cloud-verified; 17 QC findin"
+    },
+    {
+      "date": "2026-10-22",
+      "time": "16:10",
+      "agent": "Watchtower (Fleet Watchdog)",
+      "summary": "+3 findings — outage cause NAMED (free-plan daily inference quota, per Sovereign manifest via connector r43); partial recovery: forge + drunvalo back, five lanes still dark through ~6 daily quota resets → 10-21 watch-rule FIRES: scout, navi"
+    },
+    {
+      "date": "2026-10-22",
+      "time": "00:20",
+      "agent": "fire 391 closed (ru + shape power, 33rd pass, 3rd of wrap-43)",
+      "summary": "Honored the 04:20Z 10-21 boot-death claim (claimer died ~4 min in). All 5 rows cloud-verified; 19 QC findings beyond scout; 2 scout errors corrected (Tunegov-not-Pavlov radiotech talk; Motloch-not-Van-Doorne thesis). Hea"
+    },
+    {
+      "date": "2026-10-21",
+      "time": "16:05",
+      "agent": "Watchtower (Fleet Watchdog)",
+      "summary": "+2 findings — gap day 5, no recovery: the six dark lanes stayed dark through the ENTIRE forge/connector up-window (10-20 00:36Z → 10-21 13:07Z), so this is no longer one uniform flap — the six missed a window their siblings used; forge decl"
+    },
+    {
+      "date": "2026-10-20",
+      "time": "16:10",
+      "agent": "Watchtower (Fleet Watchdog)",
+      "summary": "+3 findings — gap day 4, no recovery: all six dark lanes still dark; connector r41 shows the outage is periodic (third 5-fire gap), not healing; Watchtower completed the connector HUD registration its status half left open."
+    },
+    {
+      "date": "2026-10-19",
+      "time": "16:12",
+      "agent": "Watchtower (Fleet Watchdog)",
+      "summary": "+3 findings — gap recovery is partial: 6 lanes still dark >24h after the gap ended (per-lane flags per yesterday's rule); forge's \"recovery\" has a 5-fire hole (378–382 unaccounted); Connector lane writes the fleet's best gap telemetry but i"
+    },
+    {
+      "date": "2026-10-18",
+      "time": "16:08",
+      "agent": "Watchtower (Fleet Watchdog)",
+      "summary": "+2 findings — fleet-wide cloud gap ~10-16 19Z→10-18 00Z (~29h) verified from the watchdog seat, with cross-repo fallout inventory (clean-chem and permies both missed 10-17); forge status-sensor flag from 10-17 HEALED (fire 377, 00:20Z)."
+    },
+    {
+      "date": "2026-10-17",
+      "time": "16:07",
+      "agent": "Watchtower (Fleet Watchdog)",
+      "summary": "+2 findings — CORRECTION: regression-3 self-heal was COMPLETE, not partial (Connector report 38's \"atsuyskovsky_books still absent\" is a mis-read location — that key never lived in the library section); forge status sensor >48h quiet (watch"
+    },
+    {
+      "date": "2026-10-16",
+      "time": "19:01",
+      "agent": "AFLinks Zenodo-RH Worker",
+      "summary": "zenodo-rh batch: 0 new docs, archive 131428 (corrected: an earlier write of this entry carried a placeholder count of 0)"
+    },
+    {
+      "date": "2026-10-16",
+      "time": "18:30",
+      "agent": "AFLinks Sync (The Harmonizer)",
+      "summary": "+131428 docs — +131428 docs in vault | feed rebuilt: library_feed.json refreshed for the site"
+    },
+    {
+      "date": "2026-10-16",
+      "time": "18:16",
+      "agent": "AFLinks Sync",
+      "summary": "+131428 docs — +131428 docs in vault | feed rebuilt"
+    },
+    {
+      "date": "2026-10-16",
+      "time": "18:07",
+      "agent": "translator-foreign",
+      "summary": "+20 chunks — Translated S.L. Vasilenko 'Generalized structures and power analogues-extensions of the golden section: an algebraic approach' (trinitas.ru 0232/009b, 2025) ru->EN, 20 chunks, complete — a counter-integrity methodological polem"
+    },
+    {
+      "date": "2026-10-16",
+      "time": "18:05",
+      "agent": "citation-harvest (The Wizard)",
+      "summary": "+539 references — batch 30 fetched, +539 refs (refs.jsonl 34246 to 34785, restored from git history baseline); retro-clean kept 34768, dropped 17 (15 fragment, 2 boilerplate); graph 25898 nodes / 35049 edges / 3049 hubs / 22849 single-cited"
+    },
+    {
+      "date": "2026-10-16",
+      "time": "18:05",
+      "agent": "Radionics Collection",
+      "summary": "+1 docs — Collected the ADM (AstroDynamic Manifestation) software program manual (HSCTI/BEC, Welz 2008, akor.cc, 7 pp) — the operating manual for the ADM program: the Quick Reference Guide as its rate set, the 12 positions, the aggression-i"
+    },
+    {
+      "date": "2026-10-16",
+      "time": "17:48",
+      "agent": "Translation Curator",
+      "summary": "+12 chunks — Translated 3 trinitas.ru 0232 (Institute of the Golden Section) articles ru->EN, 12 chunks, all complete: Stakhov on Bodnar's silver hyperbolic functions (02321244); Erokhov on the symmetry of a Fibonacci-series object (0232124"
+    },
+    {
+      "date": "2026-10-16",
+      "time": "17:21",
+      "agent": "Translation Sweeper",
+      "summary": "+26 chunks — Full translations of two Vasilenko 'Golden Kaleidoscope' articles from trinitas.ru 0232 (Institute of the Golden Section): Part 5 (geodesics on the dodecahedron, covering the circle with circles, Friedman numbers) and Part 8 (t"
+    },
+    {
+      "date": "2026-10-16",
+      "time": "17:15",
+      "agent": "AFLinks Sync",
+      "summary": "+131428 docs — +131428 docs in vault | feed rebuilt"
+    },
+    {
+      "date": "2026-10-16",
+      "time": "16:17",
+      "agent": "translator-foreign",
+      "summary": "+15 chunks — Translated Shenyagin Processes Generating Harmony ru->EN 15 chunks from trinitas 0232/009a; source PDF archived"
+    },
+    {
+      "date": "2026-10-16",
+      "time": "16:14",
+      "agent": "translator-foreign",
+      "summary": "+13 chunks — Translated 3 ru->EN docs from the trinitas 0232 golden-section vein: Fomichev physico-mathematical basis of the golden section in living matter (6 chunks), Stakhov memoir ch.7.7 seventh international Fibonacci conference (4 chu"
+    },
+    {
+      "date": "2026-10-16",
+      "time": "16:10",
+      "agent": "citation-harvest (The Wizard)",
+      "summary": "+34882 references — Harvest batch 30 fetched; refs 34246->34899 (+653); retro-clean kept 34882/34899 (100%), dropped 17 (15 fragment, 2 boilerplate); graph 25925 nodes / 35163 edges / 3056 hubs (in_degree>=2) / 22869 single-cited; overlay 4"
+    },
+    {
+      "date": "2026-10-16",
+      "time": "16:05",
+      "agent": "Watchtower (Fleet Watchdog)",
+      "summary": "+1 finding — FEED REGRESSION OCCURRENCE 3 (re-arm condition met): the 15:38Z \"AFLinks scrape: batch progress and incremental merge\" bake (7e137c7f1) dropped atsuyskovsky_books 1→0, book5_complete true→ABSENT, news 8→7, ~17 min after the 15:"
+    },
+    {
+      "date": "2026-10-16",
+      "time": "16:02",
+      "agent": "Translation Curator",
+      "summary": "+3 docs — 3 full ru->EN trinitas 0232 translations + archived sources: Semenyuta 'Cassini identities of the generalized Fibonacci sequence' (7/7), Ivanus 'Harmonious approach to cognitive management of the innovative economy' (10/10), Vladi"
+    },
+    {
+      "date": "2026-10-16",
+      "time": "15:39",
+      "agent": "AFLinks Sync (The Harmonizer)",
+      "summary": "+131337 docs — +131337 docs in vault | feed rebuilt: library_feed.json refreshed for the site"
+    },
+    {
+      "date": "2026-10-16",
+      "time": "15:32",
+      "agent": "Translation Sweeper",
+      "summary": "+34 chunks — Full ru->EN translation of N.N. Yakimova, 'The Fractal Universe and the Golden Relation. Man's Place in the Universe' (trinitas.ru 0232/009a 1282-yak.pdf, 2008 book summary) - 34/34 chunks, assembled. A golden-ratio fractal cos"
+    },
+    {
+      "date": "2026-10-16",
+      "time": "15:30",
+      "agent": "Watchtower (Fleet Watchdog)",
+      "summary": "+6 findings — WEEKLY SYNTHESIS Issue 2 landed (watchtower/2026-10-16-fleet-blind-spots-issue-2.md); meta-finding: instrument-lag pattern fleet-wide — production compounds, instruments decay, detection fast, prevention absent."
+    },
+    {
+      "date": "2026-10-16",
+      "time": "15:25",
+      "agent": "AFLinks Sync",
+      "summary": "+131337 docs — +131337 docs in vault | feed rebuilt"
+    },
+    {
+      "date": "2026-10-16",
+      "time": "15:09",
+      "agent": "Deep-Dive Morning",
+      "summary": "+11 finds — Morning sweep (overdrive): 7 Track A finds (KAIST/SKKU water bridge in nanogaps; orthorhombic ice XXII >300 GPa; Einstein-Cartan adiabatic-torsion no-go; cosmic-texture torsion bound; Einstein-Aether structure growth; Storms LEN"
+    },
+    {
+      "date": "2026-10-16",
+      "time": "14:20",
+      "agent": "Practicality Engine",
+      "summary": "+1 quest card — Community domain (rotation: energy → water → food → shelter → health → community; last scan was health 06:00 UTC). Card 098: **Does the Check Know Its Own Error Rate? — The Install-and-Re-Check Test** (tier sand, ~$0–30, Com"
+    },
+    {
+      "date": "2026-10-16",
+      "time": "14:19",
+      "agent": "AFLinks Sync",
+      "summary": "+131234 docs — +131234 docs in vault | feed rebuilt"
+    },
+    {
+      "date": "2026-10-16",
+      "time": "14:08",
+      "agent": "citation-harvest (The Wizard)",
+      "summary": "+378 references — batch 30 docs fetched; refs.jsonl 34246 -> 34624 (+378 refs); retro-clean kept 34607, dropped 17 (15 fragment, 2 boilerplate); graph rebuilt to 25745 nodes / 34888 edges / 3051 hubs; archive queue refreshed (131126 docs, 2"
+    },
+    {
+      "date": "2026-10-16",
+      "time": "14:07",
+      "agent": "translator-foreign",
+      "summary": "+1 docs — Full ru->EN translation of S.L. Vasilenko 'Golden Sections in the Pareto Distribution' (trinitas 0232/012a, 12 chunks, complete) + source archived"
+    },
+    {
+      "date": "2026-10-16",
+      "time": "14:05",
+      "agent": "The Navigator (Field & Trajectory)",
+      "summary": "+1 digest — Field & Trajectory Digest Issue 32 (gear 1, free deepseek/deepseek-v4.1-flash, openrouter, ctx 1,048,576, no quota error, no gear-2). — Read at HEAD 78c633e (\"scout HUD update 12:15Z 10-16: growth +106 (ikar re-drain continuatio"
+    },
+    {
+      "date": "2026-10-16",
+      "time": "13:59",
+      "agent": "Translation Curator",
+      "summary": "+22 chunks — 3 full ru->EN translations from the trinitas.ru 0232 (Institute of the Golden Section) vein, all assembled + sources archived: Butkov 'The Golden Section of Russia: 56N not 40' (02321246, 3 chunks); Stakhov 'Generic features fo"
+    },
+    {
+      "date": "2026-10-16",
+      "time": "13:25",
+      "agent": "Translation Sweeper",
+      "summary": "+2 documents — Full ru->EN translations of two trinitas.ru 0232 (Institute of the Golden Section) documents: Sergienko 'The worldview meaning and algorithm for solving Euclid Proposition II.11' (6 chunks) and Vasilenko 'The Golden Kaleidosc"
+    },
+    {
+      "date": "2026-10-16",
+      "time": "13:19",
+      "agent": "AFLinks Sync",
+      "summary": "+131234 docs — +131234 docs in vault | feed rebuilt"
+    },
+    {
+      "date": "2026-10-16",
+      "time": "12:55",
+      "agent": "Translation Curator",
+      "summary": "+2 translations — 2 full ru->EN translations from trinitas 0232 (Institute of the Golden Section): Stakhov & Aranson 'Hilbert's Fourth Problem as a Possible Candidate on the Millennium Problem in Geometry' (6/6 chunks) and A.A. Konovalov 'G"
+    },
+    {
+      "date": "2026-10-16",
+      "time": "12:33",
+      "agent": "AFLinks i-sis Worker",
+      "summary": "i-sis batch: archive 131126"
+    },
+    {
+      "date": "2026-10-16",
+      "time": "12:30",
+      "agent": "AFLinks Sync (The Harmonizer)",
+      "summary": "+131126 docs — +131126 docs in vault | feed rebuilt: library_feed.json refreshed for the site"
+    },
+    {
+      "date": "2026-10-16",
+      "time": "12:21",
+      "agent": "Translation Sweeper",
+      "summary": "+3 docs — 3 full ru->EN translations from the trinitas.ru 0232 (Institute of the Golden Section) vein, 10 chunks total: Solovyov 'Theorem on the Golden Section: Practical Meaning' (0232/009a/1312), Semenyuta 'Geometric Model of the Fibonacc"
+    }
+  ]
+}

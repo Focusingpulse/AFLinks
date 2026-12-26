@@ -15,7 +15,7 @@ the silos. For each paradigm concept in taxonomy/concepts.json (p_* ids):
 Writes paradigm_lenses.json consumed by the dial's Paradigm Map mode.
 Rebuild after tag_concepts.py or af_catalog.json changes.
 """
-import json, re, os, sys
+import datetime, json, re, os, sys
 
 HEREPATH = os.path.dirname(os.path.abspath(__file__))
 
@@ -43,7 +43,6 @@ def main():
     import index_io
     idx = index_io.load()
     catalog = load_json(os.path.join(HEREPATH, "af_catalog.json")) if os.path.exists(os.path.join(HEREPATH, "af_catalog.json")) else []
-    feed = load_json(os.path.join(HEREPATH, "library_feed.json"))
 
     # AF category map: id -> name (cached), so AF posts score on categories too
     af_cats = {}
@@ -57,39 +56,56 @@ def main():
 
     total_af = len(catalog)
 
+    # Precompute normalized aliases per paradigm lens once
+    lens_aliases = {
+        cid: [norm(a) for a in concepts[cid].get("aliases", []) if len(a) > 3]
+        for cid in paradigm_ids
+    }
+    doc_counts = {cid: 0 for cid in paradigm_ids}
+    doc_spans = {cid: set() for cid in paradigm_ids}
+
+    # Single pass over the 131k+ corpus (normalizing each doc ONCE instead of len(paradigm_ids) times)
+    norm_re = re.compile(r"[^a-z0-9]+")
+    for d in idx:
+        cs = set(d.get("concepts") or ())
+        metas = d.get("meta_categories") or ()
+        hay = None
+        for cid in paradigm_ids:
+            if cid in cs:
+                doc_counts[cid] += 1
+                if metas:
+                    doc_spans[cid].update(metas)
+                continue
+            if hay is None:
+                raw = (d.get("title") or "") + " " + " ".join(d.get("categories") or ()) + " " + (d.get("content_preview") or "")
+                hay = norm_re.sub(" ", raw.lower()).strip()
+            if any(a in hay for a in lens_aliases[cid]):
+                doc_counts[cid] += 1
+                if metas:
+                    doc_spans[cid].update(metas)
+
+    # Pre-normalize AF catalog entries once
+    af_normed = [
+        norm(p["title"]) + " " + " ".join(norm(catname(cid2)) for cid2 in p.get("cats", []))
+        for p in catalog
+    ]
+
     out = {}
     for cid in paradigm_ids:
         rec = concepts[cid]
-        aliases = [norm(a) for a in rec.get("aliases", []) if len(a) > 3]
-        # ---- archive docs: concept tag OR category name match OR title/preview match ----
-        doc_ids, spans = [], set()
-        for d in idx:
-            cs = d.get("concepts") or []
-            if cid in cs:
-                doc_ids.append(str(d.get("id")))
-                spans |= set(d.get("meta_categories") or [])
-                continue
-            hay = norm((d.get("title") or "") + " " + " ".join(d.get("categories") or []) + " " + (d.get("content_preview") or ""))
-            if any(a in hay for a in aliases):
-                doc_ids.append(str(d.get("id")))
-                spans |= set(d.get("meta_categories") or [])
-        # ---- AF posts: title OR AF category name ----
-        af_hits = []
-        for p in catalog:
-            t = norm(p["title"]) + " " + " ".join(norm(catname(cid2)) for cid2 in p.get("cats", []))
-            if any(a in t for a in aliases):
-                af_hits.append(p)
+        aliases = lens_aliases[cid]
+        af_hits = sum(1 for t in af_normed if any(a in t for a in aliases))
         out[cid] = {
             "name": rec.get("name", cid),
-            "docs": len(doc_ids),
-            "af_posts": len(af_hits),
-            "pct": round(100 * len(af_hits) / total_af, 1) if total_af else 0,
-            "silo_span": len(spans),
-            "spans": sorted(spans)[:12],
+            "docs": doc_counts[cid],
+            "af_posts": af_hits,
+            "pct": round(100 * af_hits / total_af, 1) if total_af else 0,
+            "silo_span": len(doc_spans[cid]),
+            "spans": sorted(doc_spans[cid])[:12],
         }
 
     artifacts = {
-        "generated_at": "2026-09-02T16:30:00Z",
+        "generated_at": datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
         "method": "paradigm concepts (p_*) from taxonomy/concepts.json × archive tags × AF catalog",
         "total_af_posts": total_af,
         "archive_docs": len(idx),

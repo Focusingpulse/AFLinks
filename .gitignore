@@ -85,6 +85,20 @@ docs/
 !cron_prompts/
 !cron_prompts/**
 
+# Exceptions: Sovereign Hybrid fleet registry + custodian status lanes
+!fleet/
+!fleet/**
+!fleet/**/*.md
+!fleet/**/*.json
+!legal-watch/
+!legal-watch/**
+!legal-watch/**/*.md
+!legal-watch/**/*.json
+!takedown-watch/
+!takedown-watch/**
+!takedown-watch/**/*.md
+!takedown-watch/**/*.json
+
 # Exception: keychests design reference assets (small, curated)
 !reference/keychests-original/
 !reference/keychests-original/**

@@ -185,6 +185,7 @@ AUTHOR_PATTERNS = [
     re.compile(r"Synthesis\s+by\s+([A-Za-z][A-Za-z .'()\-]*)", re.MULTILINE),
     re.compile(r"^\*?By\s+([A-Za-z][A-Za-z .'()\-]*?)\s*[—–-]\s*\d{4}", re.MULTILINE),
     re.compile(r"\*\*Scout:\*\*\s*([A-Za-z][A-Za-z .'()\-]*?)(?=\s*[—–-]|\s*$)", re.MULTILINE),
+    re.compile(r"^\*(The Connector|Drunvalo|Watchtower|Scooter|Navigator|Cure 8er)\*\s*$", re.MULTILINE),
 ]
 
 # Footer style: "*Sources: 5 translations, ...*" (NOT inline "**Source:** `file`")

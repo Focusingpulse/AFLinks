@@ -504,9 +504,96 @@ footer a { color: var(--gold); text-decoration: none; }
   width: 7px; height: 7px;
   border-radius: 50%;
   margin-right: 5px;
+  vertical-align: middle;
 }
-.fleet-card .fc-status .dot.ok { background: var(--green); box-shadow: 0 0 6px var(--green-glow); }
+.fleet-card .fc-status .dot.ok,
+.fleet-card .fc-status .dot.live { background: #69f0ae; box-shadow: 0 0 7px rgba(105,240,174,0.55); }
+.fleet-card .fc-status .dot.aging { background: #f6b93b; box-shadow: 0 0 6px rgba(246,185,59,0.45); }
+.fleet-card .fc-status .dot.stale { background: #ff6b6b; box-shadow: 0 0 7px rgba(255,107,107,0.55); }
+.fleet-card .fc-status .dot.paused { background: var(--gold-dim); }
+.fleet-card .fc-status .dot.completed { background: var(--gold-bright); box-shadow: 0 0 6px var(--glow); }
+.fleet-card .fc-status .dot.awaiting,
 .fleet-card .fc-status .dot.none { background: var(--text-faint); }
+.fleet-card.health-live { border-left: 3px solid #69f0ae; }
+.fleet-card.health-aging { border-left: 3px solid #f6b93b; }
+.fleet-card.health-stale { border-left: 3px solid #ff6b6b; }
+.fleet-card.health-completed { border-left: 3px solid var(--gold-bright); }
+.fleet-card.health-paused { border-left: 3px solid var(--gold-dim); opacity: 0.92; }
+.fleet-card .fc-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 4px;
+}
+.fleet-card .fc-runner {
+  font-size: 0.62rem;
+  color: var(--gold);
+  border: 1px solid rgba(232,182,76,0.35);
+  background: rgba(232,182,76,0.08);
+  border-radius: 10px;
+  padding: 1px 7px;
+  white-space: nowrap;
+  letter-spacing: 0.4px;
+}
+.fleet-card.health-live .fc-runner {
+  color: #69f0ae;
+  border-color: rgba(105,240,174,0.4);
+  background: rgba(105,240,174,0.08);
+}
+.fleet-telemetry {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  background: linear-gradient(160deg, var(--stone), var(--bg2));
+  border: 1px solid var(--gold-dim);
+  border-radius: 8px;
+  padding: 10px 14px;
+  margin-bottom: 10px;
+  font-size: 0.76rem;
+  color: var(--text-dim);
+}
+.fleet-telemetry .ft-counts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  align-items: center;
+}
+.fleet-telemetry .ft-badge {
+  color: var(--gold-bright);
+  font-weight: bold;
+  letter-spacing: 0.5px;
+}
+.fleet-telemetry .ft-stamp {
+  font-size: 0.68rem;
+  color: var(--text-faint);
+  font-family: monospace;
+}
+.fleet-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 12px;
+}
+.fleet-chip {
+  background: var(--bg2);
+  border: 1px solid var(--bronze);
+  color: var(--text-dim);
+  border-radius: 14px;
+  padding: 4px 10px;
+  font-size: 0.72rem;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  font-family: inherit;
+}
+.fleet-chip:hover { border-color: var(--gold); color: var(--text); }
+.fleet-chip.on {
+  background: rgba(232,182,76,0.16);
+  border-color: var(--gold-bright);
+  color: var(--gold-bright);
+}
 
 /* Activity log entries */
 .log-entry {
@@ -578,7 +665,9 @@ footer a { color: var(--gold); text-decoration: none; }
 
 <!-- The Fleet -->
 <div class="section" id="fleetSection">
-  <h2>The Crew <span class="sub">agents working the background — each with a mission; the cove grows because they work</span></h2>
+  <h2>The Crew <span class="sub">sovereign hybrid fleet — mechanical pipelines on GitHub Actions ($0) + scheduled specialist agents</span></h2>
+  <div class="fleet-telemetry" id="fleetTelemetry" style="display:none;"></div>
+  <div class="fleet-filters" id="fleetFilters" style="display:none;"></div>
   <div class="fleet-grid" id="fleetGrid"><div class="loading">Loading fleet status...</div></div>
 </div>
 
@@ -651,17 +740,40 @@ footer a { color: var(--gold); text-decoration: none; }
 
 <script>
 let LIVING_FEED = null;
+let FLEET_HUD = null;
+let FLEET_FILTER = 'all';
+
+async function loadFleetHud() {
+  try {
+    const res = await fetch('./fleet_hud.json', { cache: 'no-store' });
+    if (!res.ok) return null;
+    const hud = await res.json();
+    FLEET_HUD = hud;
+    try { renderFleet(hud.agents, hud); } catch(e) { console.error('hud render error:', e); }
+    if (hud.activity_log && hud.activity_log.length) {
+      try { renderActivity(hud.activity_log); } catch(e) { console.error('hud activity error:', e); }
+    }
+    return hud;
+  } catch (e) {
+    return null;
+  }
+}
 
 async function loadFeed() {
+  // Fast path: paint Fleet HUD + Living Log immediately from ~25 KB fleet_hud.json
+  const hudPromise = loadFleetHud();
   try {
     const res = await fetch('./library_feed.json?v=20261016191537');
     const feed = await res.json();
     LIVING_FEED = feed;
-    const safe = (fn, arg) => { try { fn(arg); } catch(e) { console.error('render error:', e); } };
+    const hud = await hudPromise;
+    const safe = (fn, ...args) => { try { fn(...args); } catch(e) { console.error('render error:', e); } };
     safe(renderStats, feed.library);
-    safe(renderFleet, feed.agents);
+    if (!hud) {
+      safe(renderFleet, feed.agents, null);
+      safe(renderActivity, feed.activity_log);
+    }
     safe(renderDeclassified, feed.declassified);
-    safe(renderActivity, feed.activity_log);
     safe(renderAtsyukovsky, feed.atsuyskovsky_books);
     safe(renderBridges, feed.bridges);
     safe(renderYard, feed.practical);
@@ -765,24 +877,111 @@ async function openAssembled() {
   }
 }
 
-function renderFleet(agents) {
+function escHud(s) {
+  return String(s == null ? '' : s)
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;');
+}
+
+function fmtHudAge(h) {
+  if (h == null || isNaN(h)) return '';
+  if (h < 1) return Math.max(1, Math.round(h * 60)) + 'm ago';
+  if (h < 48) return Math.round(h) + 'h ago';
+  return Math.round(h / 24) + 'd ago';
+}
+
+function renderFleet(agents, hud) {
   const el = document.getElementById('fleetGrid');
-  if (!agents || !agents.length) { el.innerHTML = '<div class="empty">Fleet status coming soon — the agents are waking up.</div>'; return; }
+  const telEl = document.getElementById('fleetTelemetry');
+  const filEl = document.getElementById('fleetFilters');
+  if (!agents || !agents.length) {
+    el.innerHTML = '<div class="empty">Fleet status coming soon — the agents are waking up.</div>';
+    return;
+  }
+
+  // Telemetry strip (stamps-aware provenance + honest counts)
+  if (telEl && hud && hud.summary) {
+    const s = hud.summary;
+    const headShort = String(hud.input_head || '').split(' ')[0] || 'HEAD';
+    const stamp = hud.generated_at ? hud.generated_at.replace('T', ' ').slice(0, 16) + ' UTC' : '';
+    const vp = hud.vault_pulse || {};
+    telEl.style.display = 'flex';
+    telEl.innerHTML = `
+      <div class="ft-counts">
+        <span class="ft-badge">⚡ Sovereign Hybrid</span>
+        <span><span class="dot live" style="display:inline-block;width:7px;height:7px;border-radius:50%;background:#69f0ae;margin-right:4px;"></span><b>${s.live || 0}</b> live</span>
+        ${s.aging ? `<span><span class="dot aging" style="display:inline-block;width:7px;height:7px;border-radius:50%;background:#f6b93b;margin-right:4px;"></span><b>${s.aging}</b> aging</span>` : ''}
+        ${s.stale ? `<span><span class="dot stale" style="display:inline-block;width:7px;height:7px;border-radius:50%;background:#ff6b6b;margin-right:4px;"></span><b>${s.stale}</b> overdue</span>` : ''}
+        <span><span class="dot paused" style="display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--gold-dim);margin-right:4px;"></span><b>${s.paused || 0}</b> migrating</span>
+        ${s.completed ? `<span><span class="dot completed" style="display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--gold-bright);margin-right:4px;"></span><b>${s.completed}</b> complete</span>` : ''}
+      </div>
+      <div class="ft-stamp">HUD ${escHud(stamp)} · ${escHud(headShort)}${vp.paradigm_lenses_docs ? ' · lenses ' + Number(vp.paradigm_lenses_docs).toLocaleString() : ''}${vp.briefings_count ? ' · ' + vp.briefings_count + ' briefings' : ''}</div>`;
+  }
+
+  // Interactive filter pills
+  if (filEl) {
+    const pills = [
+      ['all', `All (${agents.length})`],
+      ['live', `Live (${agents.filter(a => a.health === 'live' || a.health === 'aging').length})`],
+      ['backbone', 'Backbone'],
+      ['intelligence', 'Intelligence'],
+      ['scouting', 'Scouting'],
+      ['translation', 'Translation'],
+      ['custodians', 'Custodians'],
+      ['paused', 'Migrating / Paused'],
+    ];
+    filEl.style.display = 'flex';
+    filEl.innerHTML = pills.map(([k, lbl]) =>
+      `<button type="button" class="fleet-chip${FLEET_FILTER === k ? ' on' : ''}" data-ff="${k}">${escHud(lbl)}</button>`
+    ).join('');
+    filEl.querySelectorAll('.fleet-chip').forEach(btn => {
+      btn.onclick = () => {
+        FLEET_FILTER = btn.dataset.ff;
+        renderFleet(agents, hud);
+      };
+    });
+  }
+
+  const visible = agents.filter(a => {
+    if (FLEET_FILTER === 'all') return true;
+    if (FLEET_FILTER === 'live') return a.health === 'live' || a.health === 'aging';
+    if (FLEET_FILTER === 'paused') return a.health === 'paused' || a.health === 'stale';
+    return a.group === FLEET_FILTER;
+  });
+
   el.innerHTML = '';
-  agents.forEach(a => {
-    const ok = a.last_run ? 'ok' : 'none';
-    const status = a.last_run
-      ? `last run ${a.last_run.replace('T', ' ').slice(0, 16)} UTC — ${a.last_status || ''}`
+  if (!visible.length) {
+    el.innerHTML = '<div class="empty">No lanes match this filter.</div>';
+    return;
+  }
+
+  visible.forEach(a => {
+    const health = a.health || (a.last_run ? 'paused' : 'none');
+    const age = fmtHudAge(a.age_hours);
+    const stateLabel = health === 'live' ? 'live'
+      : health === 'aging' ? 'aging'
+      : health === 'stale' ? 'overdue'
+      : health === 'completed' ? 'complete'
+      : health === 'paused' ? 'migrating / paused'
       : 'awaiting first run';
-    const summary = a.last_summary ? `<div class="fc-last">${a.last_summary.substring(0, 140)}</div>` : '';
+    const status = a.last_run
+      ? `${stateLabel} · last run ${a.last_run.replace('T', ' ').slice(0, 16)} UTC${age ? ' (' + age + ')' : ''}`
+      : stateLabel;
+    const summary = a.last_summary ? `<div class="fc-last">${escHud(a.last_summary.substring(0, 160))}</div>` : '';
+    const runner = a.runner_label ? `<span class="fc-runner">${escHud(a.runner_label)}</span>` : '';
     const d = document.createElement('div');
-    d.className = 'fleet-card';
+    d.className = `fleet-card health-${health}`;
     d.innerHTML = `
-      <div class="fc-real">${a.icon || '⚙'} ${a.real_name} · ${a.schedule || ''}</div>
-      <div class="fc-name">${a.name}</div>
-      <div class="fc-mission">${a.mission}</div>
+      <div class="fc-top">
+        <div class="fc-real">${escHud(a.icon || '⚙')} ${escHud(a.real_name)}</div>
+        ${runner}
+      </div>
+      <div class="fc-name">${escHud(a.name)}</div>
+      <div class="fc-mission">${escHud(a.mission)}</div>
       ${summary}
-      <div class="fc-status"><span class="dot ${ok}"></span>${status}</div>`;
+      <div class="fc-status"><span class="dot ${escHud(health)}"></span>${escHud(status)}</div>`;
     el.appendChild(d);
   });
 }
