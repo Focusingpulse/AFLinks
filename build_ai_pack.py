@@ -96,6 +96,7 @@ def main() -> int:
         "paradigm_lenses": f"{BASE_URL}/paradigm_lenses.json",
         "aetherforce_evidence": f"{BASE_URL}/aetherforce_evidence.json",
         "archive_graph": f"{BASE_URL}/archive-graph.json",
+        "concept_graph_ui": f"{BASE_URL}/graph.html",
         "curated_recall": f"{BASE_URL}/curated_recall.json",
         "briefings_index": f"{BASE_URL}/synthesis/synthesis_index.json",
         "death_certificates": f"{BASE_URL}/synthesis/death-certificates/index.json",
