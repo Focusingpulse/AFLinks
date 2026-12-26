@@ -1134,6 +1134,20 @@
             box-shadow: 0 0 8px #69f0ae;
             animation: wnPulse 2s infinite;
         }
+        .wn-agent .status-dot.aging {
+            background: #f6b93b;
+            box-shadow: 0 0 6px rgba(246,185,59,0.55);
+        }
+        .wn-agent .status-dot.stale {
+            background: #ff6b6b;
+            box-shadow: 0 0 6px rgba(255,107,107,0.6);
+        }
+        .wn-agent .status-dot.paused { background: #a37f2e; }
+        .wn-agent .status-dot.completed {
+            background: #ffd166;
+            box-shadow: 0 0 5px rgba(255,209,102,0.5);
+        }
+        .wn-agent .status-dot.awaiting,
         .wn-agent .status-dot.wait { background: #5a6b7d; }
         .wn-activity {
             background: var(--surface);
@@ -2935,12 +2949,26 @@
             const fEl = document.getElementById('wnFleet');
             if (fEl) {
                 fEl.innerHTML = '';
+                const fmtAge = (h) => {
+                    if (h == null) return '';
+                    if (h < 1) return Math.round(h * 60) + 'm ago';
+                    if (h < 48) return Math.round(h) + 'h ago';
+                    return Math.round(h / 24) + 'd ago';
+                };
                 agents.forEach(a => {
-                    const live = a.last_run ? 'live' : 'wait';
+                    const health = a.health || (a.last_run ? 'paused' : 'wait');
+                    const ageTxt = fmtAge(a.age_hours);
+                    const stateLbl = health === 'live' ? 'live'
+                        : health === 'aging' ? 'aging'
+                        : health === 'stale' ? 'overdue'
+                        : health === 'completed' ? 'complete'
+                        : health === 'paused' ? 'migrating / paused'
+                        : 'awaiting first run';
+                    const runner = a.runner_label ? ` · ${a.runner_label}` : '';
                     const d = document.createElement('div');
                     d.className = 'wn-agent';
-                    d.title = `${a.real_name} — ${a.mission}${a.last_run ? ' · last run ' + a.last_run.replace('T',' ').slice(0,16) + ' UTC' : ''}`;
-                    d.innerHTML = `<span class="icon">${a.icon || '⚙'}</span><div class="who"><div class="nm">${escapeHtml(a.name)}</div><div class="ms">${escapeHtml(a.mission)}</div></div><span class="status-dot ${live}"></span>`;
+                    d.title = `${a.real_name}${runner} — ${a.mission} · status: ${stateLbl}${a.last_run ? ' · last run ' + a.last_run.replace('T',' ').slice(0,16) + ' UTC' + (ageTxt ? ' (' + ageTxt + ')' : '') : ''}`;
+                    d.innerHTML = `<span class="icon">${a.icon || '⚙'}</span><div class="who"><div class="nm">${escapeHtml(a.name)}</div><div class="ms">${escapeHtml(a.runner_label || a.mission)}</div></div><span class="status-dot ${health}" title="${escapeHtml(stateLbl)}"></span>`;
                     fEl.appendChild(d);
                 });
             }
@@ -3956,6 +3984,19 @@
                         seamFabric = { title: `${a} × ${b}`, ids: new Set([...both, ...crossing]) };
                     }
                     seamData = feed.seam || null;
+                    // Overlay lightweight ~25 KB fleet_hud.json for real-time Fleet HUD & Living Log
+                    try {
+                        const hudRes = await fetch('./fleet_hud.json', { cache: 'no-store' });
+                        if (hudRes.ok) {
+                            const hud = await hudRes.json();
+                            if (Array.isArray(hud.agents) && hud.agents.length) feed.agents = hud.agents;
+                            if (Array.isArray(hud.activity_log) && hud.activity_log.length) feed.activity_log = hud.activity_log;
+                            if (hud.summary) {
+                                feed.library = feed.library || {};
+                                feed.library.active_agents = (hud.summary.live || 0) + (hud.summary.aging || 0);
+                            }
+                        }
+                    } catch (e) { /* optional overlay; fallback to library_feed.json */ }
                     renderWhatsNew(feed);
                     renderDrawers(feed);
                     // founders' focus map (the founding group's publishing focus)
