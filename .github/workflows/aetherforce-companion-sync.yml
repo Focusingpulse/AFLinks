@@ -1,0 +1,129 @@
+# AETHERFORCE COMPANION SYNC — Sovereign Hybrid Layer 1 ($0 Weekly Sync & Link Verifier)
+#
+# Runs every Wednesday at 05:00 UTC (and on manual dispatch) to keep AFLinks
+# synchronized as an authentic, verified companion archive to aetherforce.energy:
+#   1. Pulls all live posts, categories, and hub pages from aetherforce.energy WP REST API
+#   2. Verifies HTTP status of every outbound aetherforce.energy link across root HTML pages
+#   3. Rebuilds af_focus.json, paradigm_lenses.json, aetherforce_evidence.json,
+#      archive-graph.json, curated_recall.json, vault_ai_pack.json, llms.txt, llms-full.txt,
+#      and .well-known/agent-card.json
+#   4. Runs the Stayfound 6-Step Release Gate (validate_schema_gate.py)
+#   5. Opens a GitHub Issue alarm automatically if ANY outbound aetherforce.energy link breaks
+
+name: Aetherforce Companion Sync
+
+on:
+  schedule:
+    - cron: '0 5 * * 3'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  issues: write
+
+concurrency:
+  group: aetherforce-companion-sync
+  cancel-in-progress: false
+
+jobs:
+  companion-sync:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout AFLinks (shallow, full tree)
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+          token: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Pre-flight integrity gate (>= 40,000 tracked files)
+        run: |
+          COUNT=$(git ls-files | wc -l)
+          echo "Tracked files: $COUNT"
+          test "$COUNT" -ge 40000
+          test -f index.html
+          test -f .nojekyll
+
+      - name: Sync live Aetherforce WP catalog & verify all outbound links
+        run: python3 sync_aetherforce_companion.py
+
+      - name: Rebuild downstream Aetherforce focus, lenses, evidence, graph & AI pack
+        run: |
+          python3 build_af_focus.py
+          python3 build_paradigm_lenses.py
+          python3 build_aetherforce_evidence.py
+          python3 build_archive_graph.py
+          python3 build_curated_recall.py
+          python3 build_fleet_hud.py --check
+          python3 build_ai_pack.py
+          python3 validate_schema_gate.py
+
+      - name: Alarm via GitHub Issue if any outbound aetherforce.energy link broke
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          python3 - <<'PY'
+          import json, os, urllib.request
+          from pathlib import Path
+
+          rep = json.loads(Path("aetherforce_companion_sync.json").read_text(encoding="utf-8"))
+          audit = rep.get("outbound_link_audit") or {}
+          broken = audit.get("broken_links") or []
+          if not broken:
+              print(f"Companion link audit clean: {audit.get('healthy_200', 0)}/{audit.get('total_checked', 0)} healthy, 0 broken.")
+              raise SystemExit(0)
+
+          lines = [
+              f"Aetherforce Companion Sync detected **{len(broken)} broken outbound link(s)** to `aetherforce.energy`:",
+              "",
+          ]
+          for b in broken[:25]:
+              lines.append(f"- HTTP `{b.get('status')}` — {b.get('url')} (used in `{', '.join(b.get('used_in') or [])}`)")
+          lines += ["", "Review `aetherforce_companion_sync.json` for moved slugs and update the affected HTML pages."]
+
+          req = urllib.request.Request(
+              f"https://api.github.com/repos/{os.environ['GH_REPO']}/issues",
+              data=json.dumps({
+                  "title": f"Companion Link Alert: {len(broken)} broken aetherforce.energy link(s) detected",
+                  "body": "\n".join(lines),
+              }).encode("utf-8"),
+              method="POST",
+              headers={
+                  "Authorization": f"Bearer {os.environ['GH_TOKEN']}",
+                  "Accept": "application/vnd.github+json",
+                  "Content-Type": "application/json",
+              },
+          )
+          with urllib.request.urlopen(req, timeout=20) as r:
+              print("Opened companion link alert issue:", r.status)
+          PY
+
+      - name: Commit and push allowlisted companion sync outputs (fast-forward only)
+        run: |
+          git config user.name "Aetherforce Companion Sync"
+          git config user.email "companion-sync@aetherforce-vault.local"
+          git add \
+            af_catalog.json \
+            af_cats.json \
+            af_focus.json \
+            aetherforce_companion_sync.json \
+            paradigm_lenses.json \
+            aetherforce_evidence.json \
+            archive-graph.json \
+            curated_recall.json \
+            fleet_hud.json \
+            vault_ai_pack.json \
+            llms.txt \
+            llms-full.txt \
+            .well-known/agent-card.json \
+            schema/release-gate-report.json \
+            synthesis/death-certificates/index.json
+          if git diff --cached --quiet; then
+            echo "No companion updates to publish."
+            exit 0
+          fi
+          COUNT=$(git ls-files | wc -l)
+          test "$COUNT" -ge 40000
+          git commit -m "heartbeat: weekly Aetherforce companion sync + evidence refresh"
+          git pull --rebase origin main
+          git push origin main

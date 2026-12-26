@@ -1,6 +1,6 @@
 {
   "schema": "aetherforce-vault-ai-pack-v1",
-  "generated_at": "2026-12-26T05:14:03Z",
+  "generated_at": "2026-12-26T05:20:33Z",
   "site_url": "https://focusingpulse.github.io/AFLinks/",
   "repo": "https://github.com/Focusingpulse/AFLinks",
   "architecture": "sovereign-hybrid",
@@ -14,7 +14,7 @@
     "declassified": 249,
     "briefings": 181,
     "death_certificates": 5,
-    "aetherforce_posts_mapped": 534,
+    "aetherforce_posts_mapped": 550,
     "graph_nodes": 4324,
     "graph_edges": 9309,
     "curated_recall_gems": 306
@@ -34,6 +34,7 @@
     "fleet_hud": "https://focusingpulse.github.io/AFLinks/fleet_hud.json",
     "paradigm_lenses": "https://focusingpulse.github.io/AFLinks/paradigm_lenses.json",
     "aetherforce_evidence": "https://focusingpulse.github.io/AFLinks/aetherforce_evidence.json",
+    "aetherforce_companion_sync": "https://focusingpulse.github.io/AFLinks/aetherforce_companion_sync.json",
     "archive_graph": "https://focusingpulse.github.io/AFLinks/archive-graph.json",
     "concept_graph_ui": "https://focusingpulse.github.io/AFLinks/graph.html",
     "curated_recall": "https://focusingpulse.github.io/AFLinks/curated_recall.json",
@@ -60,6 +61,18 @@
       "p_bridge"
     ]
   },
+  "aetherforce_companion_sync": {
+    "generated_at": "2026-12-26T05:16:21Z",
+    "live_posts": 550,
+    "live_categories": 166,
+    "date_range": [
+      "2013-08-13",
+      "2026-12-24"
+    ],
+    "outbound_links_checked": 124,
+    "outbound_links_healthy": 124,
+    "outbound_links_broken": 0
+  },
   "paradigm_lenses_summary": [
     {
       "id": "p_unity",
@@ -72,7 +85,7 @@
       "id": "p_goethean",
       "name": "Goethean Method — Non-Reductionist Science",
       "docs": 8622,
-      "af_posts": 137,
+      "af_posts": 148,
       "silo_span": 23
     },
     {
@@ -100,7 +113,7 @@
       "id": "p_consciousness",
       "name": "Consciousness & Matter — the Mind-Matter Bridge",
       "docs": 7373,
-      "af_posts": 95,
+      "af_posts": 97,
       "silo_span": 26
     },
     {
@@ -128,7 +141,7 @@
       "id": "p_nature",
       "name": "Nature as Organism — Living Whole",
       "docs": 3977,
-      "af_posts": 22,
+      "af_posts": 23,
       "silo_span": 25
     }
   ],

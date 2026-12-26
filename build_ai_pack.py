@@ -65,6 +65,7 @@ def main() -> int:
     hud = load_json("fleet_hud.json", {}) or {}
     lenses = load_json("paradigm_lenses.json", {}) or {}
     af_ev = load_json("aetherforce_evidence.json", {}) or {}
+    af_sync = load_json("aetherforce_companion_sync.json", {}) or {}
     graph = load_json("archive-graph.json", {}) or {}
     recall = load_json("curated_recall.json", {}) or {}
     briefings = load_json("synthesis/synthesis_index.json", []) or []
@@ -95,6 +96,7 @@ def main() -> int:
         "fleet_hud": f"{BASE_URL}/fleet_hud.json",
         "paradigm_lenses": f"{BASE_URL}/paradigm_lenses.json",
         "aetherforce_evidence": f"{BASE_URL}/aetherforce_evidence.json",
+        "aetherforce_companion_sync": f"{BASE_URL}/aetherforce_companion_sync.json",
         "archive_graph": f"{BASE_URL}/archive-graph.json",
         "concept_graph_ui": f"{BASE_URL}/graph.html",
         "curated_recall": f"{BASE_URL}/curated_recall.json",
@@ -106,6 +108,10 @@ def main() -> int:
         "token_index": f"{BASE_URL}/token_index.json",
         "library_feed": f"{BASE_URL}/library_feed.json",
     }
+
+    af_sync_cat = af_sync.get("catalog") or {}
+    af_sync_audit = af_sync.get("outbound_link_audit") or {}
+    af_posts_count = af_ev.get("total_af_posts") or af_sync_cat.get("live_posts") or 550
 
     pack = {
         "schema": "aetherforce-vault-ai-pack-v1",
@@ -123,7 +129,7 @@ def main() -> int:
             "declassified": declassified,
             "briefings": len(briefings),
             "death_certificates": len(certs),
-            "aetherforce_posts_mapped": af_ev.get("total_af_posts", 534),
+            "aetherforce_posts_mapped": af_posts_count,
             "graph_nodes": gstats.get("total_nodes", 0),
             "graph_edges": gstats.get("total_edges", 0),
             "curated_recall_gems": recall.get("items_indexed", 0),
@@ -131,6 +137,15 @@ def main() -> int:
         "retrieval_contract": retrieval_contract,
         "endpoints": endpoints,
         "aetherforce_summary": af_ev.get("summary") or {},
+        "aetherforce_companion_sync": {
+            "generated_at": af_sync.get("generated_at"),
+            "live_posts": af_sync_cat.get("live_posts", af_posts_count),
+            "live_categories": af_sync_cat.get("live_categories"),
+            "date_range": af_sync_cat.get("date_range"),
+            "outbound_links_checked": af_sync_audit.get("total_checked"),
+            "outbound_links_healthy": af_sync_audit.get("healthy_200"),
+            "outbound_links_broken": af_sync_audit.get("broken"),
+        },
         "paradigm_lenses_summary": [
             {
                 "id": cid,
@@ -171,7 +186,7 @@ def main() -> int:
         f"**{translations:,} English translations** ({pages_tr:,} pages), **{declassified} declassified records**,",
         f"**{len(briefings)} Fleet Briefings & Paradigm Signal Reports**, **{len(certs)} Wrong-Turn Death Certificates**,",
         "and **288 Replication Yard records** (98 quests, 111 protocols, 79 validations) — cross-linked to",
-        f"**{af_ev.get('total_af_posts', 534)} Aetherforce posts** (https://www.aetherforce.energy).",
+        f"**{af_posts_count} Aetherforce posts** (https://www.aetherforce.energy).",
         "",
         f"*Last synced: {now} · Entity Graph: {gstats.get('total_nodes', 0):,} nodes / {gstats.get('total_edges', 0):,} verified edges*",
         "",
@@ -203,6 +218,7 @@ def main() -> int:
         f"- **Sovereign Hybrid Fleet HUD (~42 KB):** {endpoints['fleet_hud']}",
         f"- **100% Paradigm Lenses (~6 KB):** {endpoints['paradigm_lenses']}",
         f"- **Aetherforce Evidence Trails (~45 KB):** {endpoints['aetherforce_evidence']}",
+        f"- **Aetherforce Live Companion Sync & Link Health (~19 KB):** {endpoints['aetherforce_companion_sync']}",
         f"- **Entity & Contradiction Graph (v2):** {endpoints['archive_graph']}",
         f"- **Curated Semantic Recall (<200 KB):** {endpoints['curated_recall']}",
         f"- **Fleet Briefings & Paradigm Signals Index:** {endpoints['briefings_index']}",

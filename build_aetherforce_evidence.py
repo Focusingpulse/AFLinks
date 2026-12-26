@@ -164,7 +164,7 @@ def main() -> int:
                 matched_af.append({
                     "title": post.get("title"),
                     "date": str(post.get("date") or "")[:10],
-                    "url": post.get("url") or (f"https://www.aetherforce.energy/{post['slug']}/" if post.get("slug") else ""),
+                    "url": post.get("link") or post.get("url") or (f"https://www.aetherforce.energy/{post['slug']}/" if post.get("slug") else ""),
                 })
         matched_af.sort(key=lambda x: x["date"], reverse=True)
 
