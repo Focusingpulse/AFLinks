@@ -2,7 +2,7 @@
   "schema_version": 1,
   "protocol": "stayfound-identity-architecture-v1",
   "base_url": "https://focusingpulse.github.io/AFLinks/",
-  "updated_at": "2026-12-26T05:15:00Z",
+  "updated_at": "2026-12-26T05:20:00Z",
   "governance": {
     "principle": "Map the entity architecture first, then mark it up. Full Organization/DataCatalog core lives on index.html; interior pages emit lean Page Overlays referencing approved @ids only.",
     "privacy_rule": "Zero private phone numbers or private street addresses in public schema or agent discovery manifests.",
@@ -28,7 +28,7 @@
       "fact_owner": "External Community Reference (Aetherforce)",
       "name": "Aetherforce",
       "url": "https://www.aetherforce.energy/",
-      "description": "Independent alternative-science and natural-philosophy community whose 534-post catalog is mapped and cross-linked by the Aetherforce Knowledge Vault."
+      "description": "Independent alternative-science and natural-philosophy community whose 550-post catalog is mapped and cross-linked by the Aetherforce Knowledge Vault."
     },
     "website": {
       "@id": "https://focusingpulse.github.io/AFLinks/#website",
@@ -115,7 +115,7 @@
       "@type": "Dataset",
       "fact_owner": "build_aetherforce_evidence.py",
       "name": "Aetherforce Validation & Evidence Trails",
-      "description": "Empirical cross-mapping between 534 Aetherforce posts, 10 cross-cutting Paradigm Lenses over 131,518 documents, 1,127 curated works, and 700 researchers, highlighting High-Conviction Anchors and Unexplored Veins.",
+      "description": "Empirical cross-mapping between 550 Aetherforce posts, 10 cross-cutting Paradigm Lenses over 131,518 documents, 1,127 curated works, and 700 researchers, highlighting High-Conviction Anchors and Unexplored Veins.",
       "url": "https://focusingpulse.github.io/AFLinks/library.html#evidenceSection",
       "isAccessibleForFree": true,
       "includedInDataCatalog": { "@id": "https://focusingpulse.github.io/AFLinks/#catalog" },
