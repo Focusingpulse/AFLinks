@@ -1,7 +1,7 @@
 {
   "schema": "death-certificates-index-v1",
-  "generated_at": "2026-12-26T05:36:56Z",
-  "count": 7,
+  "generated_at": "2026-12-26T13:02:32Z",
+  "count": 8,
   "certificates": [
     {
       "slug": "biefeld-brown-asymmetric-capacitor-thrust",
@@ -161,6 +161,40 @@
         5481
       ],
       "file": "synthesis/death-certificates/lenr-pons-epstein-cavitation.json"
+    },
+    {
+      "slug": "pfeiffer-sensitive-crystallization-biodynamic-mechanism",
+      "claim": "Ehrenfried Pfeiffer's copper-chloride (CuCl2) sensitive crystallization patterns and biodynamic preparations directly image and harness non-physical 'etheric formative forces' beyond ordinary soil biochemistry and colloidal physics",
+      "status": "refined",
+      "confidence": "",
+      "cause_of_death": [
+        "conflation-of-empirical-assay-with-metaphysical-mechanism",
+        "unmatched-compost-and-manure-confound",
+        "unblinded-visual-pattern-scoring"
+      ],
+      "wrong_mechanism": "Treating visually distinct CuCl2 crystal dendrites or compost-enriched soil gains as direct proof of non-physical 'etheric formative forces' without controlling for dissolved proteins, polysaccharides, polyphenols, ionic strength, evaporation humidity, and matched-compost organic controls",
+      "retry_now": "Run a triple-blinded CuCl2 crystallization bench test in a humidity-controlled chamber (30 C, 50% RH) comparing (1) biodynamic extract, (2) matched-compost organic extract, (3) autoclaved/protein-denatured control of the same extract, and (4) blank CuCl2. Score all plates with open-source Python Gray-Level Co-occurrence Matrix (GLCM) texture entropy before unblinding.",
+      "contradictions": [
+        {
+          "critic": "FiBL DOK 45-Year Trial & INBIODYN Geisenheim Comparative Arm",
+          "claim_challenged": "Biodynamic preparations produce large yield or soil-quality leaps independent of compost/manure input rate",
+          "verdict": "Partially refuted as a standalone mechanism — major measured gains occur over conventional chemical farming; differences versus matched-compost organic plots are modest, crop-dependent, and tightly linked to compost microbiology"
+        },
+        {
+          "critic": "Colloidal Crystallization & Blinded Texture Analysis Rail (Kassel / Louis Bolk / Brock & Geier review)",
+          "claim_challenged": "CuCl2 dendritic morphology requires a non-physical etheric field to explain pattern differences",
+          "verdict": "Refined — blinded CuCl2 crystallization is a real, reproducible empirical assay for sample freshness and organic composition, but soluble biopolymers and colloidal chemistry account for nucleation changes without requiring non-physical forces"
+        }
+      ],
+      "archive_docs": [
+        1517234,
+        2418459,
+        444,
+        744,
+        1513505,
+        2467311
+      ],
+      "file": "synthesis/death-certificates/pfeiffer-sensitive-crystallization-biodynamic-mechanism.json"
     },
     {
       "slug": "structured-cell-association-induction",
