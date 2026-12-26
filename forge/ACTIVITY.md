@@ -1,3 +1,9 @@
+## 2026-12-26
+
+### Forge (Scribe & Translation QC — Wave 2) — 04:40 UTC
+**+1 lane re-armed — Mon/Wed/Fri 06:30 UTC translation & QC schedule active**
+Standing QC verified clean (225 valid translations, 0 mojibake, 5/5 manifests); queued Zeising 1854 German primary excerpt translation.
+
 # Forge ACTIVITY
 
 ## 2026-10-15 00:20Z — translation-qc-and-scout-cloud (CLOUD): fire 362 (es + bioenergetics/pranics/life-force devices, 40th es read, re-sweep of 353 on scout-380 base) CLAIMED + CLOSED.

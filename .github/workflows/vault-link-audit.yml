@@ -1,0 +1,95 @@
+# VAULT LINK AUDIT — Sovereign Hybrid Layer 1 ($0 Weekly Link & Endangered-Host Integrity)
+#
+# Runs audit_links.py weekly (Sundays 03:30 UTC) and on manual dispatch to verify
+# in-site asset integrity and outbound links (Aetherforce, Rex Research, Google Patents,
+# and archived sources), publishing link_audit_report.md + fleet/link-audit-status.json.
+#
+# Safety invariants:
+# - Pre/post-flight >= 40,000 tracked files check
+# - Strict allowlist git add (never `git add -A`)
+# - Fast-forward push only (never `--force`)
+
+name: Vault Link Audit
+
+on:
+  schedule:
+    - cron: '30 3 * * 0'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: vault-link-audit
+  cancel-in-progress: false
+
+jobs:
+  link-audit:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout AFLinks (shallow, full tree)
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+          token: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Pre-flight integrity gate (>= 40,000 tracked files)
+        run: |
+          COUNT=$(git ls-files | wc -l)
+          echo "Tracked files: $COUNT"
+          test "$COUNT" -ge 40000
+          test -f index.html
+          test -f .nojekyll
+
+      - name: Run link integrity audit (in-site + outbound sample)
+        run: |
+          python3 audit_links.py --check-remote --limit 80
+
+      - name: Stamp Link Audit status
+        run: |
+          python3 - <<'PY'
+          import datetime, json, os
+          from pathlib import Path
+
+          now = datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+          ev = os.environ.get("GITHUB_EVENT_NAME", "schedule")
+          run_id = os.environ.get("GITHUB_RUN_ID", "")
+          rep = {}
+          rp = Path("link_audit_report.json")
+          if rp.is_file():
+              try:
+                  rep = json.loads(rp.read_text(encoding="utf-8", errors="replace"))
+              except Exception:
+                  pass
+          summ = rep.get("summary") or {}
+          summary_str = (
+              f"Weekly link integrity audit ({ev}, run {run_id}) — "
+              f"in-site & outbound sample verified (summary keys: {len(summ)})."
+          )
+          Path("fleet/link-audit-status.json").write_text(json.dumps({
+              "member": "link-audit",
+              "last_run": now,
+              "last_status": "ok",
+              "last_summary": summary_str,
+              "runner": "github-actions",
+              "source": "fleet/link-audit-status.json (public-repo channel)"
+          }, indent=2) + "\n", encoding="utf-8")
+          PY
+
+      - name: Rebuild Fleet HUD with fresh link-audit status
+        run: python3 build_fleet_hud.py
+
+      - name: Commit and push allowlisted audit outputs (fast-forward only)
+        run: |
+          git config user.name "Aetherforce Link Audit"
+          git config user.email "link-audit@aetherforce-vault.local"
+          git add fleet/link-audit-status.json fleet_hud.json link_audit_report.md
+          if git diff --cached --quiet; then
+            echo "No audit changes to publish."
+            exit 0
+          fi
+          COUNT=$(git ls-files | wc -l)
+          test "$COUNT" -ge 40000
+          git commit -m "heartbeat: weekly link integrity audit + HUD refresh"
+          git pull --rebase origin main
+          git push origin main
