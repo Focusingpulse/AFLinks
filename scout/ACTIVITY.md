@@ -1,5 +1,9 @@
 ## 2026-12-26
 
+### Scooter (Multilingual Scout — Sovereign Hybrid Scheduled Run) — 14:02 UTC
+**+7 verified multilingual primaries (IT / JA / FR / UK / SR / ES / RU) — resolved Upgrade Bank #001 (GINGER Gran Sasso) & #011 (Chardin Dirac-Milne HAL), advanced #266 (Matsumoto Hokkaido), #281 (Stakhov Kharkiv/Belgrade/La Plata), #263 (Ball Lightning + ACS FTIR plasmoids)**
+Published `sources/2026-12-26-scout-finds.md`, updated `family_ledger.json` additively, and flagged 4 fragile single-maintainer mirrors (`mi.sanu.ac.rs/vismath`, `www2.fisica.unlp.edu.ar`, `ivanik3.narod.ru`, `project1947.com`) for Wayback preservation.
+
 ### Scooter (Multilingual Scout — Wave 2) — 04:40 UTC
 **+7 verified primaries — resolved Upgrade Bank #282 (Zeising 1854 DE, Hambidge 1920, Ghyka 1946), #279 (Montagnier 2015 arXiv:1501.01620), #283 (Gilbert Ling 1962 + endangered gilbertling.org), and #268 (Shnoll Lab + Cahill 2014 + HAL 2021)**
 Published `sources/2026-12-26-scout-finds-sovereign-revival.md` and flagged `gilbertling.org` for priority Wayback preservation.
