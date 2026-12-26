@@ -1,9 +1,9 @@
 {
   "schema_version": 2,
   "architecture": "sovereign-hybrid",
-  "generated_at": "2026-12-26T05:06:30Z",
-  "input_head": "e221e2d2f 2026-12-26 04:50:54 +0000",
-  "tracked_files": 126758,
+  "generated_at": "2026-12-26T05:08:03Z",
+  "input_head": "93b43e868 2026-12-25 22:07:05 -0700",
+  "tracked_files": 126769,
   "summary": {
     "total_lanes": 22,
     "active_configured": 9,
@@ -24,7 +24,7 @@
     "pages_translated": 16595,
     "declassified": 249,
     "paradigm_lenses_docs": 131518,
-    "paradigm_lenses_generated_at": "2026-12-26T04:50:53Z",
+    "paradigm_lenses_generated_at": "2026-12-26T05:08:02Z",
     "briefings_count": 181,
     "newest_briefing_date": "2026-12-26"
   },
@@ -47,11 +47,11 @@
         "fleet/heartbeat-status.json"
       ],
       "mission": "Zero-cost mechanical backbone — rebuilds the Fleet HUD, Paradigm Map, and Briefings Index with 40k-file and non-regression safety gates.",
-      "last_run": "2026-12-26T04:50:27Z",
+      "last_run": "2026-12-26T05:07:44Z",
       "last_status": "ok",
-      "last_summary": "Sovereign Hybrid Heartbeat (push, run 51898985441) — rebuilt fleet_hud.json, synthesis_index.json, and paradigm_lenses.json with safety gates passing.",
+      "last_summary": "Sovereign Hybrid Heartbeat (push, run 51900788095) — rebuilt fleet_hud, paradigm_lenses, briefings, Aetherforce Evidence Trails, Archive Graph v2, Curated Recall, and AI Retrieval Pack.",
       "health": "live",
-      "age_hours": 0.3
+      "age_hours": 0.0
     },
     {
       "member": "clobber-guardian",
@@ -72,7 +72,7 @@
       "last_status": "ok",
       "last_summary": "Clobber Guardian active on main (.github/workflows/clobber-guardian.yml) — protects 126,744 tracked files against mass-deletion pushes hourly and on every push.",
       "health": "live",
-      "age_hours": 1.0
+      "age_hours": 1.1
     },
     {
       "member": "link-audit",
@@ -94,7 +94,7 @@
       "last_status": "ok",
       "last_summary": "Wave 2 activation: weekly Link Integrity & Endangered Host Audit (.github/workflows/vault-link-audit.yml) armed for Sundays 03:30 UTC + manual dispatch.",
       "health": "live",
-      "age_hours": 0.4
+      "age_hours": 0.5
     },
     {
       "member": "scout",
@@ -160,7 +160,7 @@
       "last_status": "ok",
       "last_summary": "Wave 2 Scribe & Forge lane armed (Mon/Wed/Fri 06:30 UTC). Standing QC intact (225 translations valid, 0 mojibake, 5/5 manifests full). Queued Zeising 1854 DE (bsb10255661) primary-excerpt translation and Wave 2 scout-find QC pass.",
       "health": "live",
-      "age_hours": 0.4
+      "age_hours": 0.5
     },
     {
       "member": "watchtower",
@@ -181,7 +181,7 @@
       "last_status": "ok",
       "last_summary": "Wave 2 Sovereign Hybrid activation verified: PR #1 merged to main, Clobber Guardian passed, Vault Heartbeat + Link Sentinel GitHub Actions armed, 9 active lanes green, 0 overdue, 126,753+ tracked files intact, publish boundary clean. Weekly synthesis Issue 6 armed for Fridays 16:00 UTC.",
       "health": "live",
-      "age_hours": 0.4
+      "age_hours": 0.5
     },
     {
       "member": "legal-watch",
@@ -202,7 +202,7 @@
       "last_status": "ok",
       "last_summary": "Wave 2 custodian armed (paired with Watchtower Fridays 16:00 UTC). Verified provenance notices on inaugural Wave 2 Scout & Paradigm reports; ready for weekly scientific-research copyright & fair-use horizon scans.",
       "health": "live",
-      "age_hours": 0.4
+      "age_hours": 0.5
     },
     {
       "member": "takedown-watch",
@@ -223,7 +223,7 @@
       "last_status": "ok",
       "last_summary": "Wave 2 boundary custodian armed (Fridays 16:00 UTC). Verified public/private publish boundary clean (0 unauthorized full-text mirrors; third-party provenance notices present on all new Wave 2 source links).",
       "health": "live",
-      "age_hours": 0.4
+      "age_hours": 0.5
     },
     {
       "member": "drunvalo",
@@ -267,7 +267,7 @@
       "last_status": "ok",
       "last_summary": "Field & Trajectory Digest Issue 32 (gear 1, free deepseek/deepseek-v4.1-flash, openrouter, ctx 1,048,576; no quota error, no gear-2) at HEAD 78c633e (epoch 2; --no-checkout/--no-cone narrow cone, FIRST TRY = 13th consecutive; git ls-files = git ls-tree -r main = 126,488; 44 files materialised; library_feed.json read as a git blob, 36,411,845 B @13:16:34Z, NOT the raw CDN which served stale after the last fresh push). THE DAY: the archive absorbed its largest intake ever - +4,609 entries (126,517",
       "health": "paused",
-      "age_hours": 1695.0
+      "age_hours": 1695.1
     },
     {
       "member": "cure-8er",
@@ -334,7 +334,7 @@
       "last_status": "ok",
       "last_summary": "+10 people since last run 731->741 | added 10 persons, 14 works, 4 practical this run; 10 legacy researchers appended; gate ok | gear overdrive",
       "health": "paused",
-      "age_hours": 1708.9
+      "age_hours": 1709.0
     },
     {
       "member": "polyglot-scout-a",
@@ -355,7 +355,7 @@
       "last_status": "ok",
       "last_summary": "+2 finds since last run (71->73) | 10 finds pl/el/it/hu/en/ru/ar, gear overdrive",
       "health": "paused",
-      "age_hours": 1705.0
+      "age_hours": 1705.1
     },
     {
       "member": "polyglot-scout-b",
