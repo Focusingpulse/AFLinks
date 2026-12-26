@@ -1,0 +1,174 @@
+{
+  "schema": "death-certificates-index-v1",
+  "generated_at": "2026-12-26T05:06:32Z",
+  "count": 5,
+  "certificates": [
+    {
+      "slug": "cosmophysical-decay-fluctuations-shnoll",
+      "claim": "Fine-structure histogram shapes in stochastic chemical, biological, and radioactive-decay measurements exhibit non-Poisson sidereal and cosmophysical periodicities (the Shnoll Effect)",
+      "status": "contested-active",
+      "confidence": "medium",
+      "cause_of_death": [
+        "subjective-histogram-matching",
+        "environmental-drift-confounding",
+        "lack-of-open-raw-time-series"
+      ],
+      "wrong_mechanism": "Relying on visual/unblinded histogram-shape comparison without automated permutation nulls and environmental shielding controls",
+      "retry_now": "Modern open-hardware bench test: deploy 3+ geographically separated temperature-stabilized reverse-biased Zener diode or SiPM dark-count loggers synced via GPS PPS, publish raw timestamped streams publicly, and run pre-registered 1,000-shuffle blinded sidereal-vs-solar histogram similarity tests with zero human visual scoring.",
+      "contradictions": [
+        {
+          "critic": "S. Pommé, G. Lutter, M. Marouli, K. Kossert, O. Nähle (Astroparticle Physics 97, 2018)",
+          "claim_challenged": "Radioactive decay constants exhibit cosmophysical or solar-rotation modulations beyond instrumental/environmental sensitivity",
+          "verdict": "null-in-precision-metrology",
+          "confidence": "high",
+          "source": "https://www.sciencedirect.com/science/article/pii/S0927650517302323"
+        }
+      ],
+      "archive_docs": [
+        63074,
+        217824,
+        219705,
+        219894,
+        223700
+      ],
+      "file": "synthesis/death-certificates/cosmophysical-decay-fluctuations-shnoll.json"
+    },
+    {
+      "slug": "golden-section-morphological-law",
+      "claim": "The golden ratio (phi = 1.618...) acts as a universal morphological law governing human body proportions, classical Greek architecture, and biological growth (Zeising-Hambidge-Ghyka proportion doctrine)",
+      "status": "refined",
+      "confidence": "high",
+      "cause_of_death": [
+        "retrospective-measurement-cherry-picking",
+        "conflation-of-aesthetic-preference-with-physical-packing-dynamics"
+      ],
+      "wrong_mechanism": "Treating phi as a mystical static ruler across arbitrary paintings/buildings instead of an emergent irrational-angle attractor in dynamical packing and wave-interference systems (phyllotaxis, quasicrystals, KAM tori)",
+      "retry_now": "Automated 3D photogrammetry & dynamical-growth test: instead of drawing hand-picked lines over photos, run open-source 3D mesh/phyllotaxis scripts measuring divergence angles and Fibonacci parastichy transitions across botanical meristems and wave-resonance modes against randomized geometric null models.",
+      "contradictions": [
+        {
+          "critic": "George Markowsky (College Mathematics Journal, 1992) & V.P. Zubov (1937)",
+          "claim_challenged": "Human body ratios and Parthenon facades uniquely converge on phi beyond ordinary measurement leeway",
+          "verdict": "refuted-for-cherry-picked-static-ratios",
+          "confidence": "high",
+          "source": "sources/2026-12-26-scout-finds-sovereign-revival.md"
+        }
+      ],
+      "archive_docs": [
+        63967,
+        65549,
+        82174,
+        121034,
+        217817
+      ],
+      "file": "synthesis/death-certificates/golden-section-morphological-law.json"
+    },
+    {
+      "slug": "lenr-pons-epstein-cavitation",
+      "claim": "Cold fusion via palladium lattice produces excess heat",
+      "status": "resurfaced",
+      "confidence": "high",
+      "cause_of_death": [
+        "dismissal",
+        "replication-failure",
+        "wrong-mechanism"
+      ],
+      "wrong_mechanism": "Palladium metal lattice; surviving thread is cavitation in water (LeClair/Prometheus)",
+      "retry_now": "Cavitation LENR test: micro-PIV imaging of bubble collapse in water reactor; nano-calorimetry of LeClair-type water hammer; GPU CFD of shock-induced transmutation. Instrumentation now exists to test the surviving thread independently of palladium-lattice apparatus.",
+      "contradictions": [],
+      "archive_docs": [
+        529,
+        530,
+        576,
+        1314,
+        2088,
+        2650,
+        2656,
+        3115,
+        3116,
+        3206,
+        4227,
+        2576,
+        2683,
+        2462,
+        2946,
+        22647,
+        57814,
+        432,
+        780,
+        5481
+      ],
+      "file": "synthesis/death-certificates/lenr-pons-epstein-cavitation.json"
+    },
+    {
+      "slug": "structured-cell-association-induction",
+      "claim": "Intracellular water is physically structured by polarized protein multilayers (Ling's Association-Induction Hypothesis / Pollack's Exclusion Zone), not an unstructured dilute solution governed solely by membrane pumps",
+      "status": "contested-active",
+      "confidence": "high",
+      "cause_of_death": [
+        "paradigm-lock-in",
+        "conflation-of-bulk-vs-interfacial-regimes",
+        "unseparated-diffusiophoresis-confound"
+      ],
+      "wrong_mechanism": "Conflating persistent bulk-liquid water memory (refuted at ~50 fs in neat water) with interfacial charge-separated exclusion zones near hydrophilic polymers/proteins",
+      "retry_now": "Blinded solid-interface test: measure Nafion + microsphere exclusion zone thickness under mid-IR (3100 nm) vs visible sham illumination while simultaneously logging local pH/ionic conductivity gradients and blinded sample swaps — directly separating interfacial EZ structuring from diffusiophoresis and analyst bias.",
+      "contradictions": [
+        {
+          "critic": "Max Planck Institute / Bonn 2026 PNAS optical study",
+          "claim_challenged": "Visible/NIR illumination alters bulk or air-interface H-bonding structure of neat water",
+          "verdict": "ceiling-established",
+          "confidence": "high",
+          "source": "synthesis/validations/2026-10-16-visible-light-interfacial-water-no-change-bonn-2026.md"
+        },
+        {
+          "critic": "Diffusiophoresis / ion-exchange transport critique",
+          "claim_challenged": "Microsphere exclusion near Nafion proves a macroscopically crystalline H3O2 phase rather than local pH/ion-gradient drift",
+          "verdict": "mechanism-open",
+          "confidence": "medium",
+          "source": "synthesis/validations/2026-10-16-ez-water-cryoprotectants-independent-lab-czech-2026.md"
+        }
+      ],
+      "archive_docs": [
+        491,
+        2304,
+        3198,
+        3721,
+        17136,
+        1459497,
+        1461460
+      ],
+      "file": "synthesis/death-certificates/structured-cell-association-induction.json"
+    },
+    {
+      "slug": "water-dna-electromagnetic-transduction",
+      "claim": "Low-frequency electromagnetic signatures recorded from diluted DNA solutions can be transmitted digitally and used to reconstruct the matching DNA sequence in pure water via PCR (Gariaev-Poponin / Montagnier wave-genetics lineage)",
+      "status": "unreplicated-open",
+      "confidence": "high",
+      "cause_of_death": [
+        "lack-of-blinded-independent-pcr-replication",
+        "pcr-amplicon-contamination-risk",
+        "missing-genesis-primary-1995"
+      ],
+      "wrong_mechanism": "Unblinded single-consortium PCR runs without independent reagent-clean receiving labs and sham-signal negative controls cannot rule out trace amplicon contamination",
+      "retry_now": "Pre-registered blinded two-lab digital-transfer PCR test: Lab A encodes 10 target DNA WAV files + 10 scrambled/blank control WAVs under cryptographic hashes; Lab B (which has never handled the target plasmid) exposes sealed fresh PCR master-mix tubes inside mu-metal shielding, sequences all positives by Sanger/NGS, and unblinds only after sequencing results are locked.",
+      "contradictions": [
+        {
+          "critic": "Independent molecular-biology PCR contamination & blinding critique",
+          "claim_challenged": "Receiving-tube PCR amplification originates from digitally transduced water nanostructures rather than trace template contamination or unblinded protocol bias",
+          "verdict": "unreplicated-critical-gap",
+          "confidence": "high",
+          "source": "sources/2026-12-26-scout-finds-sovereign-revival.md"
+        }
+      ],
+      "archive_docs": [
+        1659,
+        1660,
+        3164,
+        3165,
+        3306,
+        3307,
+        4301
+      ],
+      "file": "synthesis/death-certificates/water-dna-electromagnetic-transduction.json"
+    }
+  ]
+}

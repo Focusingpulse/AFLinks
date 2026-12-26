@@ -1,200 +1,304 @@
 #!/usr/bin/env python3
-"""build_archive_graph.py — emit the entity graph contract + curated-core bindings.
+"""build_archive_graph.py — Sovereign Hybrid entity graph builder (v2).
 
-Phase 1 (architecture debate verdict): the archive's pattern-spotting payoff
-needs doc→concept→person bindings that agents can read WITHOUT re-deriving
-joins across four files. This emits:
+Reads directly from public-repo sources (zero dependency on Letta's private
+living-library mount, while remaining backward-compatible if `--ll` is passed):
+  - database/person-index.json          (700 curated researchers — list or dict)
+  - database/research-index.json        (1,127 curated research works — list or dict)
+  - taxonomy/concepts.json              (L2 concept vocabulary)
+  - synthesis/synthesis_index.json      (181+ Fleet Briefings & Paradigm Signals)
+  - synthesis/death-certificates/*.json (Wrong-Turn Death Certificates + CONTRADICTS edges)
+  - aetherforce_evidence.json           (Aetherforce validation anchors & Unexplored Veins)
 
-  archive-graph.json           — nodes (person/work/translation/concept/lang)
-                                + typed edges, versioned, served by the site.
-  database/curated-core-bindings.json (living-library) — per-work bindings:
-                                work -> persons, concepts, language,
-                                translations. Fills the empty seam for the
-                                curated core (translations + research works).
+Typed edges (v2 — conservative, zero fabricated links):
+  authored_by      work -> person          (matched by id / romanized name / surname token)
+  concept          work -> concept         (research-index concepts/themes)
+  language         work -> lang:<code>
+  refs             work -> work            (explicit cross_references / cross_refs)
+  briefing_lens    briefing -> concept     (Paradigm & Founder lane assignments)
+  death_cert_doc   death_cert -> doc:<id>  (verified archive_docs IDs)
+  contradicts      death_cert -> critic    (explicit claim-vs-critic empirical rails)
+  af_evidence      concept -> af_verdict   (Aetherforce anchor / unexplored vein)
 
-Typed edges (v1):
-  authored_by       work -> person        (research-index author_ids)
-  translated        translation -> work   (matched by url / normalized title)
-  domain            work -> concept       (research-index domains)
-  concept           translation -> concept (translation domain -> concept)
-  language          work -> lang:<code>
-  refs              work -> work          (research-index cross_references if any)
-
-Usage: python3 build_archive_graph.py [--aflinks .] [--ll LL] [--out archive-graph.json]
-Pure stdlib. Safe to run any time; the aflinks-sync cron can rebuild it.
+Pure stdlib, fast (<2s), safe to run inside GitHub Actions Vault Heartbeat.
 """
-import argparse, glob, json, os, re, sys, datetime
 
-def load_json(path, default=None):
+import argparse
+import datetime as dt
+import json
+import os
+import re
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent
+
+
+def load_json(path: Path, default=None):
+    if not path.is_file():
+        return default
     try:
-        with open(path, encoding="utf-8") as f:
-            return json.load(f)
+        return json.loads(path.read_text(encoding="utf-8", errors="replace"))
     except Exception:
         return default
 
-def norm(s):
+
+def norm(s: str) -> str:
     s = (s or "").lower()
     s = re.sub(r"[^a-z0-9]+", " ", s)
     return re.sub(r"\s+", " ", s).strip()
 
-FRONT_RE = re.compile(r"^---\s*\n(.*?)\n---\s*\n", re.DOTALL)
-def parse_frontmatter(path):
-    try:
-        raw = open(path, encoding="utf-8").read()
-    except Exception:
-        return {}, ""
-    meta = {}
-    m = FRONT_RE.match(raw)
-    body = raw
-    if m:
-        fm, body = m.group(1), raw[m.end():]
-        for line in fm.splitlines():
-            if ":" in line:
-                k, v = line.split(":", 1)
-                meta[k.strip()] = v.strip().strip('"').strip("'")
-    for line in body.splitlines()[:12]:
-        bm = re.match(r"^- \*\*([^:*]+):\*\*\s*(.*)$", line.strip())
-        if bm:
-            meta.setdefault(bm.group(1).strip(), bm.group(2).strip())
-    return meta, body
 
-def main():
-    ap = argparse.ArgumentParser()
-    ap.add_argument("--aflinks", default="/root/workspace/AFLinks")
-    ap.add_argument("--ll", default=None)
+def iter_persons(raw) -> list[dict]:
+    if not isinstance(raw, dict):
+        return []
+    p = raw.get("persons")
+    if isinstance(p, list):
+        return [x for x in p if isinstance(x, dict)]
+    if isinstance(p, dict):
+        out = []
+        for name, rec in p.items():
+            if isinstance(rec, dict):
+                out.append({"id": rec.get("id") or ("p_" + norm(name)), "name": rec.get("romanized_name") or name, **rec})
+        return out
+    return []
+
+
+def iter_works(raw) -> list[dict]:
+    if not isinstance(raw, dict):
+        return []
+    w = raw.get("works")
+    if isinstance(w, list):
+        return [x for x in w if isinstance(x, dict)]
+    if isinstance(w, dict):
+        out = []
+        for wid, rec in w.items():
+            if isinstance(rec, dict):
+                out.append({"id": wid, **rec})
+        return out
+    return []
+
+
+def main() -> int:
+    ap = argparse.ArgumentParser(description="Build public-repo entity graph (archive-graph.json)")
+    ap.add_argument("--aflinks", default=str(ROOT))
     ap.add_argument("--out", default="archive-graph.json")
     args = ap.parse_args()
 
-    ll = args.ll or os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..")
-    ll = os.path.realpath(ll)
-    db = os.path.join(ll, "database")
-    feed = load_json(os.path.join(args.aflinks, "library_feed.json"), {})
+    base = Path(args.aflinks).resolve()
 
-    # ---- nodes ----
+    # 1. Concepts (L2 vocabulary)
+    concepts_doc = load_json(base / "taxonomy" / "concepts.json", {}) or {}
     concepts = {}
-    for cid, cname in (feed.get("seam", {}).get("concept_names", {}) or {}).items():
-        concepts[cid] = cname or cid
-    concept_map = load_json(os.path.join(db, "taxonomy", "concept-map.json"), {})
-    for dn in (concept_map.get("domains", {}) or {}):
-        concepts.setdefault("d_" + norm(dn), dn)
-    concept_nodes = [{"id": cid, "name": cname} for cid, cname in sorted(concepts.items())]
+    concept_nodes = []
+    for c in concepts_doc.get("concepts") or []:
+        if isinstance(c, dict) and c.get("id"):
+            cid = c["id"]
+            cname = c.get("name") or cid
+            concepts[cid] = cname
+            concept_nodes.append({
+                "id": cid,
+                "name": cname,
+                "theme": c.get("theme") or "",
+                "is_paradigm": cid.startswith("p_"),
+            })
 
-    person_idx = load_json(os.path.join(db, "persons", "person-index.json"), {})
-    persons = person_idx.get("persons", {}) if isinstance(person_idx, dict) else {}
+    # 2. Curated Researchers (database/person-index.json)
+    person_idx = load_json(base / "database" / "person-index.json", {}) or {}
     person_nodes = []
-    person_by = {}
-    for name, rec in persons.items():
-        pid = rec.get("id") or ("p_" + norm(name))
-        person_by.setdefault(norm(name), pid)
-        person_by.setdefault(pid, pid)
+    person_lookup = {}
+    for rec in iter_persons(person_idx):
+        pid = rec.get("id") or ("p_" + norm(rec.get("name", "")))
+        name = rec.get("name") or rec.get("romanized_name") or pid
         person_nodes.append({
             "id": pid,
-            "name": rec.get("romanized_name") or name,
-            "known_as": rec.get("known_as", [])[:3],
-            "domains": (rec.get("primary_contributions") or [])[:3],
+            "name": name,
+            "nationality": rec.get("nationality") or "",
+            "domains": (rec.get("domains") or rec.get("primary_contributions") or [])[:4],
         })
+        person_lookup[pid] = pid
+        person_lookup[norm(pid)] = pid
+        person_lookup[norm(name)] = pid
+        parts = norm(name).split()
+        if parts and len(parts[-1]) >= 5:
+            person_lookup.setdefault(parts[-1], pid)
 
-    work_idx = load_json(os.path.join(db, "research", "research-index.json"), {})
-    works = work_idx.get("works", {}) if isinstance(work_idx, dict) else {}
-    work_nodes, work_edges = [], []
-    work_by_url, work_by_title = {}, {}
-    for wid, rec in works.items():
+    # 3. Curated Works (database/research-index.json)
+    work_idx = load_json(base / "database" / "research-index.json", {}) or {}
+    work_nodes = []
+    edges = []
+    seen_edges = set()
+
+    def add_edge(etype: str, src: str, dst: str, meta: dict | None = None):
+        key = (etype, src, dst)
+        if key in seen_edges:
+            return
+        seen_edges.add(key)
+        e = {"type": etype, "from": src, "to": dst}
+        if meta:
+            e.update(meta)
+        edges.append(e)
+
+    work_ids = set()
+    raw_works = iter_works(work_idx)
+    for rec in raw_works:
+        wid = rec.get("id")
+        if wid:
+            work_ids.add(wid)
+
+    for rec in raw_works:
+        wid = rec.get("id")
+        if not wid:
+            continue
+        title = rec.get("title_en") or rec.get("title") or wid
+        lang = rec.get("language") or ""
         work_nodes.append({
             "id": wid,
-            "title": rec.get("title_en") or rec.get("title"),
-            "lang": rec.get("language"),
-            "authors": rec.get("authors", [])[:3],
-            "url": rec.get("url"),
-            "host": rec.get("host"),
-            "domains": rec.get("domains", [])[:4],
+            "title": str(title)[:180],
+            "lang": lang,
+            "translated": bool(rec.get("translated")),
+            "date": rec.get("date") or "",
+            "themes": (rec.get("themes") or rec.get("domains") or [])[:4],
         })
-        for aid in rec.get("author_ids", []) or []:
-            work_edges.append({"type": "authored_by", "from": "work:" + wid, "to": "person:" + aid})
-        for d in rec.get("domains", []) or []:
-            work_edges.append({"type": "domain", "from": "work:" + wid, "to": "concept:" + concepts.setdefault("d_" + norm(d), d)})
-        if rec.get("url"):
-            work_by_url[norm(rec["url"])] = wid
-        if rec.get("title_en") or rec.get("title"):
-            work_by_title[norm(rec.get("title_en") or rec.get("title"))] = wid
-
-    # ---- translations ----
-    tdir = os.path.join(ll, "translations")
-    translation_nodes, trans_edges, bindings = [], [], []
-    by_key = {}
-    for path in sorted(glob.glob(os.path.join(tdir, "*.md")), reverse=True):
-        meta, _ = parse_frontmatter(path)
-        title = meta.get("name") or os.path.basename(path)
-        key = norm(title)
-        if key not in by_key:  # newest revision wins
-            by_key[key] = (path, meta, title)
-    for path, meta, title in by_key.values():
-        tid = "t_" + (re.sub(r"^[\d-]*", "", os.path.basename(path)).replace(".md", "") or norm(title)[:40])
-        lang = meta.get("source_language") or meta.get("language") or ""
-        src = meta.get("Source URL") or meta.get("source_url") or ""
-        domain = meta.get("domain") or ""
-        translation_nodes.append({"id": tid, "title": title, "lang": lang, "source_url": src, "domain": domain, "file": os.path.basename(path)})
         if lang:
-            trans_edges.append({"type": "language", "from": "translation:" + tid, "to": "lang:" + norm(lang)})
-        if domain:
-            trans_edges.append({"type": "concept", "from": "translation:" + tid, "to": "concept:" + concepts.setdefault("d_" + norm(domain), domain)})
-        # link to work by url or EXACT normalized title — a loose matcher
-        # would attach everything to whichever work has the longest title,
-        # which is worse than no link (under-promise, don't fabricate edges).
-        wid = work_by_url.get(norm(src)) if src else None
-        if not wid:
-            wid = work_by_title.get(key)
-        if wid:
-            trans_edges.append({"type": "translated", "from": "translation:" + tid, "to": "work:" + wid})
-        # person mentions: known_as/romanized name appearing in the title
-        tnorm = norm(title)
-        for pnode in person_nodes:
-            pnames = [pnode["name"]] + pnode.get("known_as", [])
-            if any(norm(pn) and norm(pn) in tnorm for pn in pnames if len(norm(pn)) > 5):
-                trans_edges.append({"type": "mentions", "from": "translation:" + tid, "to": "person:" + pnode["id"]})
-                break
-        # curated-core binding
-        bindings.append({
-            "work_id": wid,
-            "translation_id": tid,
-            "title": title,
-            "language": lang,
-            "domain": domain,
-            "source_url": src,
-            "persons": work_nodes and (works.get(wid, {}).get("author_ids", []) or []) or [],
-            "translation_file": os.path.basename(path),
-            "date": os.path.basename(path)[:10],
-        })
+            add_edge("language", f"work:{wid}", f"lang:{norm(lang)}")
 
-    nodes = {
-        "concept": concept_nodes,
-        "person": person_nodes,
-        "work": work_nodes,
-        "translation": translation_nodes,
-    }
-    edges = work_edges + trans_edges
+        # Author links (id or exact normalized name/surname)
+        for a in (rec.get("author_ids") or []) + (rec.get("authors") or []):
+            if not isinstance(a, str) or not a.strip():
+                continue
+            pid = person_lookup.get(a) or person_lookup.get(norm(a))
+            if pid:
+                add_edge("authored_by", f"work:{wid}", f"person:{pid}")
+
+        # Concept links
+        for cid in rec.get("concepts") or []:
+            if isinstance(cid, str) and cid:
+                if cid not in concepts:
+                    concepts[cid] = cid
+                    concept_nodes.append({"id": cid, "name": cid, "theme": "", "is_paradigm": cid.startswith("p_")})
+                add_edge("concept", f"work:{wid}", f"concept:{cid}")
+
+        # Explicit cross-references to other works in the DB
+        for ref in (rec.get("cross_references") or []) + (rec.get("cross_refs") or []):
+            if isinstance(ref, str) and ref in work_ids and ref != wid:
+                add_edge("refs", f"work:{wid}", f"work:{ref}")
+
+    # 4. Fleet Briefings (synthesis/synthesis_index.json)
+    briefings_raw = load_json(base / "synthesis" / "synthesis_index.json", []) or []
+    briefing_nodes = []
+    concept_by_name = {norm(c["name"]): c["id"] for c in concept_nodes}
+    for b in briefings_raw:
+        if not isinstance(b, dict) or not b.get("slug"):
+            continue
+        bid = b["slug"]
+        briefing_nodes.append({
+            "id": bid,
+            "title": (b.get("title") or "")[:160],
+            "kind": b.get("kind") or "",
+            "date": b.get("date") or "",
+            "author": b.get("author") or "",
+            "path": b.get("path") or "",
+        })
+        p_name = b.get("paradigm")
+        if p_name:
+            cid = concept_by_name.get(norm(p_name))
+            if cid:
+                add_edge("briefing_lens", f"briefing:{bid}", f"concept:{cid}")
+
+    # 5. Wrong-Turn Death Certificates + CONTRADICTS edges
+    dc_dir = base / "synthesis" / "death-certificates"
+    dc_nodes = []
+    if dc_dir.is_dir():
+        for p in sorted(dc_dir.glob("*.json")):
+            if p.name == "index.json":
+                continue
+            dc = load_json(p)
+            if not isinstance(dc, dict) or not dc.get("slug"):
+                continue
+            slug = dc["slug"]
+            dc_nodes.append({
+                "id": slug,
+                "claim": dc.get("claim", ""),
+                "status": dc.get("status", ""),
+                "confidence": dc.get("confidence", ""),
+                "retry_now": (dc.get("retry_now") or "")[:240],
+                "file": f"synthesis/death-certificates/{p.name}",
+            })
+            for doc_id in dc.get("archive_docs") or []:
+                add_edge("death_cert_doc", f"death_cert:{slug}", f"doc:{doc_id}")
+            for contra in dc.get("contradictions") or []:
+                if isinstance(contra, dict) and contra.get("critic"):
+                    cid_target = "critic:" + norm(contra["critic"])[:48].replace(" ", "-")
+                    add_edge(
+                        "contradicts",
+                        f"death_cert:{slug}",
+                        cid_target,
+                        {
+                            "critic": contra.get("critic"),
+                            "verdict": contra.get("verdict", ""),
+                            "confidence": contra.get("confidence", "medium"),
+                        },
+                    )
+
+    # 6. Aetherforce Evidence Trails (aetherforce_evidence.json)
+    af_ev = load_json(base / "aetherforce_evidence.json", {}) or {}
+    for trail in af_ev.get("trails") or []:
+        cid = trail.get("concept_id")
+        if cid:
+            add_edge(
+                "af_evidence",
+                f"concept:{cid}",
+                f"aetherforce:{trail.get('verdict', 'bridge')}",
+                {
+                    "archive_docs": trail.get("archive_docs", 0),
+                    "af_posts": trail.get("af_posts", 0),
+                    "silo_span": trail.get("silo_span", 0),
+                },
+            )
+
+    edge_counts = {}
+    for e in edges:
+        et = e["type"]
+        edge_counts[et] = edge_counts.get(et, 0) + 1
+
     graph = {
         "_meta": {
-            "schema": "aflinks-graph-v1",
-            "version": 1,
-            "generated_at": datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
+            "schema": "aflinks-graph-v2",
+            "version": 2,
+            "generated_at": dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
+            "source": "public-repo (database/ + taxonomy/ + synthesis/ + aetherforce_evidence.json)",
         },
-        "stats": {k: len(v) for k, v in nodes.items()} | {"edges": len(edges)},
-        "nodes": nodes,
+        "stats": {
+            "concepts": len(concept_nodes),
+            "persons": len(person_nodes),
+            "works": len(work_nodes),
+            "briefings": len(briefing_nodes),
+            "death_certificates": len(dc_nodes),
+            "total_nodes": len(concept_nodes) + len(person_nodes) + len(work_nodes) + len(briefing_nodes) + len(dc_nodes),
+            "total_edges": len(edges),
+            "edges_by_type": edge_counts,
+        },
+        "nodes": {
+            "concept": concept_nodes,
+            "person": person_nodes,
+            "work": work_nodes,
+            "briefing": briefing_nodes,
+            "death_cert": dc_nodes,
+        },
         "edges": edges,
     }
-    with open(args.out, "w", encoding="utf-8") as f:
-        json.dump(graph, f, ensure_ascii=False, indent=1)
-    print(f"archive-graph.json: {graph['stats']}")
 
-    # curated-core-bindings.json → living-library/database/
-    out_bind = os.path.join(db, "curated-core-bindings.json")
-    with open(out_bind, "w", encoding="utf-8") as f:
-        json.dump({
-            "_meta": {"schema": "curated-core-bindings-v1", "version": 1,
-                      "generated_at": graph["_meta"]["generated_at"]},
-            "bindings": bindings,
-        }, f, ensure_ascii=False, indent=1)
-    print(f"curated-core-bindings.json: {len(bindings)} bindings -> {out_bind}")
+    out_path = base / args.out
+    out_path.write_text(json.dumps(graph, ensure_ascii=False, separators=(",", ":")) + "\n", encoding="utf-8")
+    print(
+        f"{args.out} written ({out_path.stat().st_size:,} B) · "
+        f"nodes={graph['stats']['total_nodes']} (concepts={len(concept_nodes)}, persons={len(person_nodes)}, "
+        f"works={len(work_nodes)}, briefings={len(briefing_nodes)}, death_certs={len(dc_nodes)}) · "
+        f"edges={len(edges)} {edge_counts}"
+    )
+    return 0
+
 
 if __name__ == "__main__":
-    main()
+    sys.exit(main())

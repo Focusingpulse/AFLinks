@@ -662,10 +662,35 @@
                 const res = await fetch(`./${encPath}`, { cache: 'no-store' });
                 if (!res.ok) throw new Error('HTTP ' + res.status);
                 const text = await res.text();
-                document.getElementById('readerBody').innerHTML = miniMarkdown(text);
+                let bodyHtml = miniMarkdown(text);
+                // Append Phase 3 Curated Semantic Recall ("Related Threads")
+                if (window.CURATED_RECALL_MAP && e.slug) {
+                    const rec = window.CURATED_RECALL_MAP['briefing:' + e.slug];
+                    if (rec && rec.related && rec.related.length) {
+                        const rows = rec.related.map(r => {
+                            const via = (r.via || []).map(v => escHtml(v)).join(', ');
+                            const badge = r.kind === 'death-certificate' ? '⚖ Death Cert'
+                                : r.kind === 'curated-work' ? '📚 Curated Work' : '🧩 Briefing';
+                            const slugTarget = r.id.startsWith('briefing:') ? r.id.slice(9) : '';
+                            const action = slugTarget
+                                ? `<a href="#${escHtml(slugTarget)}" onclick="event.preventDefault();jumpBriefing('${escHtml(slugTarget)}')" style="color:var(--gold-bright);text-decoration:none;font-weight:600;">${escHtml(r.title)} →</a>`
+                                : (r.kind === 'death-certificate'
+                                    ? `<a href="./library.html#deathCertSection" style="color:var(--gold-bright);text-decoration:none;font-weight:600;">${escHtml(r.title)} →</a>`
+                                    : `<span style="color:var(--text);font-weight:600;">${escHtml(r.title)}</span>`);
+                            return `<li style="margin:6px 0;"><span style="font-size:0.72rem;color:var(--gold);margin-right:6px;">[${badge} · ${Math.round((r.score || 0)*100)}%]</span> ${action}${via ? ` <span style="font-size:0.75rem;color:var(--text-dim);">via ${via}</span>` : ''}</li>`;
+                        }).join('');
+                        bodyHtml += `<hr style="margin:24px 0;border:none;border-top:1px solid var(--bronze);"><h3 style="color:var(--gold-bright);margin-bottom:8px;">🔗 Related Threads (Concept-Tracing Recall)</h3><ul style="padding-left:18px;">${rows}</ul>`;
+                    }
+                }
+                document.getElementById('readerBody').innerHTML = bodyHtml;
             } catch (err) {
                 document.getElementById('readerBody').innerHTML = '<div class="reader-loading">Could not load this report. It may not be published on this site yet.</div>';
             }
+        }
+
+        function jumpBriefing(slug) {
+            const hit = synthEntries.find(e => e.slug === slug);
+            if (hit) { location.hash = '#' + slug; openBriefing(hit); }
         }
 
         function closeReader() {
@@ -681,8 +706,19 @@
 
         /* ─── Init ─── */
         async function loadSynthesis() {
+            // Load Phase 3 Curated Semantic Recall index in background
+            fetch('./curated_recall.json', { cache: 'no-store' })
+                .then(r => r.ok ? r.json() : null)
+                .then(d => {
+                    if (d && Array.isArray(d.records)) {
+                        const m = {};
+                        d.records.forEach(rec => { m[rec.id] = rec; });
+                        window.CURATED_RECALL_MAP = m;
+                    }
+                })
+                .catch(() => {});
             try {
-                const res = await fetch('./synthesis/synthesis_index.json?v=20261016191537');
+                const res = await fetch('./synthesis/synthesis_index.json', { cache: 'no-store' });
                 if (!res.ok) throw new Error('HTTP ' + res.status);
                 synthEntries = await res.json();
                 // Sanity: only keep entries that look like reports

@@ -1,0 +1,63 @@
+{
+  "schema": "wrong-turn-death-certificate-v1",
+  "slug": "water-dna-electromagnetic-transduction",
+  "claim": "Low-frequency electromagnetic signatures recorded from diluted DNA solutions can be transmitted digitally and used to reconstruct the matching DNA sequence in pure water via PCR (Gariaev-Poponin / Montagnier wave-genetics lineage)",
+  "lineage": [
+    {
+      "date": "1984-1995",
+      "event": "Moscow RAS laser-scattering observations cited as 'DNA phantom effect' (Gariaev & Poponin 1995 joint report — still unrecovered primary, upgrade-278)",
+      "doc_id": "doc:1660",
+      "notes": "Founding artifact of the wave-genetics lane; Poponin's 2002 HeartMath summary remains the widest surviving account"
+    },
+    {
+      "date": "2009-2011",
+      "event": "Nobel laureate Luc Montagnier's team reports low-frequency electromagnetic signals (EMS) from high-dilution bacterial/viral DNA solutions",
+      "doc_id": "doc:3164",
+      "notes": "Shifted wave-genetics claims into peer-reviewed biophysics journals"
+    },
+    {
+      "date": "2014-2015",
+      "event": "Montagnier, Del Giudice, Vitiello et al. publish 'Transduction of DNA information through water and electromagnetic waves' (arXiv:1501.01620; Electromagn. Biol. Med. 34(2):106-112)",
+      "doc_id": "doc:3307",
+      "notes": "Strongest falsifiable form of the claim: digital WAV transmission between labs followed by PCR reconstruction"
+    }
+  ],
+  "status": "unreplicated-open",
+  "cause_of_death": [
+    "lack-of-blinded-independent-pcr-replication",
+    "pcr-amplicon-contamination-risk",
+    "missing-genesis-primary-1995"
+  ],
+  "wrong_mechanism": "Unblinded single-consortium PCR runs without independent reagent-clean receiving labs and sham-signal negative controls cannot rule out trace amplicon contamination",
+  "killed_by": [
+    "Absence of independent blinded two-lab PCR confirmation in the decade since 2015",
+    "Standard molecular-biology critique of PCR false positives under non-blinded exposure"
+  ],
+  "contradictions": [
+    {
+      "critic": "Independent molecular-biology PCR contamination & blinding critique",
+      "claim_challenged": "Receiving-tube PCR amplification originates from digitally transduced water nanostructures rather than trace template contamination or unblinded protocol bias",
+      "verdict": "unreplicated-critical-gap",
+      "confidence": "high",
+      "source": "sources/2026-12-26-scout-finds-sovereign-revival.md"
+    }
+  ],
+  "retry_now": "Pre-registered blinded two-lab digital-transfer PCR test: Lab A encodes 10 target DNA WAV files + 10 scrambled/blank control WAVs under cryptographic hashes; Lab B (which has never handled the target plasmid) exposes sealed fresh PCR master-mix tubes inside mu-metal shielding, sequences all positives by Sanger/NGS, and unblinds only after sequencing results are locked.",
+  "confidence": "high",
+  "sources": [
+    "sources/2026-12-26-scout-finds-sovereign-revival.md",
+    "https://arxiv.org/abs/1501.01620",
+    "https://pubmed.ncbi.nlm.nih.gov/26098521/"
+  ],
+  "generated_by": "phase3-death-cert-pass, 2026-12-26",
+  "archive_docs": [
+    1659,
+    1660,
+    3164,
+    3165,
+    3306,
+    3307,
+    4301
+  ],
+  "archive_docs_note": "Verified vault records in the wave-genetics & DNA transduction lineage: Gariaev Wave Genetics II (1659), Gariaev & Poponin DNA BioComputer (1660, 4301), Montagnier Digital Homeopathy & DNA Teleportation/Transduction papers & patents (3164, 3165, 3306, 3307)."
+}

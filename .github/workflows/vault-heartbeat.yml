@@ -2,7 +2,7 @@
 #
 # Replaces vendor-dependent hourly/daily mechanical rebuilds with a guarded
 # GitHub Actions workflow. Runs every 6 hours, on manual dispatch, and whenever
-# a fleet lane pushes status/activity/report updates.
+# a fleet lane pushes status/activity/report/database updates.
 #
 # Safety invariants (from AGENTS.md & Aether-commons-kit/SECURITY.md):
 # - Never uses `git add -A`. Commits ONLY explicitly allowlisted derived artifacts.
@@ -31,7 +31,9 @@ on:
       - '*/ACTIVITY.md'
       - 'paradigm/*.md'
       - 'synthesis/*.md'
+      - 'synthesis/death-certificates/*.json'
       - 'sources/*scout-finds*.md'
+      - 'database/*.json'
       - 'taxonomy/concepts.json'
 
 permissions:
@@ -75,20 +77,21 @@ jobs:
               "member": "vault-heartbeat",
               "last_run": now,
               "last_status": "ok",
-              "last_summary": f"Sovereign Hybrid Heartbeat ({ev}, run {run_id}) — rebuilt fleet_hud.json, synthesis_index.json, and paradigm_lenses.json with safety gates passing.",
+              "last_summary": f"Sovereign Hybrid Heartbeat ({ev}, run {run_id}) — rebuilt fleet_hud, paradigm_lenses, briefings, Aetherforce Evidence Trails, Archive Graph v2, Curated Recall, and AI Retrieval Pack.",
               "runner": "github-actions",
               "source": "fleet/heartbeat-status.json (public-repo channel)"
           }, indent=2) + "\n", encoding="utf-8")
           PY
 
-      - name: Rebuild Fleet Briefings index (synthesis_index.json)
-        run: python3 build_synthesis_index.py
-
-      - name: Rebuild Paradigm Map (paradigm_lenses.json)
-        run: python3 build_paradigm_lenses.py
-
-      - name: Rebuild Lightweight Fleet HUD (fleet_hud.json)
-        run: python3 build_fleet_hud.py --check
+      - name: Rebuild Briefings, Paradigm Map, Evidence Trails, Graph v2, Recall & AI Pack
+        run: |
+          python3 build_synthesis_index.py
+          python3 build_paradigm_lenses.py
+          python3 build_aetherforce_evidence.py
+          python3 build_archive_graph.py
+          python3 build_curated_recall.py
+          python3 build_fleet_hud.py --check
+          python3 build_ai_pack.py
 
       - name: Run Watchtower staleness verification (stamps-aware)
         run: python3 watchtower/staleness_report.py --include-paused
@@ -108,22 +111,48 @@ jobs:
           assert lenses["generated_at"] != "2026-09-02T16:30:00Z", "Stale hardcoded lens timestamp"
 
           synth = json.loads(Path("synthesis/synthesis_index.json").read_text(encoding="utf-8"))
-          assert len(synth) >= 157, f"Briefings count regressed: {len(synth)}"
+          assert len(synth) >= 179, f"Briefings count regressed: {len(synth)}"
 
-          print(f"ALL POST-FLIGHT GATES PASSED: lanes={hud['summary']['total_lanes']}, lenses_docs={lenses['archive_docs']}, briefings={len(synth)}")
+          ev = json.loads(Path("aetherforce_evidence.json").read_text(encoding="utf-8"))
+          assert len(ev.get("trails") or []) == 10, "Aetherforce evidence trails incomplete"
+
+          graph = json.loads(Path("archive-graph.json").read_text(encoding="utf-8"))
+          assert graph["stats"]["total_edges"] >= 5000, f"Graph edges regressed: {graph['stats']['total_edges']}"
+
+          recall = json.loads(Path("curated_recall.json").read_text(encoding="utf-8"))
+          assert recall["items_indexed"] >= 250, f"Curated recall items regressed: {recall['items_indexed']}"
+
+          pack = json.loads(Path("vault_ai_pack.json").read_text(encoding="utf-8"))
+          assert pack["corpus"]["death_certificates"] >= 5, "Death certificates regressed"
+
+          print(
+              f"ALL POST-FLIGHT GATES PASSED: lanes={hud['summary']['total_lanes']}, "
+              f"lenses_docs={lenses['archive_docs']}, briefings={len(synth)}, "
+              f"graph_edges={graph['stats']['total_edges']}, recall={recall['items_indexed']}"
+          )
           PY
 
       - name: Commit and push allowlisted derived artifacts (fast-forward only)
         run: |
           git config user.name "Aetherforce Heartbeat"
           git config user.email "heartbeat@aetherforce-vault.local"
-          git add fleet/heartbeat-status.json fleet_hud.json paradigm_lenses.json synthesis/synthesis_index.json
+          git add \
+            fleet/heartbeat-status.json \
+            fleet_hud.json \
+            paradigm_lenses.json \
+            synthesis/synthesis_index.json \
+            aetherforce_evidence.json \
+            archive-graph.json \
+            curated_recall.json \
+            vault_ai_pack.json \
+            llms.txt \
+            synthesis/death-certificates/index.json
           if git diff --cached --quiet; then
             echo "No changes to publish."
             exit 0
           fi
           COUNT=$(git ls-files | wc -l)
           test "$COUNT" -ge 40000
-          git commit -m "heartbeat: refresh fleet HUD, paradigm lenses, and briefings index"
+          git commit -m "heartbeat: refresh HUD, lenses, evidence trails, graph v2, recall & AI pack"
           git pull --rebase origin main
           git push origin main
