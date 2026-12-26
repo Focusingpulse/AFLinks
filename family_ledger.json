@@ -235,8 +235,17 @@
       "proposed_by": "synthesist",
       "target": "GINGER experiment and Lense-Thirring frame-dragging",
       "rationale": "Mainstream GR counterpart to torsion. Bridge from Russian torsion theory to Western experiments. Missing from collection.",
-      "status": "proposed",
-      "timestamp": "2026-08-29T17:35:23.741717+00:00"
+      "status": "found",
+      "timestamp": "2026-08-29T17:35:23.741717+00:00",
+      "resolved_at": "2026-12-26T14:02:00Z",
+      "resolved_by": "scooter-sovereign-hybrid",
+      "verified_sources": [
+        "https://arxiv.org/abs/2303.12572",
+        "https://arxiv.org/html/2303.12572v1",
+        "https://arxiv.org/html/1702.02789v1",
+        "https://www.lngs.infn.it/it/ginger"
+      ],
+      "scout_report": "sources/2026-12-26-scout-finds.md"
     },
     {
       "id": "upgrade-002",
@@ -337,8 +346,16 @@
       "proposed_by": "drunvalo",
       "target": "Formal unification of Chardin's Dirac-Milne model with Debailleul's DEBA framework",
       "rationale": "Chardin's negative-mass antimatter polarizes the vacuum; Debailleul's organizational field condenses from pre-metric space. If Chardin's polarization is a special case of Debailleul's coherence condensation, the two French programs could be unified—creating a single cosmological framework eliminating dark matter, dark energy, and the vacuum catastrophe. No published attempt to relate these models.",
-      "status": "proposed",
-      "timestamp": "2026-08-31T06:00:01.000000+00:00"
+      "status": "found",
+      "timestamp": "2026-08-31T06:00:01.000000+00:00",
+      "resolved_at": "2026-12-26T14:02:00Z",
+      "resolved_by": "scooter-sovereign-hybrid",
+      "verified_sources": [
+        "https://hal.science/hal-03321635",
+        "https://arxiv.org/abs/1110.3054",
+        "https://arxiv.org/abs/0903.2446"
+      ],
+      "scout_report": "sources/2026-12-26-scout-finds.md"
     },
     {
       "id": "upgrade-012",
@@ -3096,11 +3113,18 @@
       "id": "upgrade-263",
       "proposed_by": "drunvalo",
       "date": "2026-10-13",
-      "status": "proposed",
+      "status": "in_progress",
       "target": "Ball-lightning observational genealogy corpus: Smirnov 1988, Grigoriev 2006/2019, Barry 1980 \"Ball Lightning and Bead Lightning\" (Plenum) - the data-bank books every BL statistic descends from",
       "source": " | Progress 2026-10-14: Barry 1980 full text located at gray host vdoc.pub (vdoc.pub/documents/ball-lightning-and-bead-lightning-extreme-forms-of-atmospheric-electricity-2cb4jdv3r6lg, 200, Wayback-saved; canonical Springer DOI 10.1007/978-1-4757-1710-5) - copyright class noted. Smirnov 1988 'Problema sharovoj molnii' (Nauka, 208pp) located as djvu viewer phantastike.com/science/problema_sharovoj_molnii/djvu/view/ (200, Wayback-saved) + his UFN 1992 BL review PDF bukren.my1.ru/Other/smirnov_r928b.pdf (200, Wayback-saved; uCoz endangered class). Grigoriev 2019 ZhTF 89(9) bibliographically confirmed via mathnet.ru but full-text fetch failing at scout time (mathnet 503 transient, x2).",
       "language": "English/Russian",
-      "description": "Nikitin 2025's in-text genealogy identifies these as the field's data banks. None is in the archive. Residual from upgrade-scout-019: PRR-2020 Tesla-coil lab-BL paper and the USAF-2002 quantum-vacuum plasmoid study, if located, attach here."
+      "description": "Nikitin 2025's in-text genealogy identifies these as the field's data banks. None is in the archive. Residual from upgrade-scout-019: PRR-2020 Tesla-coil lab-BL paper and the USAF-2002 quantum-vacuum plasmoid study, if located, attach here.",
+      "updated_at": "2026-12-26T14:02:00Z",
+      "verified_sources": [
+        "https://www.project1947.com/shg/bl_db.html",
+        "https://ouci.dntb.gov.ua/en/works/lDNx6wL7/",
+        "https://pubs.acs.org/jpcafh/article/117/39/9931/1594431/Further-Insight-into-the-Nature-of-Ball-Lightning"
+      ],
+      "scout_report": "sources/2026-12-26-scout-finds.md"
     },
     {
       "id": "upgrade-264",
@@ -3128,11 +3152,18 @@
       "id": "upgrade-266",
       "proposed_by": "drunvalo",
       "date": "2026-10-13",
-      "status": "proposed",
+      "status": "in_progress",
       "target": "Takaaki Matsumoto, 'Steps to the Discovery of Electro-Nuclear Collapse' - Scientist Reference Edition (Bob Greenyer remaster, 289pp, 600-dpi source)",
       "source": "",
       "language": "English",
-      "description": "The ball-lightning lane's core primary text, rescued from deteriorating originals via the Nov-Dec 2024 Kickstarter (GBP 34,582 / 212 backers). Commercial edition; known via Tim Ventura's 2026-09-26 account (Medium/Predict). Companion to the completed upgrade-scout-019 BL synthesis."
+      "description": "The ball-lightning lane's core primary text, rescued from deteriorating originals via the Nov-Dec 2024 Kickstarter (GBP 34,582 / 212 backers). Commercial edition; known via Tim Ventura's 2026-09-26 account (Medium/Predict). Companion to the completed upgrade-scout-019 BL synthesis.",
+      "updated_at": "2026-12-26T14:02:00Z",
+      "verified_sources": [
+        "https://www.lenr-canr.org/acrobat/MatsumotoTexperimenta.pdf",
+        "https://www.lenr-canr.org/acrobat/MatsumotoTcoldfusionb.pdf",
+        "https://www.lenr-canr.org/acrobat/MatsumotoTobservatiod.pdf"
+      ],
+      "scout_report": "sources/2026-12-26-scout-finds.md"
     },
     {
       "id": "upgrade-267",
@@ -3285,8 +3316,15 @@
       "target": "Stakhov, 'The Mathematics of Harmony: From Euclid to Contemporary Mathematics and Computer Science' (World Scientific 2009, ~700pp) - the flagship English monograph of the Vinnitsa school",
       "source": "commercial (World Scientific); check archive.org lending + LibGen-class mirrors",
       "language": "English",
-      "status": "proposed",
-      "description": "The harmony-program synthesis (2026-10-14) covers the school only through trinitas.ru essays. The EN monograph carries the full mathematical apparatus (algorithmic measurement theory, Fibonacci p-numbers, Q_p-matrices, golden p-proportions) plus the universal-harmony superstructure in one citable volume. Needed for any future primary-grade treatment of the school."
+      "status": "in_progress",
+      "description": "The harmony-program synthesis (2026-10-14) covers the school only through trinitas.ru essays. The EN monograph carries the full mathematical apparatus (algorithmic measurement theory, Fibonacci p-numbers, Q_p-matrices, golden p-proportions) plus the universal-harmony superstructure in one citable volume. Needed for any future primary-grade treatment of the school.",
+      "updated_at": "2026-12-26T14:02:00Z",
+      "verified_sources": [
+        "https://periodicals.karazin.ua/cscs/article/view/6222",
+        "https://www.mi.sanu.ac.rs/vismath/stakhov2013new/origins.pdf",
+        "http://www2.fisica.unlp.edu.ar/materias/algebralineal/documentos/mathharm.pdf"
+      ],
+      "scout_report": "sources/2026-12-26-scout-finds.md"
     },
     {
       "id": "upgrade-282",
