@@ -1,9 +1,9 @@
 {
   "schema_version": 2,
   "architecture": "sovereign-hybrid",
-  "generated_at": "2026-12-26T05:20:31Z",
-  "input_head": "bb68f3c8a 2026-12-25 22:14:53 -0700",
-  "tracked_files": 126782,
+  "generated_at": "2026-12-26T05:23:47Z",
+  "input_head": "df3e6359c 2026-12-25 22:22:33 -0700",
+  "tracked_files": 126785,
   "summary": {
     "total_lanes": 22,
     "active_configured": 9,
@@ -24,7 +24,7 @@
     "pages_translated": 16595,
     "declassified": 249,
     "paradigm_lenses_docs": 131518,
-    "paradigm_lenses_generated_at": "2026-12-26T05:20:29Z",
+    "paradigm_lenses_generated_at": "2026-12-26T05:23:46Z",
     "briefings_count": 181,
     "newest_briefing_date": "2026-12-26"
   },
@@ -47,11 +47,11 @@
         "fleet/heartbeat-status.json"
       ],
       "mission": "Zero-cost mechanical backbone — rebuilds the Fleet HUD, Paradigm Map, and Briefings Index with 40k-file and non-regression safety gates.",
-      "last_run": "2026-12-26T05:07:44Z",
+      "last_run": "2026-12-26T05:23:22Z",
       "last_status": "ok",
-      "last_summary": "Sovereign Hybrid Heartbeat (push, run 51900788095) — rebuilt fleet_hud, paradigm_lenses, briefings, Aetherforce Evidence Trails, Archive Graph v2, Curated Recall, and AI Retrieval Pack.",
+      "last_summary": "Sovereign Hybrid Heartbeat (push, run 51902427105) — rebuilt fleet_hud, paradigm_lenses, briefings, Aetherforce Evidence Trails, Archive Graph v2, Curated Recall, and AI Retrieval Pack.",
       "health": "live",
-      "age_hours": 0.2
+      "age_hours": 0.0
     },
     {
       "member": "clobber-guardian",
@@ -246,7 +246,7 @@
       "last_status": "ok",
       "last_summary": "clean run; DB unchanged 1127/700; 0 folds",
       "health": "paused",
-      "age_hours": 1201.3
+      "age_hours": 1201.4
     },
     {
       "member": "navigator",
@@ -288,7 +288,7 @@
       "last_status": "ok",
       "last_summary": "Fleet card live: Cure 8er section wired into site build (status.json + ACTIVITY.md). Build script now merges synthesist feed sources.",
       "health": "paused",
-      "age_hours": 2843.2
+      "age_hours": 2843.3
     },
     {
       "member": "aflinks",
@@ -311,7 +311,7 @@
       "last_status": "ok",
       "last_summary": "sync: 131428 docs, feed rebuilt",
       "health": "paused",
-      "age_hours": 1690.8
+      "age_hours": 1690.9
     },
     {
       "member": "db-entity-extractor",
@@ -397,7 +397,7 @@
       "last_status": "ok",
       "last_summary": "+3 docs | 3 trinitas 0232 golden-section articles ru to EN, 12 chunks, all complete | backlog 297 | gear overdrive",
       "health": "paused",
-      "age_hours": 1691.5
+      "age_hours": 1691.6
     },
     {
       "member": "translation-sweeper",
@@ -462,7 +462,7 @@
       "last_status": "ok",
       "last_summary": "+25 patents since last run 5->30 | 24 new patents indexed: US20260167359A1 photonic propulsion, US20260072053A1 Poynting-vortex gravity modification, US20260085669A1 thrust+reverse-rotation, US12722807 electron-momentum propulsion, WO2026022486 H2 plasma reactor, US20260159382 H2 from humid air, US2",
       "health": "paused",
-      "age_hours": 1728.1
+      "age_hours": 1728.2
     },
     {
       "member": "wizard",
