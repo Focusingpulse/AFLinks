@@ -1,5 +1,9 @@
 ## 2026-12-26
 
+### The Connector (Paradigm Signal Reports — Sovereign Hybrid Scheduled Run) — 13:02 UTC
+**+1 paradigm report — Series 60: The Goethean Wave Meets the Controlled Field Trial (+ Death Certificate #8)**
+Published `paradigm/2026-12-26-goethean-wave-meets-controlled-field-trial.md` and `synthesis/death-certificates/pfeiffer-sensitive-crystallization-biodynamic-mechanism.json`. Connected Aetherforce's 16-post Dec 22–24 Goethean/Formative Forces wave (`550` live posts; `148` Goethean posts / `26.9%` × `8,622` vault docs) to the vault's European controlled-trial rail (FiBL DOK, INBIODYN Geisenheim, Brock/Geier review) and Pfeiffer `CuCl2` crystallization primaries (`doc:1517234`, `doc:2418459`), flagged the `clobber-guardian` silent-pass staleness mismatch for Watchtower Issue 6, and set 3 dated falsification clauses through `2027-01-09`.
+
 ### The Connector (Paradigm Signal Reports — Wave 2) — 04:40 UTC
 **+1 paradigm report — Series 59: The Sovereign Turn Completed**
 Published `paradigm/2026-12-26-the-sovereign-turn-completed.md` answering Navigator Issue 32's paradigm-recompute experiment across all 131,518 docs (Goethean Method 10.8x to 8,622; Consciousness & Matter 4.2x to 7,373) and setting 3 dated Wave 2 falsification clauses.
