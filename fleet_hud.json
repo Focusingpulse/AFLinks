@@ -1,16 +1,16 @@
 {
   "schema_version": 2,
   "architecture": "sovereign-hybrid",
-  "generated_at": "2026-12-26T05:20:31Z",
-  "input_head": "bb68f3c8a 2026-12-25 22:14:53 -0700",
-  "tracked_files": 126782,
+  "generated_at": "2026-12-26T05:34:38Z",
+  "input_head": "df3e6359c 2026-12-25 22:22:33 -0700",
+  "tracked_files": 126785,
   "summary": {
-    "total_lanes": 22,
-    "active_configured": 9,
-    "live": 9,
+    "total_lanes": 24,
+    "active_configured": 14,
+    "live": 14,
     "aging": 0,
     "stale": 0,
-    "paused": 12,
+    "paused": 9,
     "completed": 1,
     "awaiting": 0,
     "retired": 0
@@ -46,12 +46,12 @@
         "synthesis/synthesis_index.json",
         "fleet/heartbeat-status.json"
       ],
-      "mission": "Zero-cost mechanical backbone — rebuilds the Fleet HUD, Paradigm Map, and Briefings Index with 40k-file and non-regression safety gates.",
+      "mission": "Zero-cost mechanical backbone — rebuilds the Fleet HUD, Paradigm Map, Evidence Trails, Entity Graph, AI Pack, and 6-Step Release Gate with 40k-file safety checks.",
       "last_run": "2026-12-26T05:07:44Z",
       "last_status": "ok",
       "last_summary": "Sovereign Hybrid Heartbeat (push, run 51900788095) — rebuilt fleet_hud, paradigm_lenses, briefings, Aetherforce Evidence Trails, Archive Graph v2, Curated Recall, and AI Retrieval Pack.",
       "health": "live",
-      "age_hours": 0.2
+      "age_hours": 0.4
     },
     {
       "member": "clobber-guardian",
@@ -72,12 +72,37 @@
       "last_status": "ok",
       "last_summary": "Clobber Guardian active on main (.github/workflows/clobber-guardian.yml) — protects 126,744 tracked files against mass-deletion pushes hourly and on every push.",
       "health": "live",
-      "age_hours": 1.3
+      "age_hours": 1.5
+    },
+    {
+      "member": "aetherforce-companion-sync",
+      "name": "The Companion Pulse",
+      "real_name": "Aetherforce Companion Sync (GitHub Actions)",
+      "icon": "⚡",
+      "group": "backbone",
+      "runner": "github-actions",
+      "runner_label": "GitHub Actions ($0)",
+      "lifecycle": "active",
+      "schedule": "weekly Wed 05:00 UTC + manual dispatch",
+      "stale_after_hours": 192.0,
+      "writes_to": [
+        "af_catalog.json",
+        "af_cats.json",
+        "af_focus.json",
+        "aetherforce_companion_sync.json",
+        "fleet/companion-sync-status.json"
+      ],
+      "mission": "Syncs live posts, categories, and video hubs from aetherforce.energy every week, verifies 100% of outbound companion links, and raises a GitHub Issue alert if any link breaks.",
+      "last_run": "2026-12-26T05:16:21Z",
+      "last_status": "ok",
+      "last_summary": "Synced 550 live aetherforce.energy posts (166 cats, 2013-08-13..2026-12-24) · 124/124 outbound links verified.",
+      "health": "live",
+      "age_hours": 0.3
     },
     {
       "member": "link-audit",
       "name": "The Link Sentinel",
-      "real_name": "Link & Endangered-Host Audit (GitHub Actions)",
+      "real_name": "Link & Asset Integrity Audit (GitHub Actions)",
       "icon": "⚓",
       "group": "backbone",
       "runner": "github-actions",
@@ -94,7 +119,29 @@
       "last_status": "ok",
       "last_summary": "Wave 2 activation: weekly Link Integrity & Endangered Host Audit (.github/workflows/vault-link-audit.yml) armed for Sundays 03:30 UTC + manual dispatch.",
       "health": "live",
-      "age_hours": 0.7
+      "age_hours": 0.9
+    },
+    {
+      "member": "endangered-radar",
+      "name": "The Wayback Sentinel",
+      "real_name": "Endangered Archives & Wayback Radar (GitHub Actions)",
+      "icon": "🛟",
+      "group": "backbone",
+      "runner": "github-actions",
+      "runner_label": "GitHub Actions ($0)",
+      "lifecycle": "active",
+      "schedule": "weekly Sun 03:30 UTC (paired with Link Sentinel)",
+      "stale_after_hours": 192.0,
+      "writes_to": [
+        "endangered_archives.json",
+        "fleet/endangered-watch-status.json"
+      ],
+      "mission": "Monitors live HTTP health and Internet Archive Wayback Machine snapshots for 14 fragile frontier-science repositories (Rex Research, tuks.nl, trinitas.ru, i-sis, padrak, borderlands.de, etc.).",
+      "last_run": "2026-12-26T05:25:25Z",
+      "last_status": "ok",
+      "last_summary": "14/14 hosts alive · 0 degraded · 0 down · 12/14 Wayback snapshots verified",
+      "health": "live",
+      "age_hours": 0.2
     },
     {
       "member": "scout",
@@ -117,7 +164,7 @@
       "last_status": "ok",
       "last_summary": "Wave 2 inaugural sweep (Antigravity Multilingual Scout): +7 verified primary finds resolving 4 open Upgrade Bank targets (#282 Ghyka 1946 + Hambidge 1920 + Zeising 1854 DE; #279 Montagnier 2015 arXiv:1501.01620; #283 Gilbert Ling 1962 + endangered gilbertling.org monographs; #268 Shnoll Lab + Cahill 2014 + HAL 2021). Report: sources/2026-12-26-scout-finds-sovereign-revival.md",
       "health": "live",
-      "age_hours": 0.7
+      "age_hours": 0.9
     },
     {
       "member": "paradigm",
@@ -139,7 +186,7 @@
       "last_status": "ok",
       "last_summary": "Paradigm Signal Report 59 (the-sovereign-turn-completed) published: answers Navigator Issue 32's open experiment — recomputing paradigm_lenses.json across all 131,518 docs shifted Goethean Method 10.8x (797->8,622), Consciousness & Matter 4.2x (1,736->7,373), Field Physics 2.9x (2,702->7,923), and exposed Cross-Field Bridges (4,822 docs vs 4 AF posts) as a prime Unexplored Vein; pairs Wave 2 Upgrade Bank primaries (#282/#279/#283/#268) with skeptical rails and sets 3 dated falsification clauses.",
       "health": "live",
-      "age_hours": 0.7
+      "age_hours": 0.9
     },
     {
       "member": "translation-qc",
@@ -160,7 +207,7 @@
       "last_status": "ok",
       "last_summary": "Wave 2 Scribe & Forge lane armed (Mon/Wed/Fri 06:30 UTC). Standing QC intact (225 translations valid, 0 mojibake, 5/5 manifests full). Queued Zeising 1854 DE (bsb10255661) primary-excerpt translation and Wave 2 scout-find QC pass.",
       "health": "live",
-      "age_hours": 0.7
+      "age_hours": 0.9
     },
     {
       "member": "watchtower",
@@ -181,7 +228,7 @@
       "last_status": "ok",
       "last_summary": "Wave 2 Sovereign Hybrid activation verified: PR #1 merged to main, Clobber Guardian passed, Vault Heartbeat + Link Sentinel GitHub Actions armed, 9 active lanes green, 0 overdue, 126,753+ tracked files intact, publish boundary clean. Weekly synthesis Issue 6 armed for Fridays 16:00 UTC.",
       "health": "live",
-      "age_hours": 0.7
+      "age_hours": 0.9
     },
     {
       "member": "legal-watch",
@@ -202,7 +249,7 @@
       "last_status": "ok",
       "last_summary": "Wave 2 custodian armed (paired with Watchtower Fridays 16:00 UTC). Verified provenance notices on inaugural Wave 2 Scout & Paradigm reports; ready for weekly scientific-research copyright & fair-use horizon scans.",
       "health": "live",
-      "age_hours": 0.7
+      "age_hours": 0.9
     },
     {
       "member": "takedown-watch",
@@ -223,30 +270,30 @@
       "last_status": "ok",
       "last_summary": "Wave 2 boundary custodian armed (Fridays 16:00 UTC). Verified public/private publish boundary clean (0 unauthorized full-text mirrors; third-party provenance notices present on all new Wave 2 source links).",
       "health": "live",
-      "age_hours": 0.7
+      "age_hours": 0.9
     },
     {
       "member": "drunvalo",
       "name": "The Pattern Keeper",
-      "real_name": "Drunvalo",
+      "real_name": "Drunvalo (Wisdom Council & Death-Cert Steward)",
       "icon": "🪷",
       "group": "intelligence",
       "runner": "antigravity-scheduled",
-      "runner_label": "Antigravity Fleet (Wave 3)",
-      "lifecycle": "paused",
-      "schedule": "Wave 3 — deep cross-tradition synthesis & DB QC",
-      "stale_after_hours": 24.0,
+      "runner_label": "Antigravity Fleet (Weekly Sun)",
+      "lifecycle": "active",
+      "schedule": "Sundays 15:00 UTC — cross-tradition synthesis, DB QC & Death Certs",
+      "stale_after_hours": 192.0,
       "writes_to": [
         "drunvalo/",
-        "synthesis/",
+        "synthesis/death-certificates/",
         "database/"
       ],
-      "mission": "Wisdom council and quality gate of the Living Library — audits translations and data integrity, hunts endangered primaries, and weaves cross-domain synthesis.",
-      "last_run": "2026-11-06T04:01:55Z",
+      "mission": "Wisdom council and quality gate of the Living Library — audits translations and data integrity, guards empirical rigor, and authors Wrong-Turn Death Certificates.",
+      "last_run": "2026-12-26T05:30:00Z",
       "last_status": "ok",
       "last_summary": "clean run; DB unchanged 1127/700; 0 folds",
-      "health": "paused",
-      "age_hours": 1201.3
+      "health": "live",
+      "age_hours": 0.1
     },
     {
       "member": "navigator",
@@ -255,40 +302,40 @@
       "icon": "🧭",
       "group": "intelligence",
       "runner": "antigravity-scheduled",
-      "runner_label": "Antigravity Fleet (Wave 3)",
-      "lifecycle": "paused",
-      "schedule": "Wave 3 — Replication Yard quests & trajectory digests",
-      "stale_after_hours": 30.0,
+      "runner_label": "Antigravity Fleet (Weekly Sun)",
+      "lifecycle": "active",
+      "schedule": "Sundays 15:00 UTC — Replication Yard & Field Trajectory Digests",
+      "stale_after_hours": 192.0,
       "writes_to": [
         "navigator/"
       ],
       "mission": "Trail guide for the community — converts fleet findings into testable Replication Yard quests, discriminating experiments, and clear field trajectories.",
-      "last_run": "2026-10-16T14:05:00Z",
+      "last_run": "2026-12-26T05:30:00Z",
       "last_status": "ok",
-      "last_summary": "Field & Trajectory Digest Issue 32 (gear 1, free deepseek/deepseek-v4.1-flash, openrouter, ctx 1,048,576; no quota error, no gear-2) at HEAD 78c633e (epoch 2; --no-checkout/--no-cone narrow cone, FIRST TRY = 13th consecutive; git ls-files = git ls-tree -r main = 126,488; 44 files materialised; library_feed.json read as a git blob, 36,411,845 B @13:16:34Z, NOT the raw CDN which served stale after the last fresh push). THE DAY: the archive absorbed its largest intake ever - +4,609 entries (126,517",
-      "health": "paused",
-      "age_hours": 1695.3
+      "last_summary": "Phase 5 Sovereign Hybrid active (Sundays 15:00 UTC). Every structural debt flagged in Issue 32 is now closed: paradigm_lenses.json covers 100% (131,518 docs, 6h GitHub Actions heartbeat), archive-graph.json v2 carries 4,324+ nodes / 9,309+ verified edges + interactive graph.html with 13-year Aetherforce timeline, 7 Wrong-Turn Death Certificates are live (incl. Toulgoat-TUO-Besson & Biefeld-Brown), all 288 Replication Yard records are browsable on library.html, and Endangered Archives Wayback Rad",
+      "health": "live",
+      "age_hours": 0.1
     },
     {
       "member": "cure-8er",
       "name": "The Synthesist",
-      "real_name": "Cure 8er",
+      "real_name": "Cure 8er (Cross-Language Concept Lineage)",
       "icon": "🔗",
       "group": "intelligence",
       "runner": "antigravity-scheduled",
-      "runner_label": "Antigravity Fleet (Wave 3)",
-      "lifecycle": "paused",
-      "schedule": "Wave 3 — cross-language concept lineage synthesis",
-      "stale_after_hours": 168.0,
+      "runner_label": "Antigravity Fleet (Weekly Sun)",
+      "lifecycle": "active",
+      "schedule": "Sundays 15:00 UTC (paired with Pattern Keeper & Navigator)",
+      "stale_after_hours": 192.0,
       "writes_to": [
         "synthesist/"
       ],
-      "mission": "Connects what the fleet collects — cross-references researchers and works across languages, traces scientific lineages, and proposes next lines of inquiry.",
-      "last_run": "2026-08-29T18:08:38Z",
+      "mission": "Connects what the fleet collects — cross-references researchers and works across languages, traces scientific lineages in archive-graph.json, and proposes next lines of inquiry.",
+      "last_run": "2026-12-26T05:30:00Z",
       "last_status": "ok",
-      "last_summary": "Fleet card live: Cure 8er section wired into site build (status.json + ACTIVITY.md). Build script now merges synthesist feed sources.",
-      "health": "paused",
-      "age_hours": 2843.2
+      "last_summary": "Phase 5 active: cross-language concept lineage synced to archive-graph.json v2 (4,324+ nodes, 9,309+ edges), 306 curated semantic recall gems, and 7 Wrong-Turn Death Certificates including the Toulgoat-TUO-Besson dark-matter contradiction cluster.",
+      "health": "live",
+      "age_hours": 0.1
     },
     {
       "member": "aflinks",
@@ -311,7 +358,7 @@
       "last_status": "ok",
       "last_summary": "sync: 131428 docs, feed rebuilt",
       "health": "paused",
-      "age_hours": 1690.8
+      "age_hours": 1691.1
     },
     {
       "member": "db-entity-extractor",
@@ -334,7 +381,7 @@
       "last_status": "ok",
       "last_summary": "+10 people since last run 731->741 | added 10 persons, 14 works, 4 practical this run; 10 legacy researchers appended; gate ok | gear overdrive",
       "health": "paused",
-      "age_hours": 1709.2
+      "age_hours": 1709.4
     },
     {
       "member": "polyglot-scout-a",
@@ -355,7 +402,7 @@
       "last_status": "ok",
       "last_summary": "+2 finds since last run (71->73) | 10 finds pl/el/it/hu/en/ru/ar, gear overdrive",
       "health": "paused",
-      "age_hours": 1705.3
+      "age_hours": 1705.5
     },
     {
       "member": "polyglot-scout-b",
@@ -376,7 +423,7 @@
       "last_status": "ok",
       "last_summary": "74 finds total (first recorded) | 12 finds across es/fr/pt-BR/ro/fi in 2 files: SPIRO structured-water Wi-Fi-RF GDV study, Schauberger implosion design thesis, Theron water-memory protocol, Acfas dowsing trial, 2 Brazilian radiesthesia pieces, 4 Romanian inforenergetics items, 2 Finnish counter-inte",
       "health": "paused",
-      "age_hours": 1701.1
+      "age_hours": 1701.3
     },
     {
       "member": "translation-curator",
@@ -397,7 +444,7 @@
       "last_status": "ok",
       "last_summary": "+3 docs | 3 trinitas 0232 golden-section articles ru to EN, 12 chunks, all complete | backlog 297 | gear overdrive",
       "health": "paused",
-      "age_hours": 1691.5
+      "age_hours": 1691.8
     },
     {
       "member": "translation-sweeper",
@@ -418,7 +465,7 @@
       "last_status": "ok",
       "last_summary": "run total 26 chunks across 2 docs, both complete: Vasilenko Golden Kaleidoscope Part 5 and Part 8 | backlog 300 | gear overdrive",
       "health": "paused",
-      "age_hours": 1692.0
+      "age_hours": 1692.2
     },
     {
       "member": "archive-raid",
@@ -440,7 +487,7 @@
       "last_status": "ok",
       "last_summary": "-46 finds since last run (57->11) | metric note: prior 57 used a different basis; no archive-raid files deleted, 11 is correct CURR. 5 new finds: MERLib Mirror (endangered LENR/ZPE/electrogravitics site preservation tool+index), Crimson Hexagonal Archive Zenodo erasure 2026-06-19 (862 works/1817 DOI",
       "health": "paused",
-      "age_hours": 1990.2
+      "age_hours": 1990.4
     },
     {
       "member": "patent-watch",
@@ -462,7 +509,7 @@
       "last_status": "ok",
       "last_summary": "+25 patents since last run 5->30 | 24 new patents indexed: US20260167359A1 photonic propulsion, US20260072053A1 Poynting-vortex gravity modification, US20260085669A1 thrust+reverse-rotation, US12722807 electron-momentum propulsion, WO2026022486 H2 plasma reactor, US20260159382 H2 from humid air, US2",
       "health": "paused",
-      "age_hours": 1728.1
+      "age_hours": 1728.4
     },
     {
       "member": "wizard",
@@ -484,7 +531,7 @@
       "last_status": "ok",
       "last_summary": "deep-dive-morning overdrive: 7 Track A finds and 4 declassified finds filed this run; cumulative 59 deep-dive files and 248 declassified files; gear overdrive",
       "health": "paused",
-      "age_hours": 1694.2
+      "age_hours": 1694.4
     },
     {
       "member": "book5-translate",

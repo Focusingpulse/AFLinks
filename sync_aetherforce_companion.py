@@ -232,6 +232,22 @@ def main() -> int:
     (ROOT / "aetherforce_companion_sync.json").write_text(
         json.dumps(sync_report, indent=2, ensure_ascii=False) + "\n", encoding="utf-8"
     )
+    fleet_dir = ROOT / "fleet"
+    fleet_dir.mkdir(exist_ok=True)
+    (fleet_dir / "companion-sync-status.json").write_text(
+        json.dumps({
+            "member": "aetherforce-companion-sync",
+            "last_run": now,
+            "last_status": "ok" if not broken else "warn",
+            "last_summary": (
+                f"Synced {len(new_cat)} live aetherforce.energy posts ({len(new_cats_map)} cats, "
+                f"{new_cat[0]['date']}..{new_cat[-1]['date']}) · {len(healthy)}/{len(results)} outbound links verified."
+            ),
+            "runner": "github-actions",
+            "source": "fleet/companion-sync-status.json (public-repo channel)",
+        }, indent=2, ensure_ascii=False) + "\n",
+        encoding="utf-8",
+    )
 
     print(
         f"Aetherforce Companion Sync complete: {len(old_cat)} -> {len(new_cat)} posts "

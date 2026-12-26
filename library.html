@@ -720,6 +720,13 @@ footer a { color: var(--gold); text-decoration: none; }
   <div class="fleet-grid" id="deathCertGrid"><div class="loading">Loading death certificates...</div></div>
 </div>
 
+<!-- Endangered Archives & Wayback Preservation Radar -->
+<div class="section" id="endangeredSection">
+  <h2>🛟 Endangered Archives &amp; Wayback Rescue Radar <span class="sub">live HTTP + Internet Archive Wayback Machine backup checks on fragile frontier-science repositories</span></h2>
+  <div id="endangeredSummary" style="font-size:0.8rem;color:var(--dim);margin:-4px 0 10px;">Checking endangered archive telemetry...</div>
+  <div class="fleet-grid" id="endangeredGrid"><div class="loading">Loading endangered archive radar...</div></div>
+</div>
+
 <!-- Translations -->
 <div class="section" id="translationsSection">
   <h2>Fresh Translations <span class="sub">first-ever English translations — cargo the multilingual scouts hauled back</span></h2>
@@ -915,6 +922,43 @@ function renderAfCompanion(sync) {
   `;
 }
 
+function renderEndangeredRadar(data) {
+  const grid = document.getElementById('endangeredGrid');
+  const sumEl = document.getElementById('endangeredSummary');
+  if (!grid || !data || !Array.isArray(data.hosts)) return;
+  const s = data.summary || {};
+  if (sumEl) {
+    sumEl.textContent =
+      `Monitored ${s.total_monitored || data.hosts.length} primary-source hosts · ` +
+      `${s.alive || 0} alive · ${s.degraded || 0} degraded · ${s.endangered_down || 0} down · ` +
+      `${s.wayback_verified || 0}/${s.total_monitored || data.hosts.length} Internet Archive Wayback snapshots verified ` +
+      `(checked ${(data.generated_at || '').slice(0, 10)})`;
+  }
+  grid.innerHTML = '';
+  data.hosts.forEach(h => {
+    const hcls = h.live_state === 'alive' ? 'health-live'
+      : h.live_state === 'degraded' ? 'health-aging' : 'health-stale';
+    const wb = h.wayback || {};
+    const wbLabel = wb.available && wb.snapshot_date
+      ? `Wayback snapshot (${wb.snapshot_date}) ↗`
+      : 'Browse Wayback history ↗';
+    const card = document.createElement('div');
+    card.className = `fleet-card ${hcls}`;
+    card.innerHTML = `
+      <div class="fc-top">
+        <div class="fc-real">${escHud(h.region || '')} · priority: ${escHud(h.priority || 'high')}</div>
+        <span class="fc-runner">${h.live_state === 'alive' ? 'HTTP ' + escHud(h.http_status) : escHud(h.error || h.live_state)}</span>
+      </div>
+      <div class="fc-name"><a href="${escHud(h.url)}" target="_blank" rel="noopener" style="color:inherit;text-decoration:none;">${escHud(h.name)} ↗</a></div>
+      <div class="fc-mission">${escHud(h.role || '')}</div>
+      <div class="fc-status">
+        <a href="${escHud(wb.url || ('https://web.archive.org/web/*/' + h.url))}" target="_blank" rel="noopener" style="color:var(--gold);text-decoration:none;">🛟 ${escHud(wbLabel)}</a>
+      </div>
+    `;
+    grid.appendChild(card);
+  });
+}
+
 async function loadPhase3Panels() {
   fetch('./aetherforce_companion_sync.json', { cache: 'no-store' })
     .then(r => r.ok ? r.json() : null)
@@ -927,6 +971,10 @@ async function loadPhase3Panels() {
   fetch('./synthesis/death-certificates/index.json', { cache: 'no-store' })
     .then(r => r.ok ? r.json() : null)
     .then(d => { if (d) renderDeathCerts(d); })
+    .catch(() => {});
+  fetch('./endangered_archives.json', { cache: 'no-store' })
+    .then(r => r.ok ? r.json() : null)
+    .then(d => { if (d) renderEndangeredRadar(d); })
     .catch(() => {});
 }
 

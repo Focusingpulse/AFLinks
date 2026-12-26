@@ -2,8 +2,8 @@
   "schema_version": 2,
   "status": "ACTIVE",
   "architecture": "sovereign-hybrid",
-  "wave": 2,
-  "updated_at": "2026-12-26T04:42:00Z",
+  "wave": 5,
+  "updated_at": "2026-12-26T05:30:00Z",
   "description": "Canonical fleet registry for the Aetherforce Knowledge Vault (AFLinks). Single source of truth for lane ownership, runner type, cadence-derived staleness limits, lifecycle states, and public status-file paths.",
   "lifecycle_legend": {
     "active": "Scheduled and monitored — overdue runs trigger aging/stale alerts.",
@@ -26,7 +26,7 @@
       "status_file": "fleet/heartbeat-status.json",
       "activity_file": "fleet/ACTIVITY.md",
       "writes_to": ["fleet_hud.json", "paradigm_lenses.json", "synthesis/synthesis_index.json", "fleet/heartbeat-status.json"],
-      "mission": "Zero-cost mechanical backbone — rebuilds the Fleet HUD, Paradigm Map, and Briefings Index with 40k-file and non-regression safety gates."
+      "mission": "Zero-cost mechanical backbone — rebuilds the Fleet HUD, Paradigm Map, Evidence Trails, Entity Graph, AI Pack, and 6-Step Release Gate with 40k-file safety checks."
     },
     {
       "member": "clobber-guardian",
@@ -44,9 +44,24 @@
       "mission": "Inspects every commit's root tree via API without checkout — auto-restores main and raises an alarm if site files are ever mass-deleted."
     },
     {
+      "member": "aetherforce-companion-sync",
+      "name": "The Companion Pulse",
+      "real_name": "Aetherforce Companion Sync (GitHub Actions)",
+      "icon": "⚡",
+      "group": "backbone",
+      "runner": "github-actions",
+      "runner_label": "GitHub Actions ($0)",
+      "lifecycle": "active",
+      "schedule": "weekly Wed 05:00 UTC + manual dispatch",
+      "stale_after_hours": 192,
+      "status_file": "fleet/companion-sync-status.json",
+      "writes_to": ["af_catalog.json", "af_cats.json", "af_focus.json", "aetherforce_companion_sync.json", "fleet/companion-sync-status.json"],
+      "mission": "Syncs live posts, categories, and video hubs from aetherforce.energy every week, verifies 100% of outbound companion links, and raises a GitHub Issue alert if any link breaks."
+    },
+    {
       "member": "link-audit",
       "name": "The Link Sentinel",
-      "real_name": "Link & Endangered-Host Audit (GitHub Actions)",
+      "real_name": "Link & Asset Integrity Audit (GitHub Actions)",
       "icon": "⚓",
       "group": "backbone",
       "runner": "github-actions",
@@ -57,6 +72,21 @@
       "status_file": "fleet/link-audit-status.json",
       "writes_to": ["link_audit_report.md", "fleet/link-audit-status.json"],
       "mission": "Verifies in-site asset integrity and outbound primary links (Aetherforce, Rex Research, Google Patents, fragile hosts) every week at $0."
+    },
+    {
+      "member": "endangered-radar",
+      "name": "The Wayback Sentinel",
+      "real_name": "Endangered Archives & Wayback Radar (GitHub Actions)",
+      "icon": "🛟",
+      "group": "backbone",
+      "runner": "github-actions",
+      "runner_label": "GitHub Actions ($0)",
+      "lifecycle": "active",
+      "schedule": "weekly Sun 03:30 UTC (paired with Link Sentinel)",
+      "stale_after_hours": 192,
+      "status_file": "fleet/endangered-watch-status.json",
+      "writes_to": ["endangered_archives.json", "fleet/endangered-watch-status.json"],
+      "mission": "Monitors live HTTP health and Internet Archive Wayback Machine snapshots for 14 fragile frontier-science repositories (Rex Research, tuks.nl, trinitas.ru, i-sis, padrak, borderlands.de, etc.)."
     },
     {
       "member": "scout",
@@ -155,18 +185,18 @@
     {
       "member": "drunvalo",
       "name": "The Pattern Keeper",
-      "real_name": "Drunvalo",
+      "real_name": "Drunvalo (Wisdom Council & Death-Cert Steward)",
       "icon": "🪷",
       "group": "intelligence",
       "runner": "antigravity-scheduled",
-      "runner_label": "Antigravity Fleet (Wave 3)",
-      "lifecycle": "paused",
-      "schedule": "Wave 3 — deep cross-tradition synthesis & DB QC",
-      "stale_after_hours": 24,
+      "runner_label": "Antigravity Fleet (Weekly Sun)",
+      "lifecycle": "active",
+      "schedule": "Sundays 15:00 UTC — cross-tradition synthesis, DB QC & Death Certs",
+      "stale_after_hours": 192,
       "status_file": "drunvalo/status.json",
       "activity_file": "drunvalo/ACTIVITY.md",
-      "writes_to": ["drunvalo/", "synthesis/", "database/"],
-      "mission": "Wisdom council and quality gate of the Living Library — audits translations and data integrity, hunts endangered primaries, and weaves cross-domain synthesis."
+      "writes_to": ["drunvalo/", "synthesis/death-certificates/", "database/"],
+      "mission": "Wisdom council and quality gate of the Living Library — audits translations and data integrity, guards empirical rigor, and authors Wrong-Turn Death Certificates."
     },
     {
       "member": "navigator",
@@ -175,10 +205,10 @@
       "icon": "🧭",
       "group": "intelligence",
       "runner": "antigravity-scheduled",
-      "runner_label": "Antigravity Fleet (Wave 3)",
-      "lifecycle": "paused",
-      "schedule": "Wave 3 — Replication Yard quests & trajectory digests",
-      "stale_after_hours": 30,
+      "runner_label": "Antigravity Fleet (Weekly Sun)",
+      "lifecycle": "active",
+      "schedule": "Sundays 15:00 UTC — Replication Yard & Field Trajectory Digests",
+      "stale_after_hours": 192,
       "status_file": "navigator/status.json",
       "activity_file": "navigator/ACTIVITY.md",
       "writes_to": ["navigator/"],
@@ -187,18 +217,18 @@
     {
       "member": "cure-8er",
       "name": "The Synthesist",
-      "real_name": "Cure 8er",
+      "real_name": "Cure 8er (Cross-Language Concept Lineage)",
       "icon": "🔗",
       "group": "intelligence",
       "runner": "antigravity-scheduled",
-      "runner_label": "Antigravity Fleet (Wave 3)",
-      "lifecycle": "paused",
-      "schedule": "Wave 3 — cross-language concept lineage synthesis",
-      "stale_after_hours": 168,
+      "runner_label": "Antigravity Fleet (Weekly Sun)",
+      "lifecycle": "active",
+      "schedule": "Sundays 15:00 UTC (paired with Pattern Keeper & Navigator)",
+      "stale_after_hours": 192,
       "status_file": "synthesist/status.json",
       "activity_file": "synthesist/ACTIVITY.md",
       "writes_to": ["synthesist/"],
-      "mission": "Connects what the fleet collects — cross-references researchers and works across languages, traces scientific lineages, and proposes next lines of inquiry."
+      "mission": "Connects what the fleet collects — cross-references researchers and works across languages, traces scientific lineages in archive-graph.json, and proposes next lines of inquiry."
     },
     {
       "member": "aflinks",

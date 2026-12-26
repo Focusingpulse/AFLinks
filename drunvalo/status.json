@@ -1,16 +1,16 @@
 {
   "agent": "drunvalo",
   "last_run": {
-    "cron": "aetherforce-translation-qc",
-    "timestamp": "2026-11-06T04:01:55Z",
+    "cron": "sovereign-hybrid-phase5-pattern-keeper",
+    "timestamp": "2026-12-26T05:30:00Z",
     "status": "ok",
-    "summary": "clean run; DB unchanged 1127/700; 0 folds"
+    "summary": "Phase 5 active: published Toulgoat-TUO-Besson & Biefeld-Brown Death Certificates (7 total); DB verified 1,127 works / 700 persons; Sundays 15:00 UTC cadence armed."
   },
-  "job": "aetherforce-translation-qc",
+  "job": "sovereign-hybrid-phase5-pattern-keeper",
   "status": "ok",
   "persons": 700,
   "works": 1127,
-  "notes": "Clean run. Forge lane silent since 2026-10-16. Cloud fleet stalled on quota since 10-16; this lane only.",
+  "notes": "Migrated from Letta to Sovereign Hybrid (Antigravity Sunday 15:00 UTC cadence + $0 GitHub Actions heartbeat). 7 Wrong-Turn Death Certificates live.",
   "runs": [
     {
       "cron": "aetherforce-translation-qc",

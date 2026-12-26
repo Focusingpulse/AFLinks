@@ -1,8 +1,42 @@
 {
   "schema": "death-certificates-index-v1",
-  "generated_at": "2026-12-26T05:20:33Z",
-  "count": 5,
+  "generated_at": "2026-12-26T05:34:39Z",
+  "count": 7,
   "certificates": [
+    {
+      "slug": "biefeld-brown-asymmetric-capacitor-thrust",
+      "claim": "High-voltage asymmetric capacitors generate propellantless electrogravitational thrust in vacuum (Thomas Townsend Brown's Biefeld-Brown gravitator effect), independent of ionic wind",
+      "status": "refined",
+      "confidence": "",
+      "cause_of_death": [
+        "atmospheric-ion-wind-confound",
+        "thermal-and-outgassing-vacuum-artifacts",
+        "unshielded-high-voltage-cable-lorentz-force"
+      ],
+      "wrong_mechanism": "Attributing measurable atmospheric electrohydrodynamic (EHD) corona ion-wind thrust to a vacuum electrogravitational field coupling without evacuating residual gas below 10^-5 Torr and eliminating HV-lead Lorentz forces",
+      "retry_now": "Build a dual-regime bell-jar bench test: mount an encapsulated high-K dielectric asymmetric capacitor (zero exposed corona points, battery-powered onboard Cockcroft-Walton multiplier to eliminate HV feedthrough Lorentz forces) on a laser-lever torsion balance at 1 atm vs 10^-5 Torr, reversing polarity and logging thrust-vs-pressure continuously.",
+      "contradictions": [
+        {
+          "critic": "Martin Tajmar (TU Dresden SpaceDrive) & NASA/CR-2004-213312",
+          "claim_challenged": "Standard asymmetric 'lifter' capacitors retain anomalous thrust in high vacuum (<10^-5 Torr)",
+          "verdict": "Refuted for bare air-gap lifters (thrust vanishes in vacuum; air effect is real EHD ion wind). High-permittivity solid-dielectric pulsed regimes (>50 kV, BaTiO3) remain bounded by SpaceDrive micro-Newton ceilings."
+        },
+        {
+          "critic": "US Army Research Laboratory (Bahder & Fazi, doc:2413825)",
+          "claim_challenged": "Observed lab thrust exceeds momentum transfer from ionized air molecules",
+          "verdict": "Ionic-wind momentum transfer accounts for the observed atmospheric thrust within experimental uncertainty"
+        }
+      ],
+      "archive_docs": [
+        4325,
+        4326,
+        4327,
+        4328,
+        1520021,
+        2413825
+      ],
+      "file": "synthesis/death-certificates/biefeld-brown-asymmetric-capacitor-thrust.json"
+    },
     {
       "slug": "cosmophysical-decay-fluctuations-shnoll",
       "claim": "Fine-structure histogram shapes in stochastic chemical, biological, and radioactive-decay measurements exhibit non-Poisson sidereal and cosmophysical periodicities (the Shnoll Effect)",
@@ -32,6 +66,35 @@
         223700
       ],
       "file": "synthesis/death-certificates/cosmophysical-decay-fluctuations-shnoll.json"
+    },
+    {
+      "slug": "dark-matter-alternatives-toulgoat-tuo-besson",
+      "claim": "Galactic rotation curves and cosmic acceleration arise from modified vacuum/scalar/hypercomplex gravity (Toulgoat's light scalar field Phi, Wave Universe Theory's vacuum tension Tv, or Besson's Hypercomplex General Relativity RGH) rather than collisionless particle dark matter",
+      "status": "contested-active",
+      "confidence": "",
+      "cause_of_death": [
+        "unscreened-fifth-force-solar-system-conflict",
+        "cmb-third-acoustic-peak-deficit",
+        "bullet-cluster-lensing-offset-unmatched"
+      ],
+      "wrong_mechanism": "Treating single-galaxy rotation-curve fits as sufficient proof of a vacuum or scalar gravity law while leaving solar-system PPN bounds (Cassini), GW170817 tensor speed (|c_g/c - 1| < 1e-15), and CMB acoustic peaks untested",
+      "retry_now": "Download the open SPARC 175-galaxy rotation-curve table (astroweb.cwru.edu/SPARC/) and run a single blind Python script comparing Toulgoat's Phi profile, TUO's Tv gradient, and Besson's RGH weak-field limit under fixed global parameters (zero per-galaxy free parameters beyond M/L), while simultaneously checking Cassini PPN gamma and GW170817 tensor-speed compliance.",
+      "contradictions": [
+        {
+          "critic": "Planck Collaboration (CMB) & Clowe et al. (Bullet Cluster weak lensing)",
+          "claim_challenged": "Purely baryonic-coupled scalar or vacuum-tension fields reproduce both galaxy-cluster lensing offsets and the third CMB acoustic peak without an additional non-baryonic degree of freedom",
+          "verdict": "Unresolved major constraint — any viable Phi/TUO/RGH model must explicitly derive cluster lensing and CMB transfer functions, not only spiral rotation curves"
+        },
+        {
+          "critic": "Internal Cluster Tension (Toulgoat Phi vs TUO Tv vs Besson RGH)",
+          "claim_challenged": "Single unified mechanism explains galactic flat rotation curves",
+          "verdict": "Mutually competing mechanisms: Toulgoat uses a massive light scalar field coupled to baryonic density; TUO invokes electromagnetic vacuum tension gradients; RGH modifies the metric connection via quaternionic Weyl gauge. At most one can match both SPARC and PPN screening."
+        }
+      ],
+      "archive_docs": [
+        1470820
+      ],
+      "file": "synthesis/death-certificates/dark-matter-alternatives-toulgoat-tuo-besson.json"
     },
     {
       "slug": "golden-section-morphological-law",

@@ -41,9 +41,10 @@ jobs:
           test -f index.html
           test -f .nojekyll
 
-      - name: Run link integrity audit (in-site + outbound sample)
+      - name: Run link integrity audit & Endangered Archives Wayback Radar
         run: |
           python3 audit_links.py --check-remote --limit 80
+          python3 endangered_archive_watch.py
 
       - name: Stamp Link Audit status
         run: |
@@ -76,20 +77,20 @@ jobs:
           }, indent=2) + "\n", encoding="utf-8")
           PY
 
-      - name: Rebuild Fleet HUD with fresh link-audit status
+      - name: Rebuild Fleet HUD with fresh link-audit & endangered-radar status
         run: python3 build_fleet_hud.py
 
       - name: Commit and push allowlisted audit outputs (fast-forward only)
         run: |
           git config user.name "Aetherforce Link Audit"
           git config user.email "link-audit@aetherforce-vault.local"
-          git add fleet/link-audit-status.json fleet_hud.json link_audit_report.md
+          git add fleet/link-audit-status.json fleet/endangered-watch-status.json endangered_archives.json fleet_hud.json link_audit_report.md
           if git diff --cached --quiet; then
             echo "No audit changes to publish."
             exit 0
           fi
           COUNT=$(git ls-files | wc -l)
           test "$COUNT" -ge 40000
-          git commit -m "heartbeat: weekly link integrity audit + HUD refresh"
+          git commit -m "heartbeat: weekly link integrity + endangered archives radar + HUD refresh"
           git pull --rebase origin main
           git push origin main
