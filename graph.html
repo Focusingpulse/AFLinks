@@ -231,7 +231,8 @@ footer a { color: var(--gold); text-decoration: none; }
         <span class="chip" data-pair="torsion|water">torsion ↔ water</span>
         <span class="chip" data-pair="tesla|schauberger">Tesla ↔ Schauberger</span>
         <span class="chip" data-pair="structured-cell-association-induction|p_goethean">Structured Cell ↔ Goethean</span>
-        <span class="chip" data-pair="golden-section-morphological-law|p_consciousness">Golden Section ↔ Consciousness</span>
+        <span class="chip" data-pair="dark-matter-alternatives-toulgoat-tuo-besson|besson">Toulgoat ↔ Besson</span>
+        <span class="chip" data-pair="biefeld-brown-asymmetric-capacitor-thrust|brown-tt">Biefeld-Brown ↔ Tajmar</span>
       </div>
     </div>
   </div>
@@ -258,11 +259,19 @@ footer a { color: var(--gold); text-decoration: none; }
     </div>
   </div>
 
+  <div class="panel" id="timelinePanel" style="margin-top:14px;">
+    <h2>3. Chronological Lineage — 13-Year Aetherforce Publishing Arc (2013–2026)</h2>
+    <div id="timelineMeta" style="font-size:0.76rem;color:var(--text-dim);margin-bottom:10px;">Loading 550 synced aetherforce.energy posts…</div>
+    <div id="timelineBars" style="display:flex;align-items:flex-end;gap:6px;height:110px;padding:8px 4px 2px;border-bottom:1px solid var(--bronze);overflow-x:auto;"></div>
+    <div id="timelinePosts" style="margin-top:10px;max-height:240px;overflow-y:auto;"></div>
+  </div>
+
   <footer>
-    Powered by <a href="./archive-graph.json">archive-graph.json</a> &amp; <a href="./curated_recall.json">curated_recall.json</a> ·
+    Powered by <a href="./archive-graph.json">archive-graph.json</a>, <a href="./curated_recall.json">curated_recall.json</a> &amp; <a href="./af_catalog.json">af_catalog.json</a> ·
     <a href="./vault_ai_pack.json">AI Retrieval Pack</a> ·
     <a href="./library.html#evidenceSection">Aetherforce Evidence Trails</a> ·
     <a href="./library.html#deathCertSection">Death Certificates</a> ·
+    <a href="./library.html#endangeredSection">Endangered Radar</a> ·
     <a href="./synthesis.html">Fleet Briefings</a>
   </footer>
 </div>
@@ -684,7 +693,69 @@ function renderInspector(node) {
   }
 }
 
-document.addEventListener('DOMContentLoaded', boot);
+async function loadPublishingTimeline() {
+  const metaEl = document.getElementById('timelineMeta');
+  const barsEl = document.getElementById('timelineBars');
+  const postsEl = document.getElementById('timelinePosts');
+  if (!barsEl || !postsEl) return;
+  try {
+    const res = await fetch('./af_catalog.json', { cache: 'no-store' });
+    if (!res.ok) return;
+    const posts = await res.json();
+    const byYear = new Map();
+    posts.forEach(p => {
+      const y = String(p.date || '').slice(0, 4);
+      if (!/^\d{4}$/.test(y)) return;
+      if (!byYear.has(y)) byYear.set(y, []);
+      byYear.get(y).push(p);
+    });
+    const years = [...byYear.keys()].sort();
+    const maxCnt = Math.max(1, ...years.map(y => byYear.get(y).length));
+    let activeYear = years[years.length - 1];
+
+    function renderYear(yr) {
+      activeYear = yr;
+      barsEl.querySelectorAll('[data-yr]').forEach(el => {
+        const on = el.dataset.yr === yr;
+        el.style.opacity = on ? '1' : '0.68';
+        el.querySelector('.yr-bar').style.background = on ? 'var(--gold-bright)' : 'var(--teal)';
+      });
+      const list = (byYear.get(yr) || []).slice().reverse();
+      if (metaEl) {
+        metaEl.textContent = `${posts.length.toLocaleString()} synced aetherforce.energy posts (${years[0]}–${years[years.length - 1]}) · Showing ${list.length} post${list.length === 1 ? '' : 's'} from ${yr} (click any year bar to explore)`;
+      }
+      postsEl.innerHTML = list.map(p => {
+        const href = p.link || (`https://www.aetherforce.energy/${p.slug || ''}/`);
+        return `<div class="nb-item" style="cursor:default;">
+          <a href="${esc(href)}" target="_blank" rel="noopener" style="color:var(--text);text-decoration:none;">↗ ${esc(p.title || '')}</a>
+          <span class="nb-edge af_evidence">${esc(String(p.date || '').slice(0, 10))}</span>
+        </div>`;
+      }).join('');
+    }
+
+    barsEl.innerHTML = years.map(yr => {
+      const cnt = byYear.get(yr).length;
+      const h = Math.max(10, Math.round((cnt / maxCnt) * 76));
+      return `<button type="button" data-yr="${yr}" style="flex:1 0 38px;background:none;border:none;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:3px;color:var(--text-dim);padding:0;">
+        <span style="font-size:0.65rem;font-family:monospace;">${cnt}</span>
+        <span class="yr-bar" style="width:100%;max-width:34px;height:${h}px;border-radius:4px 4px 0 0;background:var(--teal);transition:background 0.15s;"></span>
+        <span style="font-size:0.66rem;font-family:monospace;">${yr}</span>
+      </button>`;
+    }).join('');
+
+    barsEl.querySelectorAll('[data-yr]').forEach(btn => {
+      btn.onclick = () => renderYear(btn.dataset.yr);
+    });
+    renderYear(activeYear);
+  } catch (e) {
+    if (metaEl) metaEl.textContent = 'Timeline unavailable offline.';
+  }
+}
+
+document.addEventListener('DOMContentLoaded', () => {
+  boot();
+  loadPublishingTimeline();
+});
 </script>
 <script src="site_nav.js"></script>
 </body>

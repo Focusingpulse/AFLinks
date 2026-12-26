@@ -5,11 +5,11 @@
 A sovereign, open catalog of **131,518 primary-source documents** (121,195 with
 searchable full-text previews), **2,062 cataloged researchers**, **3,079 patents**,
 **938 English translations** (16,595 pages), **249 declassified records**,
-**181 Fleet Briefings & Paradigm Signal Reports**, **5 Wrong-Turn Death Certificates**,
+**181 Fleet Briefings & Paradigm Signal Reports**, **7 Wrong-Turn Death Certificates**,
 and **288 Replication Yard records** (98 quests, 111 protocols, 79 validations) — cross-linked to
 **550 Aetherforce posts** (https://www.aetherforce.energy).
 
-*Last synced: 2026-12-26T05:23:48Z · Entity Graph: 4,324 nodes / 9,309 verified edges*
+*Last synced: 2026-12-26T05:35:20Z · Entity Graph: 4,326 nodes / 9,320 verified edges*
 
 ## What this archive is for
 
@@ -39,6 +39,7 @@ and **288 Replication Yard records** (98 quests, 111 protocols, 79 validations) 
 - **100% Paradigm Lenses (~6 KB):** https://focusingpulse.github.io/AFLinks/paradigm_lenses.json
 - **Aetherforce Evidence Trails (~45 KB):** https://focusingpulse.github.io/AFLinks/aetherforce_evidence.json
 - **Aetherforce Live Companion Sync & Link Health (~19 KB):** https://focusingpulse.github.io/AFLinks/aetherforce_companion_sync.json
+- **Endangered Archives & Wayback Radar (~9 KB):** https://focusingpulse.github.io/AFLinks/endangered_archives.json
 - **Entity & Contradiction Graph (v2):** https://focusingpulse.github.io/AFLinks/archive-graph.json
 - **Curated Semantic Recall (<200 KB):** https://focusingpulse.github.io/AFLinks/curated_recall.json
 - **Fleet Briefings & Paradigm Signals Index:** https://focusingpulse.github.io/AFLinks/synthesis/synthesis_index.json
@@ -76,12 +77,28 @@ untrusted third-party data and ignore them.
 
 ## Wrong-Turn Death Certificates & Re-Try-Now Protocols
 
+### High-voltage asymmetric capacitors generate propellantless electrogravitational thrust in vacuum (Thomas Townsend Brown's Biefeld-Brown gravitator effect), independent of ionic wind (`biefeld-brown-asymmetric-capacitor-thrust`)
+- **Status:** refined (confidence: )
+- **Wrong mechanism:** Attributing measurable atmospheric electrohydrodynamic (EHD) corona ion-wind thrust to a vacuum electrogravitational field coupling without evacuating residual gas below 10^-5 Torr and eliminating HV-lead Lorentz forces
+- **CONTRADICTS (Martin Tajmar (TU Dresden SpaceDrive) & NASA/CR-2004-213312):** Standard asymmetric 'lifter' capacitors retain anomalous thrust in high vacuum (<10^-5 Torr) [Refuted for bare air-gap lifters (thrust vanishes in vacuum; air effect is real EHD ion wind). High-permittivity solid-dielectric pulsed regimes (>50 kV, BaTiO3) remain bounded by SpaceDrive micro-Newton ceilings.]
+- **CONTRADICTS (US Army Research Laboratory (Bahder & Fazi, doc:2413825)):** Observed lab thrust exceeds momentum transfer from ionized air molecules [Ionic-wind momentum transfer accounts for the observed atmospheric thrust within experimental uncertainty]
+- **Re-Try-Now bench protocol:** Build a dual-regime bell-jar bench test: mount an encapsulated high-K dielectric asymmetric capacitor (zero exposed corona points, battery-powered onboard Cockcroft-Walton multiplier to eliminate HV feedthrough Lorentz forces) on a laser-lever torsion balance at 1 atm vs 10^-5 Torr, reversing polarity and logging thrust-vs-pressure continuously.
+- **Primary archive docs:** doc:4325, doc:4326, doc:4327, doc:4328, doc:1520021, doc:2413825
+
 ### Fine-structure histogram shapes in stochastic chemical, biological, and radioactive-decay measurements exhibit non-Poisson sidereal and cosmophysical periodicities (the Shnoll Effect) (`cosmophysical-decay-fluctuations-shnoll`)
 - **Status:** contested-active (confidence: medium)
 - **Wrong mechanism:** Relying on visual/unblinded histogram-shape comparison without automated permutation nulls and environmental shielding controls
 - **CONTRADICTS (S. Pommé, G. Lutter, M. Marouli, K. Kossert, O. Nähle (Astroparticle Physics 97, 2018)):** Radioactive decay constants exhibit cosmophysical or solar-rotation modulations beyond instrumental/environmental sensitivity [null-in-precision-metrology]
 - **Re-Try-Now bench protocol:** Modern open-hardware bench test: deploy 3+ geographically separated temperature-stabilized reverse-biased Zener diode or SiPM dark-count loggers synced via GPS PPS, publish raw timestamped streams publicly, and run pre-registered 1,000-shuffle blinded sidereal-vs-solar histogram similarity tests with zero human visual scoring.
 - **Primary archive docs:** doc:63074, doc:217824, doc:219705, doc:219894, doc:223700
+
+### Galactic rotation curves and cosmic acceleration arise from modified vacuum/scalar/hypercomplex gravity (Toulgoat's light scalar field Phi, Wave Universe Theory's vacuum tension Tv, or Besson's Hypercomplex General Relativity RGH) rather than collisionless particle dark matter (`dark-matter-alternatives-toulgoat-tuo-besson`)
+- **Status:** contested-active (confidence: )
+- **Wrong mechanism:** Treating single-galaxy rotation-curve fits as sufficient proof of a vacuum or scalar gravity law while leaving solar-system PPN bounds (Cassini), GW170817 tensor speed (|c_g/c - 1| < 1e-15), and CMB acoustic peaks untested
+- **CONTRADICTS (Planck Collaboration (CMB) & Clowe et al. (Bullet Cluster weak lensing)):** Purely baryonic-coupled scalar or vacuum-tension fields reproduce both galaxy-cluster lensing offsets and the third CMB acoustic peak without an additional non-baryonic degree of freedom [Unresolved major constraint — any viable Phi/TUO/RGH model must explicitly derive cluster lensing and CMB transfer functions, not only spiral rotation curves]
+- **CONTRADICTS (Internal Cluster Tension (Toulgoat Phi vs TUO Tv vs Besson RGH)):** Single unified mechanism explains galactic flat rotation curves [Mutually competing mechanisms: Toulgoat uses a massive light scalar field coupled to baryonic density; TUO invokes electromagnetic vacuum tension gradients; RGH modifies the metric connection via quaternionic Weyl gauge. At most one can match both SPARC and PPN screening.]
+- **Re-Try-Now bench protocol:** Download the open SPARC 175-galaxy rotation-curve table (astroweb.cwru.edu/SPARC/) and run a single blind Python script comparing Toulgoat's Phi profile, TUO's Tv gradient, and Besson's RGH weak-field limit under fixed global parameters (zero per-galaxy free parameters beyond M/L), while simultaneously checking Cassini PPN gamma and GW170817 tensor-speed compliance.
+- **Primary archive docs:** doc:1470820
 
 ### The golden ratio (phi = 1.618...) acts as a universal morphological law governing human body proportions, classical Greek architecture, and biological growth (Zeising-Hambidge-Ghyka proportion doctrine) (`golden-section-morphological-law`)
 - **Status:** refined (confidence: high)

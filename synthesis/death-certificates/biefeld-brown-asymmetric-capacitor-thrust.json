@@ -1,0 +1,62 @@
+{
+  "schema": "wrong-turn-death-certificate-v1",
+  "slug": "biefeld-brown-asymmetric-capacitor-thrust",
+  "claim": "High-voltage asymmetric capacitors generate propellantless electrogravitational thrust in vacuum (Thomas Townsend Brown's Biefeld-Brown gravitator effect), independent of ionic wind",
+  "lineage": [
+    {
+      "date": "1928-1965",
+      "event": "Thomas Townsend Brown files British Patent #300,311 (Gravitator, 1928) and US/Canadian electrokinetic apparatus patents, documenting net thrust toward the positive/smaller electrode at 20-100 kV",
+      "doc_id": "doc:4325",
+      "notes": "Primary notebooks and Office of Naval Research / patent filings are preserved directly in the vault corpus"
+    },
+    {
+      "date": "2003-2004",
+      "event": "US Army Research Laboratory (Bahder & Fazi, ARL-TR-3005) and NASA/Canning-Campbell & Martin Tajmar (AIAA 2004) test asymmetric capacitors in air vs high vacuum (<10^-5 Torr)",
+      "doc_id": "doc:2413825",
+      "notes": "ARL report documented measurable atmospheric thrust consistent with ionic wind; vacuum tests showed thrust dropping below noise floor once corona gas was evacuated"
+    },
+    {
+      "date": "2018-2026",
+      "event": "Martin Tajmar's SpaceDrive program (TU Dresden) deploys sub-micro-Newton vacuum torsion balances isolating thermal drift, magnetic Lorentz coupling, and outgassing artifacts",
+      "doc_id": "doc:1520021",
+      "notes": "Separates genuine atmospheric electrohydrodynamic (EHD) ion-wind propulsion (useful in air, MIT solid-state ionocraft 2018) from claimed vacuum electrogravitics"
+    }
+  ],
+  "status": "refined",
+  "cause_of_death": [
+    "atmospheric-ion-wind-confound",
+    "thermal-and-outgassing-vacuum-artifacts",
+    "unshielded-high-voltage-cable-lorentz-force"
+  ],
+  "wrong_mechanism": "Attributing measurable atmospheric electrohydrodynamic (EHD) corona ion-wind thrust to a vacuum electrogravitational field coupling without evacuating residual gas below 10^-5 Torr and eliminating HV-lead Lorentz forces",
+  "killed_by": [
+    "Martin Tajmar (AIAA 2004 / TU Dresden SpaceDrive) high-vacuum null tests ruling out >0.1 mN vacuum thrust on standard lifters",
+    "NASA / Canning, Melcher & Winet (2004, NASA/CR-2004-213312) asymmetric capacitor vacuum null result",
+    "Bahder & Fazi (US Army Research Laboratory ARL-TR-3005, doc:2413825) showing atmospheric force scales with corona current and ion mobility"
+  ],
+  "contradictions": [
+    {
+      "critic": "Martin Tajmar (TU Dresden SpaceDrive) & NASA/CR-2004-213312",
+      "claim_challenged": "Standard asymmetric 'lifter' capacitors retain anomalous thrust in high vacuum (<10^-5 Torr)",
+      "verdict": "Refuted for bare air-gap lifters (thrust vanishes in vacuum; air effect is real EHD ion wind). High-permittivity solid-dielectric pulsed regimes (>50 kV, BaTiO3) remain bounded by SpaceDrive micro-Newton ceilings."
+    },
+    {
+      "critic": "US Army Research Laboratory (Bahder & Fazi, doc:2413825)",
+      "claim_challenged": "Observed lab thrust exceeds momentum transfer from ionized air molecules",
+      "verdict": "Ionic-wind momentum transfer accounts for the observed atmospheric thrust within experimental uncertainty"
+    }
+  ],
+  "retry_now": "Build a dual-regime bell-jar bench test: mount an encapsulated high-K dielectric asymmetric capacitor (zero exposed corona points, battery-powered onboard Cockcroft-Walton multiplier to eliminate HV feedthrough Lorentz forces) on a laser-lever torsion balance at 1 atm vs 10^-5 Torr, reversing polarity and logging thrust-vs-pressure continuously.",
+  "archive_docs": [
+    4325,
+    4326,
+    4327,
+    4328,
+    1520021,
+    2413825
+  ],
+  "persons": [
+    "brown-tt",
+    "martin-tajmar"
+  ]
+}

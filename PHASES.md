@@ -1,41 +1,42 @@
-# AFLinks Phase Roadmap — from the 2026-09-06 architecture debate
+# AFLinks Phase Roadmap — Sovereign Hybrid Living Library
 
-Source of truth for the phased build-out. Updates to this file should mirror
-decisions in `living-library/synthesis/2026-09-06-architecture-debate-dossier.md`.
+Source of truth for the phased build-out across `Focusingpulse/AFLinks`.
 
-## Phase 1 — Data contract + phone wins ✅ (2026-09-06, committed b450cc5)
+## Phase 1 — Data Contract & Phone Wins ✅ (2026-09-06, `b450cc5`)
+- [x] **Entity graph contract** — `archive-graph.json` conservative typed linking (zero fabricated edges).
+- [x] **Curated-core bindings** — work → persons/concepts/language/translations bindings.
+- [x] **Chunked phone search** — `search_chunks/<slug>.json` + `search_manifest.json`.
+- [x] **Pattern-signal news** — paradigm-signal reports surfaced in What's New & `synthesis.html`.
+- [x] **Key Dial verdicts** — "unexplored vein" and "high-conviction anchor" signals.
 
-- [x] **Entity graph contract** — `archive-graph.json` (nodes: person/work/translation/concept; typed edges: authored_by, domain, translated, mentions, language; 453 edges). Conservative linking — exact url/title only, no fabricated edges.
-- [x] **Curated-core bindings** — `living-library/database/curated-core-bindings.json` (62 bindings: work → persons/concepts/language/translations), fills the empty seam.
-- [x] **Chunked phone search** — `search_chunks/<slug>.json` per meta-category (25 chunks) + `search_manifest.json`. `index.html?cat=X` deep links fetch only that chunk (16KB–4.7MB) instead of the 18MB full index. Default "search all" keeps full index; hero count honest from feed.
-- [x] **Pattern-signal news** — paradigm-signal reports now appear in the What's New strip (wire existed, builder never emitted them).
-- [x] **Key Dial verdicts** — "unexplored vein" badge when a paradigm lane spans many fields but the archive holds a thin slice of Aetherforce's output.
+## Phase 2 — Pattern Machinery & Sovereign Hybrid Revival ✅ (PRs #1–#3, Dec 2026)
+- [x] **Tokenized rarity-ranked search** — `token_index.json` + IDF scoring in `index.html`.
+- [x] **Seeded Vesica** — `vault.html` "Brightest seams" bridge explorer.
+- [x] **Retrieval-grounding rules** — 5-rule `retrieval_contract` published in `vault_ai_pack.json`, `llms.txt`, `llms-full.txt`, and `.well-known/agent-card.json`.
+- [x] **Sovereign Hybrid Mechanical Backbone ($0)** — GitHub Actions `vault-heartbeat.yml` (6h), `clobber-guardian.yml` (hourly), `vault-link-audit.yml` (weekly), `aetherforce-companion-sync.yml` (weekly) + honest `fleet_hud.json` overlay.
+- [x] **Wrong-Turn Death Certificates** — 7 structured certificates live in `synthesis/death-certificates/` (including the `Toulgoat ↔ TUO ↔ Besson` dark-matter contradiction cluster and `Biefeld-Brown` asymmetric-capacitor vacuum rails).
+- [x] **Contradiction pass** — documented `CONTRADICTS` edges with empirical critics wired directly into `archive-graph.json` v2 and `library.html#deathCertSection`.
 
-## Phase 2 — Pattern machinery (this month)
+## Phase 3 — Validation, Semantic Recall & Agent Discovery ✅ (PRs #3 & #5, Dec 2026)
+- [x] **20-Page Identity Architecture & JSON-LD Graph** — `schema/entity-register.json`, `schema/page-node-map.json`, `inject_schema_graph.py`, 4-shard `sitemap.xml` index (124,415 URLs), and automated 6-Step Release Gate (`validate_schema_gate.py`).
+- [x] **Bilingual bridge search surface** — "Bridges Between Languages" section on `library.html`.
+- [x] **Re-try-now bench protocols** — embedded on every Wrong-Turn Death Certificate and exposed in `llms-full.txt`.
+- [x] **Curated semantic recall** — `curated_recall.json` (306/306 curated gems indexed, lightweight client-side recall + Related Threads in `synthesis.html`).
+- [x] **100% Paradigm Lens coverage** — `build_paradigm_lenses.py` single-pass rebuild covering all 131,518 documents.
 
-- [x] **Tokenized rarity-ranked search** — `token_index.json` (10.8k tokens, ~400KB gzip) + IDF scoring in index.html. Rare cross-token matches rank first ("gravitational shielding × plasma" surfaces because the pair is rare). Substring fallback preserved. *2026-09-06 f035c76*
-- [x] **Seeded Vesica** — vault.html "⚓ Brightest seams" button cycles the top-5 most-connected theme pairs from the live seam index. *2026-09-06 f035c76*
-- [x] **Retrieval-grounding rules** — `retrieval_contract` block in library_feed.json (canonical doc:<id>, quote format, 5 no-fabrication rules). *2026-09-06 f035c76*
-- [ ] **Wrong-Turn Death Certificates** — schema + priority lineages in cron-coordination/DEATH-CERTIFICATES.md; durable cloud cron phase2-death-certs (daily 05:00 UTC) producing one per run. *fleet lane — running*
-- [ ] **Contradiction pass** — CONTRADICTS edges with quote + confidence on the testable cluster (Toulgoat ↔ TUO ↔ Besson). *fleet lane — next after death certs*
+## Phase 4 — Interactive Ego-Graph, Replication Yard & Companion Sync ✅ (PRs #3, #4 & #6, Dec 2026)
+- [x] **Interactive Concept-Lineage Ego-Graph Microscope (`graph.html`)** — phone-safe ≤30-node radial SVG view across 4,324+ nodes / 9,309+ verified edges, BFS Shortest-Path Bridge Finder, and one-click AI subgraph JSON export.
+- [x] **Full Replication Yard Browser (`library.html#yardSection`)** — tabbed, searchable browser across all 288 records (98 quests, 111 dossiers, 79 validations).
+- [x] **Authentic Aetherforce Companion Sync (`sync_aetherforce_companion.py`)** — live WordPress REST sync (`550` posts, `166` categories, `30` live hubs, `124/124` outbound links verified HTTP 200), live Companion Spotlight on `library.html`, transparent Companion Charter on `about.html`, and weekly `$0` broken-link GitHub Issue alarm.
 
-## Phase 3 — This quarter
+## Phase 5 — Sovereign Expansion, Wayback Radar & Full Intelligence Fleet ✅ (PR #7, Dec 2026)
+- [x] **Endangered Archives & Wayback Preservation Radar (`endangered_archive_watch.py`)** — monitors live HTTP health and latest Internet Archive Wayback Machine snapshots for 14 fragile frontier-science repositories weekly at `$0`, displayed live on `library.html#endangeredSection`.
+- [x] **Chronological Lineage Timeline (`graph.html`)** — interactive 13-year Aetherforce publishing arc (`2013–2026`, 550 posts) with clickable year drilldowns.
+- [x] **Toulgoat ↔ TUO ↔ Besson + Biefeld-Brown Death Certificates** — closes the `PHASES.md` Phase 2 contradiction cluster (7 certificates total, verified archive `doc:<id>` primaries).
+- [x] **Full 14-Lane Active Sovereign Hybrid Fleet** — 5 `$0` GitHub Actions backbone lanes + 9 scheduled Antigravity specialists across 5 staggered UTC windows (adding Pattern Keeper, Navigator, and Synthesist on Sundays 15:00 UTC).
+- [x] **Vendor-Independent `Aether-commons-kit` v2** — upgraded companion open-source kit so any researcher can run a Sovereign Hybrid research family without single-vendor lock-in.
 
-- [x] **JSON-LD headers** — static WebSite block in head + per-doc ScholarlyArticle on modal open (doc:<id> matching the retrieval contract). *2026-09-06 6acb5c9*
-- [x] **Bilingual bridge search surface** — "Bridges Between Languages" section on library.html; feed emits bridges from cross-language title-token clusters (conservative: normalized lang codes, revision dupes collapse, auto-hides when empty). *2026-09-06 6acb5c9*
-- [ ] **Re-try-now tags** — built on the death certificates (fleet lane; next after certs land).
-- [ ] **Curated-only tiny embeddings** (~150 works, <0.2MB uint8) — semantic recall on the gems.
-- [ ] **Timeline view** — only if a cheap date field materializes.
-
-## Phase 4 — The Replication Yard (practical applications + people's lab)
-
-- [x] **Engine cadence up** — practicality-engine cron now 3x daily (06/14/22 UTC), one branded card per run, rotating fields. *2026-09-06*
-- [x] **Replication Yard pavilion on the main site** — library.html section fed by feed["practical"] (quests + dossiers + validations) with reader + submission invite + Permies credit. *2026-09-06 cbe7a34*
-- [ ] **Quest cards accumulating** — queue holds card 001 (Wasserwirbler, water); energy card next.
-- [ ] **Validations flowing** — first family attempts post results (Chris + family = first replicators).
-- [ ] **Uber-for-labs future** — lab registry + results-index page; scale home → network.
-
-- Backend API / Postgres / vector DB — a moving existential dependency on a $0 static budget.
-- Full 15k client-side embeddings — 23.6MB float32 is a phone killer.
-- D3 force graph at archive scale — the microscope (≤30-node ego-graph) replaces it.
-- Continuous full-corpus NLP entity extraction — the fleet already reads every doc with better judgment.
+## Architectural Boundaries (Still Enforced)
+- No backend API / Postgres / paid vector DB — stays `$0` static GitHub Pages + GitHub Actions.
+- No 23.6 MB full-corpus client-side float32 embeddings — keep phone search fast via chunked indexes + lightweight curated recall.
+- No giant force-directed hairball — keep the ≤30-node ego-graph microscope + BFS Bridge Finder.

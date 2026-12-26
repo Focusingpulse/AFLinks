@@ -1,0 +1,66 @@
+{
+  "schema": "wrong-turn-death-certificate-v1",
+  "slug": "dark-matter-alternatives-toulgoat-tuo-besson",
+  "claim": "Galactic rotation curves and cosmic acceleration arise from modified vacuum/scalar/hypercomplex gravity (Toulgoat's light scalar field Phi, Wave Universe Theory's vacuum tension Tv, or Besson's Hypercomplex General Relativity RGH) rather than collisionless particle dark matter",
+  "lineage": [
+    {
+      "date": "1983-2016",
+      "event": "Milgrom's MOND and the SPARC 175-galaxy radial acceleration relation (McGaugh, Lelli & Schombert 2016) establish tight baryonic-to-dynamical coupling across spiral galaxies",
+      "doc_id": "synthesis-scalar-fields-alternative-gravity-dark-sector",
+      "notes": "Tight empirical scatter in SPARC remains the sharpest benchmark any dark-matter alternative must pass without per-galaxy tuning"
+    },
+    {
+      "date": "2024-2026",
+      "event": "Three independent French-language modified-gravity formalisms converge in the vault: Fabien Toulgoat's light scalar field Phi coupled to baryonic density (Theorie Phi), Wave Universe Theory's electromagnetic vacuum tension Tv (TUO), and Laurent Besson's quaternionic Weyl-gauge Hypercomplex General Relativity (RGH)",
+      "doc_id": "theorie-phi-scalar-field-coupled-to-baryonic-matter-fr",
+      "notes": "Each reproduces flat galactic rotation curves via a distinct mechanism, creating a sharp internal falsification triangle inside the vault's own corpus"
+    },
+    {
+      "date": "2026-09",
+      "event": "Vault translates Besson's RGH Technical Analyses A-F and TUO classical formalism, isolating mutually incompatible predictions on gravitational-wave speed, lensing offset, and scalar screening",
+      "doc_id": "2026-09-28-rgh-technical-analyses-besson-fr",
+      "notes": "Because all three cannot simultaneously be exact, pitting them against identical public datasets (SPARC + Bullet Cluster lensing + GW170817 speed bound) turns speculation into a discriminating bench test"
+    }
+  ],
+  "status": "contested-active",
+  "cause_of_death": [
+    "unscreened-fifth-force-solar-system-conflict",
+    "cmb-third-acoustic-peak-deficit",
+    "bullet-cluster-lensing-offset-unmatched"
+  ],
+  "wrong_mechanism": "Treating single-galaxy rotation-curve fits as sufficient proof of a vacuum or scalar gravity law while leaving solar-system PPN bounds (Cassini), GW170817 tensor speed (|c_g/c - 1| < 1e-15), and CMB acoustic peaks untested",
+  "killed_by": [
+    "Cassini Shapiro-delay PPN constraint (|gamma - 1| < 2.3e-5) ruling out unscreened long-range scalar fifth forces",
+    "GW170817 + GRB 170817A multi-messenger bound constraining gravitational-wave propagation speed to c within 1e-15",
+    "Planck CMB acoustic-peak ratios and Bullet Cluster weak-lensing mass-gas offset"
+  ],
+  "contradictions": [
+    {
+      "critic": "Planck Collaboration (CMB) & Clowe et al. (Bullet Cluster weak lensing)",
+      "claim_challenged": "Purely baryonic-coupled scalar or vacuum-tension fields reproduce both galaxy-cluster lensing offsets and the third CMB acoustic peak without an additional non-baryonic degree of freedom",
+      "verdict": "Unresolved major constraint — any viable Phi/TUO/RGH model must explicitly derive cluster lensing and CMB transfer functions, not only spiral rotation curves"
+    },
+    {
+      "critic": "Internal Cluster Tension (Toulgoat Phi vs TUO Tv vs Besson RGH)",
+      "claim_challenged": "Single unified mechanism explains galactic flat rotation curves",
+      "verdict": "Mutually competing mechanisms: Toulgoat uses a massive light scalar field coupled to baryonic density; TUO invokes electromagnetic vacuum tension gradients; RGH modifies the metric connection via quaternionic Weyl gauge. At most one can match both SPARC and PPN screening."
+    }
+  ],
+  "retry_now": "Download the open SPARC 175-galaxy rotation-curve table (astroweb.cwru.edu/SPARC/) and run a single blind Python script comparing Toulgoat's Phi profile, TUO's Tv gradient, and Besson's RGH weak-field limit under fixed global parameters (zero per-galaxy free parameters beyond M/L), while simultaneously checking Cassini PPN gamma and GW170817 tensor-speed compliance.",
+  "archive_works": [
+    "theorie-phi-scalar-field-coupled-to-baryonic-matter-fr",
+    "scalar-field-galactic-rotation",
+    "tuo-vacuum-tension-fr",
+    "tuo-classical-formalism-maxwell-einstein-vacuum-fr",
+    "besson-rgh-technical-analysis",
+    "2026-09-28-rgh-technical-analyses-besson-fr",
+    "synthesis-scalar-fields-alternative-gravity-dark-sector"
+  ],
+  "archive_docs": [
+    1470820
+  ],
+  "persons": [
+    "toulgoat",
+    "besson"
+  ]
+}
