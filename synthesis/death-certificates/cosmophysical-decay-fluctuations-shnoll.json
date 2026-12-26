@@ -1,0 +1,62 @@
+{
+  "schema": "wrong-turn-death-certificate-v1",
+  "slug": "cosmophysical-decay-fluctuations-shnoll",
+  "claim": "Fine-structure histogram shapes in stochastic chemical, biological, and radioactive-decay measurements exhibit non-Poisson sidereal and cosmophysical periodicities (the Shnoll Effect)",
+  "lineage": [
+    {
+      "date": "1951-2000",
+      "event": "Simon E. Shnoll's Pushchino group logs decades of synchronous histogram-shape recurrences across enzymatic reactions, chemical assays, and Pu-239 alpha decay",
+      "doc_id": "upgrade-268",
+      "notes": "Directional collimator experiments reported sidereal-day (1436 min) vs solar-day (1440 min) splitting"
+    },
+    {
+      "date": "2012-2014",
+      "event": "English monograph 'Cosmophysical Factors in Stochastic Processes' (2012); Reginald Cahill reports non-Poisson histogram layering in Zener-diode quantum-noise experiments (Progress in Physics, 2014)",
+      "doc_id": "sources/2026-12-26-scout-finds-sovereign-revival.md",
+      "notes": "Extended the claim from radioactivity to solid-state electronic noise sources"
+    },
+    {
+      "date": "2018-2021",
+      "event": "Metrological counter-evidence (Pommé et al., Astroparticle Physics 2018) finds no solar-rotation modulation in precision radon-decay series, attributing prior periodicities to environmental/instrumental drift, while HAL 2021 wavelet analyses continue reporting residual 1/5/15-day decay-rate anomalies",
+      "doc_id": "sources/2026-12-26-scout-finds-sovereign-revival.md",
+      "notes": "Highlights the core methodological dispute: human visual histogram-matching vs blinded algorithmic permutation tests"
+    }
+  ],
+  "status": "contested-active",
+  "cause_of_death": [
+    "subjective-histogram-matching",
+    "environmental-drift-confounding",
+    "lack-of-open-raw-time-series"
+  ],
+  "wrong_mechanism": "Relying on visual/unblinded histogram-shape comparison without automated permutation nulls and environmental shielding controls",
+  "killed_by": [
+    "Precision nuclear metrology consensus (Pommé et al., Astroparticle Physics 97, 2018)",
+    "Absence of widely replicated blinded automated-classifier confirmation on raw Pushchino Pu-239 streams"
+  ],
+  "contradictions": [
+    {
+      "critic": "S. Pommé, G. Lutter, M. Marouli, K. Kossert, O. Nähle (Astroparticle Physics 97, 2018)",
+      "claim_challenged": "Radioactive decay constants exhibit cosmophysical or solar-rotation modulations beyond instrumental/environmental sensitivity",
+      "verdict": "null-in-precision-metrology",
+      "confidence": "high",
+      "source": "https://www.sciencedirect.com/science/article/pii/S0927650517302323"
+    }
+  ],
+  "retry_now": "Modern open-hardware bench test: deploy 3+ geographically separated temperature-stabilized reverse-biased Zener diode or SiPM dark-count loggers synced via GPS PPS, publish raw timestamped streams publicly, and run pre-registered 1,000-shuffle blinded sidereal-vs-solar histogram similarity tests with zero human visual scoring.",
+  "confidence": "medium",
+  "sources": [
+    "sources/2026-12-26-scout-finds-sovereign-revival.md",
+    "https://www.ptep-online.com/shnoll-sub/publications.html",
+    "https://www.progress-in-physics.com/2014/PP-36-05.PDF",
+    "https://hal.science/hal-03182879v1/document"
+  ],
+  "generated_by": "phase3-death-cert-pass, 2026-12-26",
+  "archive_docs": [
+    63074,
+    217824,
+    219705,
+    219894,
+    223700
+  ],
+  "archive_docs_note": "Verified vault entries discussing cosmophysical fluctuations, non-Poisson stochastic histograms, and radioactive decay periodicity claims (63074, 217824, 219705, 219894, 223700)."
+}

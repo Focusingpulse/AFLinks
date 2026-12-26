@@ -1,0 +1,73 @@
+{
+  "schema": "wrong-turn-death-certificate-v1",
+  "slug": "structured-cell-association-induction",
+  "claim": "Intracellular water is physically structured by polarized protein multilayers (Ling's Association-Induction Hypothesis / Pollack's Exclusion Zone), not an unstructured dilute solution governed solely by membrane pumps",
+  "lineage": [
+    {
+      "date": "1962",
+      "event": "Gilbert N. Ling publishes 'A Physical Theory of the Living State: The Association-Induction Hypothesis' (Blaisdell)",
+      "doc_id": "upgrade-283",
+      "notes": "Challenged the Na+/K+ membrane-pump energy budget and proposed polarized multilayer (PM) structured cell water"
+    },
+    {
+      "date": "2001-2013",
+      "event": "Ling publishes 'Life at the Cell and Below-Cell Level' (2001); Gerald Pollack generalizes interfacial Exclusion Zone (EZ / H3O2) water at hydrophilic surfaces (2013)",
+      "doc_id": "doc:2304",
+      "notes": "Microsphere-exclusion assays at Nafion interfaces brought macroscopic optical testability to Ling's framework"
+    },
+    {
+      "date": "2026-10",
+      "event": "Dual empirical tightening: Prague lab reproduces Pollack's Nafion/microsphere exclusion zone in cryoprotectant assays (Cryobiology 2026), while Max Planck PNAS study establishes an optical ceiling showing visible/NIR lasers do not alter bulk/top-layer H-bonding of neat air-water interfaces",
+      "doc_id": "synthesis/validations/2026-10-16-ez-water-cryoprotectants-independent-lab-czech-2026.md",
+      "notes": "Sharply separates two distinct claims: (a) interfacial exclusion near charged solid surfaces (reproducible phenomenon, mechanism still debated between EZ vs diffusiophoresis) vs (b) persistent bulk-water memory under visible light (~50 fs ceiling)"
+    }
+  ],
+  "status": "contested-active",
+  "cause_of_death": [
+    "paradigm-lock-in",
+    "conflation-of-bulk-vs-interfacial-regimes",
+    "unseparated-diffusiophoresis-confound"
+  ],
+  "wrong_mechanism": "Conflating persistent bulk-liquid water memory (refuted at ~50 fs in neat water) with interfacial charge-separated exclusion zones near hydrophilic polymers/proteins",
+  "killed_by": [
+    "Standard Hodgkin-Huxley / membrane-pump textbook consensus (1960s-1990s)",
+    "Diffusiophoresis alternative explanation for Nafion microsphere exclusion",
+    "Max Planck 2026 PNAS optical ceiling on neat air-water interfaces"
+  ],
+  "contradictions": [
+    {
+      "critic": "Max Planck Institute / Bonn 2026 PNAS optical study",
+      "claim_challenged": "Visible/NIR illumination alters bulk or air-interface H-bonding structure of neat water",
+      "verdict": "ceiling-established",
+      "confidence": "high",
+      "source": "synthesis/validations/2026-10-16-visible-light-interfacial-water-no-change-bonn-2026.md"
+    },
+    {
+      "critic": "Diffusiophoresis / ion-exchange transport critique",
+      "claim_challenged": "Microsphere exclusion near Nafion proves a macroscopically crystalline H3O2 phase rather than local pH/ion-gradient drift",
+      "verdict": "mechanism-open",
+      "confidence": "medium",
+      "source": "synthesis/validations/2026-10-16-ez-water-cryoprotectants-independent-lab-czech-2026.md"
+    }
+  ],
+  "retry_now": "Blinded solid-interface test: measure Nafion + microsphere exclusion zone thickness under mid-IR (3100 nm) vs visible sham illumination while simultaneously logging local pH/ionic conductivity gradients and blinded sample swaps — directly separating interfacial EZ structuring from diffusiophoresis and analyst bias.",
+  "confidence": "high",
+  "sources": [
+    "sources/2026-12-26-scout-finds-sovereign-revival.md",
+    "synthesis/validations/2026-10-16-visible-light-interfacial-water-no-change-bonn-2026.md",
+    "synthesis/validations/2026-10-16-ez-water-cryoprotectants-independent-lab-czech-2026.md",
+    "https://archive.org/details/physicaltheoryof0000ling",
+    "https://www.gilbertling.org/pdf/The-Association-Induction-Hypothesis-42-page-summary.pdf"
+  ],
+  "generated_by": "phase3-death-cert-pass, 2026-12-26",
+  "archive_docs": [
+    491,
+    2304,
+    3198,
+    3721,
+    17136,
+    1459497,
+    1461460
+  ],
+  "archive_docs_note": "Verified vault records in the structured-water / interfacial-cell lineage: Pollack structured water articles & patents (2304, 17136, 1459497), Vogel crystal-water structuring (3198), Baranov (491), Bogdanov (3721), and Proticity (1461460)."
+}

@@ -689,6 +689,13 @@ footer a { color: var(--gold); text-decoration: none; }
   <div id="bridgesList"><div class="loading">Loading bridges...</div></div>
 </div>
 
+<!-- Aetherforce Validation & Evidence Trails -->
+<div class="section" id="evidenceSection">
+  <h2>★ Aetherforce Evidence Trails <span class="sub">how the 131k+ primary-source archive anchors Aetherforce's worldview — and exposes Unexplored Veins</span></h2>
+  <div class="fleet-filters" id="evidenceFilters" style="display:none;"></div>
+  <div class="fleet-grid" id="evidenceGrid"><div class="loading">Loading Aetherforce evidence map...</div></div>
+</div>
+
 <!-- Replication Yard — practical applications + feedback loop -->
 <div class="section" id="yardSection">
   <h2>⚗ The Replication Yard <span class="sub">practical applications — build it, test it, report back. Your home bench is a lab node.</span></h2>
@@ -697,6 +704,12 @@ footer a { color: var(--gold); text-decoration: none; }
     <p class="yard-credit">Modeled on the Permies PEP/SKIP proof system and its "post the photo, earn the badge" loop — we're building the same honest proof culture for the technical and advanced stuff. Credit to the permaculture crew for the form we're refining.</p>
   </div>
   <div class="yard-grid" id="yardGrid"><div class="loading">Loading the yard...</div></div>
+</div>
+
+<!-- Wrong-Turn Death Certificates & Re-Try-Now Protocols -->
+<div class="section" id="deathCertSection">
+  <h2>⚖ Wrong-Turn Death Certificates &amp; Re-Try-Now <span class="sub">claims paired with their strongest empirical critics (CONTRADICTS edges) and modern bench protocols</span></h2>
+  <div class="fleet-grid" id="deathCertGrid"><div class="loading">Loading death certificates...</div></div>
 </div>
 
 <!-- Translations -->
@@ -759,9 +772,107 @@ async function loadFleetHud() {
   }
 }
 
+let EV_FILTER = 'all';
+
+function renderEvidenceTrails(data) {
+  const grid = document.getElementById('evidenceGrid');
+  const fil = document.getElementById('evidenceFilters');
+  if (!grid || !data || !Array.isArray(data.trails)) return;
+  const trails = data.trails;
+  const labels = {
+    high_conviction_anchor: '★ High-Conviction Anchor',
+    unexplored_vein: '💎 Unexplored Vein',
+    strong_corroboration: '⚓ Strong Corroboration',
+    emerging_bridge: '🌉 Emerging Bridge',
+  };
+  if (fil) {
+    const pills = [
+      ['all', `All Lenses (${trails.length})`],
+      ['high_conviction_anchor', `★ Anchors (${trails.filter(t => t.verdict === 'high_conviction_anchor').length})`],
+      ['unexplored_vein', `💎 Unexplored Veins (${trails.filter(t => t.verdict === 'unexplored_vein').length})`],
+      ['strong_corroboration', '⚓ Strong Backing'],
+      ['emerging_bridge', '🌉 Emerging Bridges'],
+    ];
+    fil.style.display = 'flex';
+    fil.innerHTML = pills.map(([k, lbl]) =>
+      `<button type="button" class="fleet-chip${EV_FILTER === k ? ' on' : ''}" data-ef="${k}">${escHud(lbl)}</button>`
+    ).join('');
+    fil.querySelectorAll('[data-ef]').forEach(btn => {
+      btn.onclick = () => { EV_FILTER = btn.dataset.ef; renderEvidenceTrails(data); };
+    });
+  }
+  const visible = EV_FILTER === 'all' ? trails : trails.filter(t => t.verdict === EV_FILTER);
+  grid.innerHTML = '';
+  visible.forEach(t => {
+    const hcls = t.verdict === 'high_conviction_anchor' ? 'health-completed'
+      : t.verdict === 'unexplored_vein' ? 'health-live' : 'health-paused';
+    const afLinks = (t.sample_af_posts || []).slice(0, 2).map(p =>
+      p.url ? `<a href="${escHud(p.url)}" target="_blank" style="color:var(--gold);text-decoration:none;display:block;font-size:0.72rem;margin-top:3px;">↗ ${escHud((p.title || '').slice(0, 72))}</a>` : ''
+    ).join('');
+    const resList = (t.top_researchers || []).slice(0, 4).map(r => escHud(r.name)).join(' · ');
+    const card = document.createElement('div');
+    card.className = `fleet-card ${hcls}`;
+    card.innerHTML = `
+      <div class="fc-top">
+        <div class="fc-real">${Number(t.archive_docs || 0).toLocaleString()} docs · ${t.silo_span || 0} silos</div>
+        <span class="fc-runner">${escHud(labels[t.verdict] || t.verdict)}</span>
+      </div>
+      <div class="fc-name">${escHud(t.name)}</div>
+      <div class="fc-mission">${escHud(t.verdict_note)}</div>
+      ${resList ? `<div class="fc-last">Researchers: ${resList}</div>` : ''}
+      ${afLinks ? `<div style="margin-top:6px;">${afLinks}</div>` : ''}
+      <div class="fc-status">${t.af_posts || 0} Aetherforce posts (${t.af_pct || 0}%) · ${t.curated_works_matched || 0} curated works · ${t.briefings_matched || 0} briefings</div>
+    `;
+    grid.appendChild(card);
+  });
+}
+
+function renderDeathCerts(data) {
+  const grid = document.getElementById('deathCertGrid');
+  if (!grid || !data || !Array.isArray(data.certificates)) return;
+  grid.innerHTML = '';
+  data.certificates.forEach(c => {
+    const hcls = c.status === 'resurfaced' ? 'health-live'
+      : c.status === 'refined' ? 'health-completed' : 'health-aging';
+    const contras = (c.contradictions || []).map(x =>
+      `<div style="font-size:0.71rem;color:var(--copper);margin-top:4px;">⚡ Critic: <b>${escHud(x.critic)}</b> — ${escHud(x.verdict || '')}</div>`
+    ).join('');
+    const docLinks = (c.archive_docs || []).slice(0, 6).map(id => {
+      const pad = String(id).padStart(8, '0');
+      return `<a href="./pages/${pad}.html" style="color:var(--gold);font-size:0.68rem;margin-right:6px;">doc:${escHud(id)}</a>`;
+    }).join('');
+    const card = document.createElement('div');
+    card.className = `fleet-card ${hcls}`;
+    card.innerHTML = `
+      <div class="fc-top">
+        <div class="fc-real">status: ${escHud(c.status)} · confidence: ${escHud(c.confidence || 'medium')}</div>
+        <span class="fc-runner">Re-Try-Now</span>
+      </div>
+      <div class="fc-name">${escHud(c.claim)}</div>
+      ${c.wrong_mechanism ? `<div class="fc-mission"><b>Wrong mechanism:</b> ${escHud(c.wrong_mechanism)}</div>` : ''}
+      ${contras}
+      ${c.retry_now ? `<div class="fc-last"><b>Re-Try-Now bench protocol:</b> ${escHud(c.retry_now)}</div>` : ''}
+      ${docLinks ? `<div class="fc-status">Vault primaries: ${docLinks}</div>` : ''}
+    `;
+    grid.appendChild(card);
+  });
+}
+
+async function loadPhase3Panels() {
+  fetch('./aetherforce_evidence.json', { cache: 'no-store' })
+    .then(r => r.ok ? r.json() : null)
+    .then(d => { if (d) renderEvidenceTrails(d); })
+    .catch(() => {});
+  fetch('./synthesis/death-certificates/index.json', { cache: 'no-store' })
+    .then(r => r.ok ? r.json() : null)
+    .then(d => { if (d) renderDeathCerts(d); })
+    .catch(() => {});
+}
+
 async function loadFeed() {
-  // Fast path: paint Fleet HUD + Living Log immediately from ~25 KB fleet_hud.json
+  // Fast path: paint Fleet HUD + Living Log + Evidence Trails + Death Certs immediately
   const hudPromise = loadFleetHud();
+  loadPhase3Panels();
   try {
     const res = await fetch('./library_feed.json?v=20261016191537');
     const feed = await res.json();
@@ -1057,64 +1168,105 @@ function renderStats(lib) {
   });
 }
 
+let YARD_TAB = 'quests';
+let YARD_QUERY = '';
+let YARD_SHOW_ALL = false;
+
 function renderYard(practical) {
   const el = document.getElementById('yardGrid');
-  const sec = document.getElementById('yardSection');
   if (!el) return;
-  if (!practical || (!practical.quests.length && !practical.dossiers.length && !practical.validations.length)) {
+  const quests = (practical && practical.quests) || [];
+  const dossiers = (practical && practical.dossiers) || [];
+  const validations = (practical && practical.validations) || [];
+  if (!quests.length && !dossiers.length && !validations.length) {
     el.innerHTML = '<div class="empty">The yard is being seeded — quest cards are queued and will appear here as they pass review.</div>';
     return;
   }
-  el.innerHTML = '';
-  const stat = (s) => `<span class="lang-badge sm" style="color:${s === 'refuted' ? 'var(--gold-bright)' : 'var(--accent)'};">${escapeHtml(s)}</span>`;
-  // Quest cards
-  practical.quests.slice(0, 4).forEach(q => {
-    const d = document.createElement('div');
-    d.className = 'translation-card';
-    d.innerHTML = `
-      <h3>🌀 ${escapeHtml(q.title)}</h3>
-      <div class="meta"><span>quest · ${escapeHtml(q.status)}</span><span>${q.date}</span></div>
-      <div class="excerpt">${escapeHtml(q.excerpt)}</div>
-      <span class="read-btn read-yard" data-file="${q.file}">Read quest card ⚡</span>
-    `;
-    el.appendChild(d);
-  });
-  // Dossiers
-  practical.dossiers.slice(0, 4).forEach(r => {
-    const d = document.createElement('div');
-    d.className = 'translation-card';
-    d.innerHTML = `
-      <h3>🧪 ${escapeHtml(r.title)}</h3>
-      <div class="meta"><span>dossier · ${escapeHtml(r.status)}</span><span>${r.date}</span></div>
-      <div class="excerpt">${escapeHtml(r.excerpt)}</div>
-      <span class="read-btn read-yard" data-file="${r.file}">Read protocol 🔬</span>
-    `;
-    el.appendChild(d);
-  });
-  // Validations
-  if (practical.validations.length) {
-    const v = practical.validations[0];
-    const card = document.createElement('div');
-    card.className = 'translation-card';
-    card.innerHTML = `
-      <h3>🌾 Latest validation</h3>
-      <div class="meta"><span>people's lab</span><span>${v.date}</span></div>
-      <div class="excerpt">${escapeHtml(v.excerpt)}</div>
-      <span class="read-btn read-yard" data-file="${v.file}">Read result</span>
-    `;
-    el.appendChild(card);
+
+  // Ensure toolbar exists right above #yardGrid
+  let bar = document.getElementById('yardToolbar');
+  if (!bar) {
+    bar = document.createElement('div');
+    bar.id = 'yardToolbar';
+    bar.style.cssText = 'display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;margin-bottom:12px;';
+    el.parentNode.insertBefore(bar, el);
   }
-  // Submission invite
+
+  const tabs = [
+    ['quests', `🌀 Quests (${quests.length})`],
+    ['dossiers', `🧪 Protocols (${dossiers.length})`],
+    ['validations', `🌾 Validations (${validations.length})`],
+  ];
+  bar.innerHTML = `
+    <div style="display:flex;flex-wrap:wrap;gap:6px;">
+      ${tabs.map(([k, lbl]) => `<button type="button" class="fleet-chip${YARD_TAB === k ? ' on' : ''}" data-yt="${k}">${lbl}</button>`).join('')}
+    </div>
+    <input id="yardSearch" type="search" value="${escHud(YARD_QUERY)}" placeholder="Filter all ${quests.length + dossiers.length + validations.length} yard records..." style="background:var(--bg2);border:1px solid var(--bronze);color:var(--text);border-radius:14px;padding:5px 12px;font-size:0.75rem;min-width:220px;font-family:inherit;">
+  `;
+  bar.querySelectorAll('[data-yt]').forEach(btn => {
+    btn.onclick = () => { YARD_TAB = btn.dataset.yt; YARD_SHOW_ALL = false; renderYard(practical); };
+  });
+  const sInput = bar.querySelector('#yardSearch');
+  if (sInput) {
+    sInput.oninput = (ev) => { YARD_QUERY = ev.target.value; YARD_SHOW_ALL = false; renderYard(practical); };
+    if (document.activeElement && document.activeElement.id === 'yardSearch') sInput.focus();
+  }
+
+  const list = YARD_TAB === 'quests' ? quests : (YARD_TAB === 'dossiers' ? dossiers : validations);
+  const q = YARD_QUERY.trim().toLowerCase();
+  const filtered = q
+    ? list.filter(item => ((item.title || '') + ' ' + (item.excerpt || '') + ' ' + (item.status || '')).toLowerCase().includes(q))
+    : list;
+
+  const limit = YARD_SHOW_ALL ? filtered.length : 12;
+  const shown = filtered.slice(0, limit);
+
+  el.innerHTML = '';
+  if (!shown.length) {
+    el.innerHTML = '<div class="empty">No Replication Yard records match that filter.</div>';
+    return;
+  }
+
+  const metaIcon = YARD_TAB === 'quests' ? '🌀' : (YARD_TAB === 'dossiers' ? '🧪' : '🌾');
+  const metaKind = YARD_TAB === 'quests' ? 'quest' : (YARD_TAB === 'dossiers' ? 'protocol dossier' : 'validation');
+  const btnText = YARD_TAB === 'quests' ? 'Read quest card ⚡' : (YARD_TAB === 'dossiers' ? 'Read protocol 🔬' : 'Read validation 📋');
+
+  shown.forEach(item => {
+    const d = document.createElement('div');
+    d.className = 'translation-card';
+    d.innerHTML = `
+      <h3>${metaIcon} ${escapeHtml(item.title || 'Untitled record')}</h3>
+      <div class="meta"><span>${metaKind}${item.status ? ' · ' + escapeHtml(item.status) : ''}</span><span>${escapeHtml(item.date || '')}</span></div>
+      <div class="excerpt">${escapeHtml(item.excerpt || '')}</div>
+      ${item.file ? `<span class="read-btn read-yard" data-file="${escHud(item.file)}">${btnText}</span>` : ''}
+    `;
+    el.appendChild(d);
+  });
+
+  if (filtered.length > limit) {
+    const more = document.createElement('div');
+    more.className = 'translation-card';
+    more.style.cssText = 'display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;cursor:pointer;';
+    more.innerHTML = `
+      <h3>+ ${filtered.length - limit} more ${metaKind}s</h3>
+      <div class="excerpt">Showing ${limit} of ${filtered.length} matching records in the public repo.</div>
+      <span class="read-btn">Show all ${filtered.length} →</span>
+    `;
+    more.onclick = () => { YARD_SHOW_ALL = true; renderYard(practical); };
+    el.appendChild(more);
+  }
+
+  // Submission invite card
   const invite = document.createElement('div');
   invite.className = 'translation-card';
   invite.innerHTML = `
     <h3>🔭 Build your own lab</h3>
-    <div class="excerpt">Garage bench, basement, spare room — every home is a lab node. Pick a quest, build it, run the protocol, post your numbers and photos. Supports, refutes, or inconclusive — all of it moves the archive.</div>
-    <span class="src-link">How to submit: post results to the living library validations channel, and share the photo + story on Permies.</span>
+    <div class="excerpt">Garage bench, basement, spare room — every home is a lab node. Pick any of the ${quests.length} quests, run its pre-registered protocol, and post your numbers and photos. Supports, refutes, or inconclusive — all of it strengthens the archive.</div>
+    <span class="src-link">Open formalized lab protocols at <a href="./labs/labs.html" style="color:var(--gold);">Peer-Lab →</a></span>
   `;
   el.appendChild(invite);
 
-  // wire the read buttons
+  // Wire reader buttons
   el.querySelectorAll('.read-yard').forEach(btn => {
     btn.addEventListener('click', () => openYardFile(btn.dataset.file));
   });
