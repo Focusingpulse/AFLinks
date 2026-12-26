@@ -1,0 +1,156 @@
+{
+  "schema_version": 1,
+  "protocol": "stayfound-identity-architecture-v1",
+  "base_url": "https://focusingpulse.github.io/AFLinks/",
+  "updated_at": "2026-12-26T05:15:00Z",
+  "governance": {
+    "principle": "Map the entity architecture first, then mark it up. Full Organization/DataCatalog core lives on index.html; interior pages emit lean Page Overlays referencing approved @ids only.",
+    "privacy_rule": "Zero private phone numbers or private street addresses in public schema or agent discovery manifests.",
+    "sameAs_rule": "Only verified identity URLs for the exact entity. External partner/community sites (e.g., aetherforce.energy) are modeled as distinct referenced entities, never conflated in #organization.sameAs."
+  },
+  "entities": {
+    "organization": {
+      "@id": "https://focusingpulse.github.io/AFLinks/#organization",
+      "@type": "Organization",
+      "fact_owner": "Focusingpulse (Vault Maintainer)",
+      "name": "Aetherforce Knowledge Vault",
+      "alternateName": ["AFLinks", "Aetherforce Living Library"],
+      "url": "https://focusingpulse.github.io/AFLinks/",
+      "logo": "https://focusingpulse.github.io/AFLinks/favicon.svg",
+      "description": "Open, sovereign, primary-source research archive preserving frontier-science patents, foreign-language translations, concept graphs, and empirical replication protocols.",
+      "sameAs": [
+        "https://github.com/Focusingpulse/AFLinks"
+      ]
+    },
+    "aetherforce": {
+      "@id": "https://focusingpulse.github.io/AFLinks/#aetherforce",
+      "@type": "Organization",
+      "fact_owner": "External Community Reference (Aetherforce)",
+      "name": "Aetherforce",
+      "url": "https://www.aetherforce.energy/",
+      "description": "Independent alternative-science and natural-philosophy community whose 534-post catalog is mapped and cross-linked by the Aetherforce Knowledge Vault."
+    },
+    "website": {
+      "@id": "https://focusingpulse.github.io/AFLinks/#website",
+      "@type": "WebSite",
+      "fact_owner": "Focusingpulse",
+      "name": "Aetherforce Knowledge Vault",
+      "url": "https://focusingpulse.github.io/AFLinks/",
+      "inLanguage": "en",
+      "publisher": { "@id": "https://focusingpulse.github.io/AFLinks/#organization" },
+      "about": { "@id": "https://focusingpulse.github.io/AFLinks/#aetherforce" },
+      "potentialAction": {
+        "@type": "SearchAction",
+        "target": {
+          "@type": "EntryPoint",
+          "urlTemplate": "https://focusingpulse.github.io/AFLinks/?cat={search_term_string}"
+        },
+        "query-input": "required name=search_term_string"
+      }
+    },
+    "catalog": {
+      "@id": "https://focusingpulse.github.io/AFLinks/#catalog",
+      "@type": "DataCatalog",
+      "fact_owner": "Focusingpulse / Vault Heartbeat",
+      "name": "Aetherforce Knowledge Vault Primary-Source Archive",
+      "url": "https://focusingpulse.github.io/AFLinks/",
+      "description": "Searchable open archive of 131,518+ cataloged primary-source documents, 3,079 patents, 2,062 researchers, 938 translations, 249 declassified records, 181 fleet briefings, and 288 Replication Yard records.",
+      "isAccessibleForFree": true,
+      "publisher": { "@id": "https://focusingpulse.github.io/AFLinks/#organization" },
+      "dataset": [
+        { "@id": "https://focusingpulse.github.io/AFLinks/#dataset-corpus" },
+        { "@id": "https://focusingpulse.github.io/AFLinks/#dataset-graph" },
+        { "@id": "https://focusingpulse.github.io/AFLinks/#dataset-evidence" },
+        { "@id": "https://focusingpulse.github.io/AFLinks/#dataset-death-certs" }
+      ]
+    },
+    "dataset-corpus": {
+      "@id": "https://focusingpulse.github.io/AFLinks/#dataset-corpus",
+      "@type": "Dataset",
+      "fact_owner": "Vault Heartbeat / stats.json",
+      "name": "Aetherforce Primary-Source Document Corpus",
+      "description": "Sharded metadata, full-text previews, and L2 concept tags across 131,518 primary-source alternative and frontier-science documents.",
+      "url": "https://focusingpulse.github.io/AFLinks/index.html",
+      "isAccessibleForFree": true,
+      "includedInDataCatalog": { "@id": "https://focusingpulse.github.io/AFLinks/#catalog" },
+      "creator": { "@id": "https://focusingpulse.github.io/AFLinks/#organization" },
+      "distribution": [
+        {
+          "@type": "DataDownload",
+          "encodingFormat": "application/json",
+          "contentUrl": "https://focusingpulse.github.io/AFLinks/vault_ai_pack.json"
+        },
+        {
+          "@type": "DataDownload",
+          "encodingFormat": "application/json",
+          "contentUrl": "https://focusingpulse.github.io/AFLinks/index_shards/manifest.json"
+        }
+      ]
+    },
+    "dataset-graph": {
+      "@id": "https://focusingpulse.github.io/AFLinks/#dataset-graph",
+      "@type": "Dataset",
+      "fact_owner": "build_archive_graph.py",
+      "name": "Aetherforce Concept-Lineage Entity Graph (v2)",
+      "description": "Typed knowledge graph linking 4,324+ researchers, concepts, curated works, Fleet Briefings, Wrong-Turn Death Certificates, and empirical critics across 9,309+ verified edges.",
+      "url": "https://focusingpulse.github.io/AFLinks/graph.html",
+      "isAccessibleForFree": true,
+      "includedInDataCatalog": { "@id": "https://focusingpulse.github.io/AFLinks/#catalog" },
+      "creator": { "@id": "https://focusingpulse.github.io/AFLinks/#organization" },
+      "distribution": [
+        {
+          "@type": "DataDownload",
+          "encodingFormat": "application/json",
+          "contentUrl": "https://focusingpulse.github.io/AFLinks/archive-graph.json"
+        },
+        {
+          "@type": "DataDownload",
+          "encodingFormat": "application/json",
+          "contentUrl": "https://focusingpulse.github.io/AFLinks/curated_recall.json"
+        }
+      ]
+    },
+    "dataset-evidence": {
+      "@id": "https://focusingpulse.github.io/AFLinks/#dataset-evidence",
+      "@type": "Dataset",
+      "fact_owner": "build_aetherforce_evidence.py",
+      "name": "Aetherforce Validation & Evidence Trails",
+      "description": "Empirical cross-mapping between 534 Aetherforce posts, 10 cross-cutting Paradigm Lenses over 131,518 documents, 1,127 curated works, and 700 researchers, highlighting High-Conviction Anchors and Unexplored Veins.",
+      "url": "https://focusingpulse.github.io/AFLinks/library.html#evidenceSection",
+      "isAccessibleForFree": true,
+      "includedInDataCatalog": { "@id": "https://focusingpulse.github.io/AFLinks/#catalog" },
+      "creator": { "@id": "https://focusingpulse.github.io/AFLinks/#organization" },
+      "about": { "@id": "https://focusingpulse.github.io/AFLinks/#aetherforce" },
+      "distribution": [
+        {
+          "@type": "DataDownload",
+          "encodingFormat": "application/json",
+          "contentUrl": "https://focusingpulse.github.io/AFLinks/aetherforce_evidence.json"
+        },
+        {
+          "@type": "DataDownload",
+          "encodingFormat": "application/json",
+          "contentUrl": "https://focusingpulse.github.io/AFLinks/paradigm_lenses.json"
+        }
+      ]
+    },
+    "dataset-death-certs": {
+      "@id": "https://focusingpulse.github.io/AFLinks/#dataset-death-certs",
+      "@type": "Dataset",
+      "fact_owner": "synthesis/death-certificates/",
+      "name": "Wrong-Turn Death Certificates & Re-Try-Now Protocols",
+      "description": "Structured historical lineage audits pairing frontier claims with documented empirical critics (CONTRADICTS edges) and modern bench Re-Try-Now test protocols.",
+      "url": "https://focusingpulse.github.io/AFLinks/library.html#deathCertSection",
+      "isAccessibleForFree": true,
+      "includedInDataCatalog": { "@id": "https://focusingpulse.github.io/AFLinks/#catalog" },
+      "creator": { "@id": "https://focusingpulse.github.io/AFLinks/#organization" },
+      "distribution": [
+        {
+          "@type": "DataDownload",
+          "encodingFormat": "application/json",
+          "contentUrl": "https://focusingpulse.github.io/AFLinks/synthesis/death-certificates/index.json"
+        }
+      ]
+    }
+  }
+}

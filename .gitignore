@@ -99,6 +99,18 @@ docs/
 !takedown-watch/**/*.md
 !takedown-watch/**/*.json
 
+# Exceptions: Identity Architecture (schema/), Sitemaps, and Agent Discovery (.well-known/)
+!schema/
+!schema/**
+!schema/**/*.json
+!schema/**/*.md
+!sitemaps/
+!sitemaps/**
+!sitemaps/**/*.xml
+!.well-known/
+!.well-known/**
+!.well-known/**/*.json
+
 # Exception: keychests design reference assets (small, curated)
 !reference/keychests-original/
 !reference/keychests-original/**

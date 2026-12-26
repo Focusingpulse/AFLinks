@@ -96,6 +96,9 @@ jobs:
       - name: Run Watchtower staleness verification (stamps-aware)
         run: python3 watchtower/staleness_report.py --include-paused
 
+      - name: Run Stayfound 6-Step Schema & Agent-Discovery Release Gate
+        run: python3 validate_schema_gate.py
+
       - name: Post-flight safety verification
         run: |
           python3 - <<'PY'
@@ -125,10 +128,13 @@ jobs:
           pack = json.loads(Path("vault_ai_pack.json").read_text(encoding="utf-8"))
           assert pack["corpus"]["death_certificates"] >= 5, "Death certificates regressed"
 
+          gate = json.loads(Path("schema/release-gate-report.json").read_text(encoding="utf-8"))
+          assert gate["status"] == "PASS", f"Release gate failed: {gate['blockers']}"
+
           print(
               f"ALL POST-FLIGHT GATES PASSED: lanes={hud['summary']['total_lanes']}, "
               f"lenses_docs={lenses['archive_docs']}, briefings={len(synth)}, "
-              f"graph_edges={graph['stats']['total_edges']}, recall={recall['items_indexed']}"
+              f"graph_edges={graph['stats']['total_edges']}, recall={recall['items_indexed']}, gate=PASS"
           )
           PY
 
@@ -146,6 +152,9 @@ jobs:
             curated_recall.json \
             vault_ai_pack.json \
             llms.txt \
+            llms-full.txt \
+            .well-known/agent-card.json \
+            schema/release-gate-report.json \
             synthesis/death-certificates/index.json
           if git diff --cached --quiet; then
             echo "No changes to publish."
@@ -153,6 +162,6 @@ jobs:
           fi
           COUNT=$(git ls-files | wc -l)
           test "$COUNT" -ge 40000
-          git commit -m "heartbeat: refresh HUD, lenses, evidence trails, graph v2, recall & AI pack"
+          git commit -m "heartbeat: refresh HUD, lenses, evidence trails, graph v2, recall, AI pack & Release Gate"
           git pull --rebase origin main
           git push origin main

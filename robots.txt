@@ -1,3 +1,39 @@
+# Aetherforce Knowledge Vault — Open Research & AI-Agent Friendly robots.txt
+# Primary-source archive: search engines and AI research crawlers are welcome.
+
 User-agent: *
 Allow: /
+
+# Explicitly welcome major search & AI retrieval crawlers
+User-agent: Googlebot
+Allow: /
+
+User-agent: Google-Extended
+Allow: /
+
+User-agent: Bingbot
+Allow: /
+
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: GPTBot
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: Applebot
+Allow: /
+
+# Standards-compliant Sitemap Index (all child sitemaps <= 45,000 URLs)
 Sitemap: https://focusingpulse.github.io/AFLinks/sitemap.xml
+
+# AI-Agent Discovery Entry Points (start small before fetching large archives)
+# LLMs-Txt: https://focusingpulse.github.io/AFLinks/llms.txt
+# LLMs-Full-Txt: https://focusingpulse.github.io/AFLinks/llms-full.txt
+# Agent-Card: https://focusingpulse.github.io/AFLinks/.well-known/agent-card.json
+# AI-Retrieval-Pack: https://focusingpulse.github.io/AFLinks/vault_ai_pack.json
