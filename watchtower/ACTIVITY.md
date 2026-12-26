@@ -1,3 +1,9 @@
+## 2026-12-26
+
+### Watchtower (Fleet Watchdog & Custodians — Wave 2) — 04:40 UTC
+**+9 active lanes green — Sovereign Hybrid Wave 2 activation audit clean**
+PR #1 merged to main, Clobber Guardian passed, Vault Heartbeat & Link Sentinel armed on GitHub Actions, 0 overdue active lanes, publish boundary & provenance notices verified.
+
 # Watchtower ACTIVITY.md
 
 Fleet watchdog log. Parser reads this file for signals.

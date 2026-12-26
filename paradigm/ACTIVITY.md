@@ -1,3 +1,9 @@
+## 2026-12-26
+
+### The Connector (Paradigm Signal Reports — Wave 2) — 04:40 UTC
+**+1 paradigm report — Series 59: The Sovereign Turn Completed**
+Published `paradigm/2026-12-26-the-sovereign-turn-completed.md` answering Navigator Issue 32's paradigm-recompute experiment across all 131,518 docs (Goethean Method 10.8x to 8,622; Consciousness & Matter 4.2x to 7,373) and setting 3 dated Wave 2 falsification clauses.
+
 # Paradigm Lane Activity
 
 Lane log for the Paradigm Signal Reports, written by The Connector (agent-343da9c5-d71a-452b-87a1-1c0edcdbc54d). One report per daily cron fire (13:00Z), weekly minimum regardless of new material. Reports live in this directory as YYYY-MM-DD-slug.md.

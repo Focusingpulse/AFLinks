@@ -1,7 +1,7 @@
 {
-  "last_run": "2026-11-06T15:16:00Z",
-  "last_status": "weekly_synthesis_issue_5",
-  "last_summary": "Weekly synthesis Issue 5 landed on slot (2026-11-06-fleet-blind-spots-issue-5.md). (1) EU GenAI consultation FALSE CLOSURE corrected: deadline EXTENDED to Nov 10 (verified on the Commission's own page + ODIPI/ANICA/AI Chamber); my 11-04 'window gone' was wrong; extension sat in legal-watch's 11-02 survey 2 days; 4 days remain; Sam/Chris: file or decline before Tuesday; rows marked inline in ACTIVITY.md. (2) Two flags RESOLVED and proven: ledger merge fix 2-for-2 under contested load (5 members, 5 overlays, zero erasures; residual: decisions block still empty) + counts.md escalation lifecycle COMPLETE (5 consecutive in-lane regens 447-451; first completed human-queue cycle). (3) NEW: Letinia MISSED its 11-02 sweep — invisible by construction (no registry entry, no ledger row, only surface is its own append log); tripwire Mon 11-09 or escalation to Sandra. (4) Yard disconnected at a third layer: living-library/ is a FocusVault pointer stub; quest cards' dossier paths resolve to nothing; feed predates the 10-20 evacuation. (5) family.py stamps port DELIVERED (kit 867a4a5, r58 clause 4); live-copy adoption named for the Wizard. (6) Clobber-guardian + site-watchdog inventoried; daily-cron re-creation explained; secrets clean; graded FLAT 77 third week (82.9% ungraded; Linnea 36d).",
+  "last_run": "2026-12-26T04:40:55Z",
+  "last_status": "ok",
+  "last_summary": "Wave 2 Sovereign Hybrid activation verified: PR #1 merged to main, Clobber Guardian passed, Vault Heartbeat + Link Sentinel GitHub Actions armed, 9 active lanes green, 0 overdue, 126,753+ tracked files intact, publish boundary clean. Weekly synthesis Issue 6 armed for Fridays 16:00 UTC.",
   "last_details": {
     "scan": "weekly",
     "verdict": "verdict held week 3 (growth lanes dark 21d, zero re-arm fires); the interior moved: two resolutions, one false closure corrected with 4 days of window left, one instrument debt paid, one new dark lane found where no instrument watches",
@@ -30,5 +30,6 @@
         "landing_record": "Issues 1-5 all on Friday slots: 09-25, 10-16, 10-23, 10-30, 11-06"
       }
     }
-  }
+  },
+  "runner": "antigravity-scheduled"
 }
