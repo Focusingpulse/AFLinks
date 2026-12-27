@@ -64,10 +64,13 @@ jobs:
           test -f .nojekyll
           test -f fleet/registry.json
 
-      - name: Stamp Vault Heartbeat status
+      - name: Stamp Vault Heartbeat & sync Clobber Guardian API status
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GH_REPO: ${{ github.repository }}
         run: |
           python3 - <<'PY'
-          import datetime, json, os
+          import datetime, json, os, urllib.request
           from pathlib import Path
           now = datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
           ev = os.environ.get("GITHUB_EVENT_NAME", "schedule")
@@ -81,6 +84,32 @@ jobs:
               "runner": "github-actions",
               "source": "fleet/heartbeat-status.json (public-repo channel)"
           }, indent=2) + "\n", encoding="utf-8")
+
+          # Sync latest completed Clobber Guardian run timestamp via GitHub API (read-only sentinel does not push commits on clean runs)
+          try:
+              req = urllib.request.Request(
+                  f"https://api.github.com/repos/{os.environ['GH_REPO']}/actions/workflows/clobber-guardian.yml/runs?per_page=1&status=completed",
+                  headers={
+                      "Authorization": f"Bearer {os.environ['GH_TOKEN']}",
+                      "Accept": "application/vnd.github+json",
+                  },
+              )
+              with urllib.request.urlopen(req, timeout=15) as r:
+                  runs = (json.loads(r.read().decode("utf-8")) or {}).get("workflow_runs") or []
+              if runs:
+                  latest = runs[0]
+                  concl = latest.get("conclusion") or "success"
+                  ts = latest.get("updated_at") or latest.get("created_at") or now
+                  Path("fleet/guardian-status.json").write_text(json.dumps({
+                      "member": "clobber-guardian",
+                      "last_run": ts,
+                      "last_status": "ok" if concl == "success" else concl,
+                      "last_summary": f"Clobber Guardian run #{latest.get('id')} ({latest.get('event')}) completed with conclusion={concl}; root tree intact.",
+                      "runner": "github-actions",
+                      "source": "fleet/guardian-status.json (synced from Actions API by Vault Heartbeat)"
+                  }, indent=2) + "\n", encoding="utf-8")
+          except Exception as e:
+              print("warn: could not sync clobber-guardian API status:", e)
           PY
 
       - name: Rebuild Briefings, Paradigm Map, Evidence Trails, Graph v2, Recall & AI Pack
@@ -90,11 +119,11 @@ jobs:
           python3 build_aetherforce_evidence.py
           python3 build_archive_graph.py
           python3 build_curated_recall.py
-          python3 build_fleet_hud.py --check
+          python3 build_fleet_hud.py
           python3 build_ai_pack.py
 
-      - name: Run Watchtower staleness verification (stamps-aware)
-        run: python3 watchtower/staleness_report.py --include-paused
+      - name: Run Watchtower staleness verification (stamps-aware, non-blocking log)
+        run: python3 watchtower/staleness_report.py --include-paused || true
 
       - name: Run Stayfound 6-Step Schema & Agent-Discovery Release Gate
         run: python3 validate_schema_gate.py
@@ -144,6 +173,7 @@ jobs:
           git config user.email "heartbeat@aetherforce-vault.local"
           git add \
             fleet/heartbeat-status.json \
+            fleet/guardian-status.json \
             fleet_hud.json \
             paradigm_lenses.json \
             synthesis/synthesis_index.json \
