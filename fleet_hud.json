@@ -1,9 +1,9 @@
 {
   "schema_version": 2,
   "architecture": "sovereign-hybrid",
-  "generated_at": "2026-12-27T15:02:06Z",
-  "input_head": "cfc7a080e 2026-12-27 15:00:20 +0000",
-  "tracked_files": 126796,
+  "generated_at": "2026-12-27T15:03:31Z",
+  "input_head": "cc2ef569b 2026-12-27 08:02:30 -0700",
+  "tracked_files": 126798,
   "summary": {
     "total_lanes": 24,
     "active_configured": 14,
@@ -24,7 +24,7 @@
     "pages_translated": 16595,
     "declassified": 249,
     "paradigm_lenses_docs": 131518,
-    "paradigm_lenses_generated_at": "2026-12-27T15:00:18Z",
+    "paradigm_lenses_generated_at": "2026-12-27T15:03:31Z",
     "briefings_count": 184,
     "newest_briefing_date": "2026-12-27"
   },
@@ -47,9 +47,9 @@
         "fleet/heartbeat-status.json"
       ],
       "mission": "Zero-cost mechanical backbone — rebuilds the Fleet HUD, Paradigm Map, Evidence Trails, Entity Graph, AI Pack, and 6-Step Release Gate with 40k-file safety checks.",
-      "last_run": "2026-12-27T14:59:57Z",
+      "last_run": "2026-12-27T15:03:10Z",
       "last_status": "ok",
-      "last_summary": "Sovereign Hybrid Heartbeat (push, run 52126577832) — rebuilt fleet_hud, paradigm_lenses, briefings, Aetherforce Evidence Trails, Archive Graph v2, Curated Recall, and AI Retrieval Pack.",
+      "last_summary": "Sovereign Hybrid Heartbeat (push, run 52127002149) — rebuilt fleet_hud, paradigm_lenses, briefings, Aetherforce Evidence Trails, Archive Graph v2, Curated Recall, and AI Retrieval Pack.",
       "health": "live",
       "age_hours": 0.0
     },
@@ -68,9 +68,9 @@
         "main (restore-only on mass-deletion alarm)"
       ],
       "mission": "Inspects every commit's root tree via API without checkout — auto-restores main and raises an alarm if site files are ever mass-deleted.",
-      "last_run": "2026-12-27T14:59:26Z",
+      "last_run": "2026-12-27T15:02:57Z",
       "last_status": "ok",
-      "last_summary": "Clobber Guardian run #52126577916 (push) completed with conclusion=success; root tree intact.",
+      "last_summary": "Clobber Guardian run #52127002094 (push) completed with conclusion=success; root tree intact.",
       "health": "live",
       "age_hours": 0.0
     },
@@ -423,7 +423,7 @@
       "last_status": "ok",
       "last_summary": "74 finds total (first recorded) | 12 finds across es/fr/pt-BR/ro/fi in 2 files: SPIRO structured-water Wi-Fi-RF GDV study, Schauberger implosion design thesis, Theron water-memory protocol, Acfas dowsing trial, 2 Brazilian radiesthesia pieces, 4 Romanian inforenergetics items, 2 Finnish counter-inte",
       "health": "paused",
-      "age_hours": 1734.7
+      "age_hours": 1734.8
     },
     {
       "member": "translation-curator",
