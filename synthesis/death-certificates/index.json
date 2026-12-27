@@ -1,8 +1,42 @@
 {
   "schema": "death-certificates-index-v1",
-  "generated_at": "2026-12-27T15:00:19Z",
-  "count": 8,
+  "generated_at": "2026-12-27T15:02:07Z",
+  "count": 9,
   "certificates": [
+    {
+      "slug": "ball-lightning-gatchina-matsumoto-plasmoid-mechanism",
+      "claim": "Laboratory underwater/electrolyte pulsed discharges (Matsumoto's 'electro-nuclear collapse' micro-ball-lightning and Gatchina autonomous plasmoids) generate exotic nuclear transmutation or microscopic black-hole/gravity-decay objects beyond classical dusty-plasma and chemi-ionization hydrodynamics",
+      "status": "refined",
+      "confidence": "",
+      "cause_of_death": [
+        "conflation-of-reproducible-plasmoid-with-unverified-nuclear-theory",
+        "uncontrolled-electrode-erosion-and-emulsion-artifact-confounds",
+        "missing-blinded-isotopic-and-gamma-spectroscopy-controls"
+      ],
+      "wrong_mechanism": "Treating reproducible luminous toroidal-vortex electrolyte plasmoids and optical/emulsion marks as proof of microscopic black holes, gravity decay, or radiationless nuclear transmutation without ruling out electrode-erosion dusty microparticles, chemical etching/pressure artifacts on emulsions, and chemi-ionization afterglow chemistry",
+      "retry_now": "Replicate a low-energy, safety-interlocked pulsed electrolyte-discharge cell (behind polycarbonate blast/UV shielding) paired with (1) 1,000+ fps video + 532 nm laser-sheet dust tracking, (2) optical emission spectrometer (350-900 nm) to fingerprint electrode metal & OH/H2O lines, and (3) a calibrated NaI(Tl)/Geiger background-subtracted radiation monitor plus sham-electrolyte emulsion blanks to test whether ANY ionizing signal rises above background.",
+      "contradictions": [
+        {
+          "critic": "Harbin / St. Petersburg Gatchina Collaboration (Yao, Zhao, Yuan, Kudryavtsev 2024) & Krivshich/Shabanov (2026)",
+          "claim_challenged": "Laboratory ball-lightning plasmoids require exotic nuclear collapse or non-electromagnetic physics to explain autonomy and stability",
+          "verdict": "Refuted for standard autonomous laboratory plasmoids — toroidal hydrodynamic vorticity, dusty-plasma erosion particles, uncompensated surface charge, and metastable chemi-ionization reproduce the observed autonomy and EM deflection"
+        },
+        {
+          "critic": "Standard Nuclear Metrology & Emulsion Artifact Rail (Matsumoto non-peer-reviewed JNE editorial note + ACS 2013 FTIR rail)",
+          "claim_challenged": "Optical rings and tracks on acrylic/nuclear emulsions near underwater sparks prove quad-neutron gravity decay or micro-black-hole emission",
+          "verdict": "Unverified — hot micro-droplets, shock-wave cavitation, and chemical electrolyte splash produce concentric optical/Newton-ring artifacts on emulsions unless accompanied by shielded HPGe gamma/neutron spectroscopy and pre-cleaned isotopic ICP-MS controls"
+        }
+      ],
+      "archive_docs": [
+        354,
+        1662,
+        2940,
+        2947,
+        3222,
+        3638
+      ],
+      "file": "synthesis/death-certificates/ball-lightning-gatchina-matsumoto-plasmoid-mechanism.json"
+    },
     {
       "slug": "biefeld-brown-asymmetric-capacitor-thrust",
       "claim": "High-voltage asymmetric capacitors generate propellantless electrogravitational thrust in vacuum (Thomas Townsend Brown's Biefeld-Brown gravitator effect), independent of ionic wind",
