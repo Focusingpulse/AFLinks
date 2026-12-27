@@ -95,14 +95,14 @@
       "icon": "🔭",
       "group": "scouting",
       "runner": "antigravity-scheduled",
-      "runner_label": "Antigravity Fleet (Daily)",
+      "runner_label": "Antigravity Fleet (2x Daily)",
       "lifecycle": "active",
-      "schedule": "daily 14:00 UTC — rotating languages + Upgrade Bank",
-      "stale_after_hours": 36,
+      "schedule": "2x daily 02:00 & 14:00 UTC — 12+ language corridors + Upgrade Bank",
+      "stale_after_hours": 18,
       "status_file": "scout/status.json",
       "activity_file": "scout/ACTIVITY.md",
       "writes_to": ["scout/", "sources/", "family_ledger.json (upgrade_bank)"],
-      "mission": "Scouts the global multilingual web for rare, public-domain, and disappearing primaries, rescues fragile hosts via Wayback, and resolves open Upgrade Bank targets."
+      "mission": "Scouts the global multilingual web twice daily for rare, public-domain, and disappearing primaries, rescues fragile hosts via Wayback, and resolves open Upgrade Bank targets."
     },
     {
       "member": "paradigm",
@@ -123,18 +123,18 @@
     {
       "member": "translation-qc",
       "name": "The Review Gate",
-      "real_name": "Scribe & Forge (Translation + QC)",
+      "real_name": "Scribe & Forge (Daily Translation + QC)",
       "icon": "⚒️",
       "group": "translation",
       "runner": "antigravity-scheduled",
-      "runner_label": "Antigravity Fleet (Mon/Wed/Fri)",
+      "runner_label": "Antigravity Fleet (Daily)",
       "lifecycle": "active",
-      "schedule": "Mon/Wed/Fri 06:30 UTC — foreign primaries & QC",
-      "stale_after_hours": 72,
+      "schedule": "daily 06:30 UTC — foreign primaries, Wiki corroboration & QC",
+      "stale_after_hours": 36,
       "status_file": "forge/status.json",
       "activity_file": "forge/ACTIVITY.md",
       "writes_to": ["forge/"],
-      "mission": "Translates priority foreign-language primary excerpts & monographs additively, runs translation QC/mojibake checks, and maintains outer-ring research logs."
+      "mission": "Translates priority foreign-language primary excerpts & monographs additively every day, runs translation QC/mojibake checks, and maintains outer-ring research logs."
     },
     {
       "member": "watchtower",

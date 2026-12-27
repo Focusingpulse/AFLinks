@@ -84,7 +84,7 @@ jobs:
         run: |
           git config user.name "Aetherforce Link Audit"
           git config user.email "link-audit@aetherforce-vault.local"
-          git add fleet/link-audit-status.json fleet/endangered-watch-status.json endangered_archives.json fleet_hud.json link_audit_report.md
+          git add fleet/link-audit-status.json fleet/endangered-watch-status.json endangered_archives.json fleet_hud.json link_audit_report.md link_audit_report.json
           if git diff --cached --quiet; then
             echo "No audit changes to publish."
             exit 0
