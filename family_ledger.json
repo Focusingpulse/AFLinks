@@ -2400,14 +2400,20 @@
       "date": "2026-09-14",
       "target": "Complete Geomantic Corpus — Medieval Arabic and Latin Sources",
       "rationale": "Synthesis \"Geomantic-Apparatus Bridge\" traced the 16 geomantic figures from medieval Islamic origins to Frandeau's 1984 apparatus, but the corpus lacks primary sources on geomantic theory. Missing: original Arabic texts (9th–12th c.), Latin translations (12th–13th c.), Renaissance European treatises. These would establish whether geomantic figures were ever used as physical talismans before the 20th century, testing the continuity claim.",
-      "status": "proposed",
+      "status": "in_progress",
       "priority": "MEDIUM",
       "source_synthesis": "synthesis/2026-09-14-geomantic-apparatus-bridge.md",
       "cross_references": [
         "translations/2026-09-14-frandeau-fortuna-major-patent-fr-en.md",
         "synthesis/2026-09-13-french-form-wave-lineage.md"
       ],
-      "timestamp": "2026-09-14T18:00:00.000000+00:00"
+      "timestamp": "2026-09-14T18:00:00.000000+00:00",
+      "updated_at": "2026-12-27T14:02:00Z",
+      "verified_sources": [
+        "https://brill.com/downloadpdf/display/title/75141.pdf",
+        "https://centaur.reading.ac.uk/115163/1/Thesis%20Victoria%20Page%202021%20Final%20Corrections%20%28002%29.pdf"
+      ],
+      "scout_report": "sources/2026-12-27-scout-finds.md"
     },
     {
       "id": "upgrade-193",
@@ -2469,8 +2475,17 @@
         "radiesthesia",
         "falsification test"
       ],
-      "status": "proposed",
-      "timestamp": "2026-09-15T06:05:00.000000+00:00"
+      "status": "found",
+      "timestamp": "2026-09-15T06:05:00.000000+00:00",
+      "resolved_at": "2026-12-27T14:02:00Z",
+      "resolved_by": "scooter-sovereign-hybrid",
+      "verified_sources": [
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC10234554/",
+        "https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0286383",
+        "https://www.mdpi.com/1424-8220/25/6/1799",
+        "https://indico.ectstar.eu/event/207/sessions/808/attachments/3147/4429/De%20Paolis.pdf"
+      ],
+      "scout_report": "sources/2026-12-27-scout-finds.md"
     },
     {
       "id": "upgrade-197",
@@ -2484,8 +2499,13 @@
         "web archiving",
         "french tradition"
       ],
-      "status": "proposed",
-      "timestamp": "2026-09-15T06:05:00.000000+00:00"
+      "status": "in_progress",
+      "timestamp": "2026-09-15T06:05:00.000000+00:00",
+      "updated_at": "2026-12-27T14:02:00Z",
+      "verified_sources": [
+        "https://data.bnf.fr/en/ark:/12148/cb119245447.pdf"
+      ],
+      "scout_report": "sources/2026-12-27-scout-finds.md"
     },
     {
       "id": "upgrade-200",
@@ -3102,12 +3122,20 @@
       "id": "upgrade-262",
       "proposed_by": "drunvalo",
       "date": "2026-10-13",
-      "status": "proposed",
+      "status": "found",
       "target": "Gatchina discharge companion corpus: Zhao et al. IEEE Trans. Plasma Science 52(4):1193-1202 (2024) toroidal-vortex visualization DOI 10.1109/tps.2024.3382930 + Zhao/Yuan/Kudryavtsev Technical Physics 66(9):1058 (2021) DOI 10.1134/s1063784221070173 + 67(2):171 (2022) DOI 10.1134/s1063784222030069 + Bychkov/Anpilov/Savenkova RJPCB 8(1):50-55 (2014) DOI 10.1134/s1990793114010102",
       "source": "https://doi.org/10.1109/tps.2024.3382930",
       "language": "English",
       "description": "The modern instrument record around the 2026 J. Phys. D Gatchina claim: toroidal-vortex stabilization mechanism, formation dynamics, EM-field response, and gas-dynamic modeling. The synthesis cites all four as literature; none is in the archive.",
-      "progress_note": "Zhao et al. IEEE Trans. Plasma Science 52(4):1193-1202 (2024) DOI 10.1109/TPS.2024.3382930 verified resolving 2026-10-13 12:05Z; Bychkov RJPCB companion already in research-index (2026-10-13-bychkov-capillary-plasmatron-long-lived-luminous-formations-en). TechPhys 2021/2022 pair not yet verified. Scout report 2026-10-13-1200."
+      "progress_note": "Zhao et al. IEEE Trans. Plasma Science 52(4):1193-1202 (2024) DOI 10.1109/TPS.2024.3382930 verified resolving 2026-10-13 12:05Z; Bychkov RJPCB companion already in research-index (2026-10-13-bychkov-capillary-plasmatron-long-lived-luminous-formations-en). TechPhys 2021/2022 pair not yet verified. Scout report 2026-10-13-1200.",
+      "resolved_at": "2026-12-27T14:02:00Z",
+      "resolved_by": "scooter-sovereign-hybrid",
+      "verified_sources": [
+        "http://pst.hfcas.ac.cn/cn/article/pdf/preview/10.1088/2058-6272/ad7b05.pdf",
+        "https://www.mathnet.ru/eng/jtf7308",
+        "https://digital-library.theiet.org/doi/abs/10.1049/hve2.12371"
+      ],
+      "scout_report": "sources/2026-12-27-scout-finds.md"
     },
     {
       "id": "upgrade-263",
@@ -3346,10 +3374,16 @@
     },
     {
       "id": "upgrade-284",
-      "status": "proposed",
+      "status": "in_progress",
       "target": "A.S. Samokhotsky - dissertation (osmotic constants / Revici-method case material)",
       "note": "Ezhelev (trinitas 02352165) locates the missing link of the Revici method in Samokhotsky's dissertation; the internal debate could not close without it. Russian/Ukrainian medical-archive class. Proposed by drunvalo synthesis-structured-cell.",
-      "proposed": "2026-10-14"
+      "proposed": "2026-10-14",
+      "updated_at": "2026-12-27T14:02:00Z",
+      "verified_sources": [
+        "https://patents.google.com/patent/RU2146929C1/ru",
+        "https://bazar2000.ru/nauka-obrazovanie-mediczina/mediczina/zabytyj-genij-zemli-russkoj-130-let-so-dnya-rozhdeniya-a-a-samohoczkogo/"
+      ],
+      "scout_report": "sources/2026-12-27-scout-finds.md"
     }
   ]
 }

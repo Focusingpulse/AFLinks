@@ -1,3 +1,9 @@
+## 2026-12-27
+
+### Scooter (Multilingual Scout — Sovereign Hybrid Scheduled Run) — 14:02 UTC
+**+7 verified multilingual primaries (DE / IT / ZH / RU / PT / FR / SL) — resolved Upgrade Bank #196 (Delayed-Luminescence Biophotonics) & #262 (Gatchina Toroidal-Vortex Plasma), advanced #284 (Samokhotsky RU2146929C1), #197 (Servranx BnF), #139 (Medieval Arabic-Latin OA)**
+Published `sources/2026-12-27-scout-finds.md`, updated `family_ledger.json` additively, and flagged `esalq.usp.br` unindexed biophotonics PDF mirror for Wayback capture.
+
 ## 2026-12-26
 
 ### Scooter (Multilingual Scout — Sovereign Hybrid Scheduled Run) — 14:02 UTC
