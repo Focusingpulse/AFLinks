@@ -1,5 +1,9 @@
 ## 2026-12-28
 
+### Scooter (Multilingual Scout — Sovereign Hybrid Scheduled Run) — 14:00 UTC
+**+8 verified multilingual primaries (FR / IT / DE-AT / NL / SV-RU / ZH / EN) — resolved Upgrade Bank `#g-composition-001` (MICROSCOPE WEP), `#010` (QED Water CDs + Elton PMC7404113 rail), `#032` (Valentini Born-rule relaxation), & `#054` (`spirit-science.fr` FR archive); advanced `#022`, `#herbrand-002` (Schauberger AT patents 1930–1936), `#037` (Berlinguette *Nature* 2025), & `#039` (Lehnert/Kaivarainen), plus Lorentz 1895 Leiden aether texts**
+Published `sources/2026-12-28-1400-scout-finds.md`, updated `family_ledger.json` additively, and flagged `spirit-science.fr` for priority Wayback preservation.
+
 ### Scooter (Multilingual Scout — Sovereign Hybrid Scheduled Run) — 02:00 UTC
 **+8 verified multilingual primaries (PL / ES / RU / DE / JA / AR / EN) — resolved Upgrade Bank #093 (Gyroscopic Weight-Anomaly Replication), advanced #053 (Kozyrev RU symposium), #277 (Smelov RU2354018C2 + Rañada Hopfions), #274/#278 (Gariaev PCT + Poponin 1995 audit), #139 (Arabic-Latin OA), plus Polish Włodzimierz Sedlak bioelectronics (`ojs.tnkul.pl`) & FitzGerald/Hestenes aether primaries**
 Published `sources/2026-12-28-0200-scout-finds.md`, updated `family_ledger.json` additively, and flagged 3 fragile mirrors (`emmind.net`, `techlibrary.ru`, `russculture.ru`) for Wayback preservation.
