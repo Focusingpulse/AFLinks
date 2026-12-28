@@ -1,14 +1,14 @@
 {
   "schema_version": 2,
   "architecture": "sovereign-hybrid",
-  "generated_at": "2026-12-28T06:34:42Z",
-  "input_head": "3d82a10b3 2026-12-27 23:33:36 -0700",
+  "generated_at": "2026-12-28T14:02:36Z",
+  "input_head": "a4f3d4227 2026-12-28 06:34:43 +0000",
   "tracked_files": 126801,
   "summary": {
     "total_lanes": 24,
     "active_configured": 14,
-    "live": 14,
-    "aging": 0,
+    "live": 13,
+    "aging": 1,
     "stale": 0,
     "paused": 9,
     "completed": 1,
@@ -25,7 +25,7 @@
     "declassified": 249,
     "paradigm_lenses_docs": 131518,
     "paradigm_lenses_generated_at": "2026-12-28T06:34:41Z",
-    "briefings_count": 185,
+    "briefings_count": 186,
     "newest_briefing_date": "2026-12-28"
   },
   "agents": [
@@ -51,7 +51,7 @@
       "last_status": "ok",
       "last_summary": "Sovereign Hybrid Heartbeat (push, run 52240388080) — rebuilt fleet_hud, paradigm_lenses, briefings, Aetherforce Evidence Trails, Archive Graph v2, Curated Recall, and AI Retrieval Pack.",
       "health": "live",
-      "age_hours": 0.0
+      "age_hours": 7.5
     },
     {
       "member": "clobber-guardian",
@@ -71,8 +71,8 @@
       "last_run": "2026-12-28T06:33:48Z",
       "last_status": "ok",
       "last_summary": "Clobber Guardian run #52240388117 (push) completed with conclusion=success; root tree intact.",
-      "health": "live",
-      "age_hours": 0.0
+      "health": "aging",
+      "age_hours": 7.5
     },
     {
       "member": "aetherforce-companion-sync",
@@ -97,7 +97,7 @@
       "last_status": "ok",
       "last_summary": "Synced 550 live aetherforce.energy posts (166 cats, 2013-08-13..2026-12-24) · 124/124 outbound links verified.",
       "health": "live",
-      "age_hours": 49.3
+      "age_hours": 56.8
     },
     {
       "member": "link-audit",
@@ -119,7 +119,7 @@
       "last_status": "ok",
       "last_summary": "Wave 2 activation: weekly Link Integrity & Endangered Host Audit (.github/workflows/vault-link-audit.yml) armed for Sundays 03:30 UTC + manual dispatch.",
       "health": "live",
-      "age_hours": 49.9
+      "age_hours": 57.4
     },
     {
       "member": "endangered-radar",
@@ -141,7 +141,7 @@
       "last_status": "ok",
       "last_summary": "14/14 hosts alive · 0 degraded · 0 down · 12/14 Wayback snapshots verified",
       "health": "live",
-      "age_hours": 49.2
+      "age_hours": 56.6
     },
     {
       "member": "scout",
@@ -160,11 +160,11 @@
         "family_ledger.json (upgrade_bank)"
       ],
       "mission": "Scouts the global multilingual web twice daily for rare, public-domain, and disappearing primaries, rescues fragile hosts via Wayback, and resolves open Upgrade Bank targets.",
-      "last_run": "2026-12-28T02:03:01Z",
+      "last_run": "2026-12-28T14:02:35Z",
       "last_status": "ok",
-      "last_summary": "Scheduled Multilingual Scout sweep (02:00 UTC, PL/ES/RU/DE/JA/AR/EN): +8 verified open-access finds resolving Upgrade Bank #093 (Gyroscopic Weight-Anomaly Replication arXiv:1506.02689), advancing #053 (Kozyrev RU pro-et-contra 2004 + russculture.ru), #277 (Smelov RU2354018C2 + Rañada Hopfion arXiv corpus), #274/#278 (Gariaev WO2010008321A2 + Poponin 1995 audit), #139 (OAPEN/CUA/BYU Arabic-Latin), plus Polish Wlodzimierz Sedlak bioelectronics (ojs.tnkul.pl) & FitzGerald/Campbell/Hestenes aether p",
+      "last_summary": "Scheduled Multilingual Scout sweep (14:00 UTC, FR/IT/DE-AT/NL/SV-RU/ZH/EN): +8 verified open-access finds resolving Upgrade Bank #g-composition-001 (CNES MICROSCOPE + Nov 2026 torsion sensor), #010 (Del Giudice QED water CDs + Elton PMC7404113 diffusiophoresis rail), #032 (Valentini Born-rule relaxation + Dec 2026 arXiv), & #054 (Alain Boudet spirit-science.fr FR archive), advancing #022, #herbrand-002 (Viktor Schauberger AT patents 1930–1936), #037 (Berlinguette Nature 2025 PMC12367529), & #039",
       "health": "live",
-      "age_hours": 4.5
+      "age_hours": 0.0
     },
     {
       "member": "paradigm",
@@ -186,7 +186,7 @@
       "last_status": "ok",
       "last_summary": "Paradigm Signal Report 60 (goethean-wave-meets-controlled-field-trial) published + Wrong-Turn Death Certificate #8 (pfeiffer-sensitive-crystallization-biodynamic-mechanism): maps Aetherforce's 16-post Dec 22-24 Goethean wave (148 AF posts / 26.9% of site) against the vault's European controlled-trial rail (FiBL DOK 45-yr, INBIODYN Geisenheim, Brock/Geier review, doc:1517234/2418459 Pfeiffer crystallization), flags the clobber-guardian silent-pass staleness mismatch (8.9h vs 07:25Z green run), an",
       "health": "live",
-      "age_hours": 41.5
+      "age_hours": 49.0
     },
     {
       "member": "translation-qc",
@@ -207,7 +207,7 @@
       "last_status": "ok",
       "last_summary": "Daily Scribe & Forge run (2026-12-28 06:30 UTC): published 2 bilingual primary dossiers — (1) Polish→EN Wlodzimierz Sedlak (1989–1990) bioelectronics/bioplasma/'quantum seam of life' (forge/2026-12-28-sedlak-bioelectronics-quantum-seam-pl-en.md, ojs.tnkul.pl [p211,p215,p216], fair-use excerpts) and (2) Russian→EN M. V. Smelov patent RU2354018C2 (forge/2026-12-28-smelov-longitudinal-antenna-ru2354018c2-ru-en.md, correcting automated MT errors like ФАР→'HEADLIGHT' and advancing Upgrade Bank #277).",
       "health": "live",
-      "age_hours": 0.0
+      "age_hours": 7.5
     },
     {
       "member": "watchtower",
@@ -228,7 +228,7 @@
       "last_status": "ok",
       "last_summary": "Wave 2 Sovereign Hybrid activation verified: PR #1 merged to main, Clobber Guardian passed, Vault Heartbeat + Link Sentinel GitHub Actions armed, 9 active lanes green, 0 overdue, 126,753+ tracked files intact, publish boundary clean. Weekly synthesis Issue 6 armed for Fridays 16:00 UTC.",
       "health": "live",
-      "age_hours": 49.9
+      "age_hours": 57.4
     },
     {
       "member": "legal-watch",
@@ -249,7 +249,7 @@
       "last_status": "ok",
       "last_summary": "Wave 2 custodian armed (paired with Watchtower Fridays 16:00 UTC). Verified provenance notices on inaugural Wave 2 Scout & Paradigm reports; ready for weekly scientific-research copyright & fair-use horizon scans.",
       "health": "live",
-      "age_hours": 49.9
+      "age_hours": 57.4
     },
     {
       "member": "takedown-watch",
@@ -270,7 +270,7 @@
       "last_status": "ok",
       "last_summary": "Wave 2 boundary custodian armed (Fridays 16:00 UTC). Verified public/private publish boundary clean (0 unauthorized full-text mirrors; third-party provenance notices present on all new Wave 2 source links).",
       "health": "live",
-      "age_hours": 49.9
+      "age_hours": 57.4
     },
     {
       "member": "drunvalo",
@@ -293,7 +293,7 @@
       "last_status": "ok",
       "last_summary": "clean run; DB unchanged 1127/700; 0 folds",
       "health": "live",
-      "age_hours": 15.5
+      "age_hours": 23.0
     },
     {
       "member": "navigator",
@@ -314,7 +314,7 @@
       "last_status": "ok",
       "last_summary": "Field & Trajectory Digest Issue 33 published (navigator/2026-12-27-field-trajectory-digest.md) + Death Certificate #9 (Gatchina/Matsumoto plasmoids). Closed all Issue 32 instrument debts, verified Vault Heartbeat + Clobber Guardian solid green post-PR #11 (14/14 active lanes), and locked explicit falsification ceilings onto 3 Replication Yard tracks (Plasmoids, Food-Vitality Biophotonics/CuCl2, SPARC Dark-Sector Alternatives).",
       "health": "live",
-      "age_hours": 15.5
+      "age_hours": 23.0
     },
     {
       "member": "cure-8er",
@@ -335,7 +335,7 @@
       "last_status": "ok",
       "last_summary": "Sunday pass complete: bridged 21 weekly multilingual Scout primaries across 11 language corridors (DE/IT/FR/JA/ZH/RU/UK/SR/ES/PT/SL) into archive-graph.json v2 (9 Death Certificates, Gatchina/Matsumoto plasmoid cluster + Chardin Dirac-Milne + Popp/Musumeci biophotonics) and queued 5 newly flagged endangered mirrors for Wayback preservation.",
       "health": "live",
-      "age_hours": 15.5
+      "age_hours": 23.0
     },
     {
       "member": "aflinks",
@@ -358,7 +358,7 @@
       "last_status": "ok",
       "last_summary": "sync: 131428 docs, feed rebuilt",
       "health": "paused",
-      "age_hours": 1740.1
+      "age_hours": 1747.5
     },
     {
       "member": "db-entity-extractor",
@@ -381,7 +381,7 @@
       "last_status": "ok",
       "last_summary": "+10 people since last run 731->741 | added 10 persons, 14 works, 4 practical this run; 10 legacy researchers appended; gate ok | gear overdrive",
       "health": "paused",
-      "age_hours": 1758.4
+      "age_hours": 1765.9
     },
     {
       "member": "polyglot-scout-a",
@@ -402,7 +402,7 @@
       "last_status": "ok",
       "last_summary": "+2 finds since last run (71->73) | 10 finds pl/el/it/hu/en/ru/ar, gear overdrive",
       "health": "paused",
-      "age_hours": 1754.5
+      "age_hours": 1762.0
     },
     {
       "member": "polyglot-scout-b",
@@ -423,7 +423,7 @@
       "last_status": "ok",
       "last_summary": "74 finds total (first recorded) | 12 finds across es/fr/pt-BR/ro/fi in 2 files: SPIRO structured-water Wi-Fi-RF GDV study, Schauberger implosion design thesis, Theron water-memory protocol, Acfas dowsing trial, 2 Brazilian radiesthesia pieces, 4 Romanian inforenergetics items, 2 Finnish counter-inte",
       "health": "paused",
-      "age_hours": 1750.3
+      "age_hours": 1757.8
     },
     {
       "member": "translation-curator",
@@ -444,7 +444,7 @@
       "last_status": "ok",
       "last_summary": "+3 docs | 3 trinitas 0232 golden-section articles ru to EN, 12 chunks, all complete | backlog 297 | gear overdrive",
       "health": "paused",
-      "age_hours": 1740.8
+      "age_hours": 1748.2
     },
     {
       "member": "translation-sweeper",
@@ -465,7 +465,7 @@
       "last_status": "ok",
       "last_summary": "run total 26 chunks across 2 docs, both complete: Vasilenko Golden Kaleidoscope Part 5 and Part 8 | backlog 300 | gear overdrive",
       "health": "paused",
-      "age_hours": 1741.2
+      "age_hours": 1748.7
     },
     {
       "member": "archive-raid",
@@ -487,7 +487,7 @@
       "last_status": "ok",
       "last_summary": "-46 finds since last run (57->11) | metric note: prior 57 used a different basis; no archive-raid files deleted, 11 is correct CURR. 5 new finds: MERLib Mirror (endangered LENR/ZPE/electrogravitics site preservation tool+index), Crimson Hexagonal Archive Zenodo erasure 2026-06-19 (862 works/1817 DOI",
       "health": "paused",
-      "age_hours": 2039.4
+      "age_hours": 2046.9
     },
     {
       "member": "patent-watch",
@@ -509,7 +509,7 @@
       "last_status": "ok",
       "last_summary": "+25 patents since last run 5->30 | 24 new patents indexed: US20260167359A1 photonic propulsion, US20260072053A1 Poynting-vortex gravity modification, US20260085669A1 thrust+reverse-rotation, US12722807 electron-momentum propulsion, WO2026022486 H2 plasma reactor, US20260159382 H2 from humid air, US2",
       "health": "paused",
-      "age_hours": 1777.4
+      "age_hours": 1784.8
     },
     {
       "member": "wizard",
@@ -531,7 +531,7 @@
       "last_status": "ok",
       "last_summary": "deep-dive-morning overdrive: 7 Track A finds and 4 declassified finds filed this run; cumulative 59 deep-dive files and 248 declassified files; gear overdrive",
       "health": "paused",
-      "age_hours": 1743.4
+      "age_hours": 1750.9
     },
     {
       "member": "book5-translate",
@@ -556,6 +556,12 @@
     }
   ],
   "activity_log": [
+    {
+      "date": "2026-12-28",
+      "time": "14:00",
+      "agent": "Scooter (Multilingual Scout — Sovereign Hybrid Scheduled Run)",
+      "summary": "**+8 verified multilingual primaries (FR / IT / DE-AT / NL / SV-RU / ZH / EN) — resolved Upgrade Bank #g-composition-001 (MICROSCOPE WEP), #010 (QED Water CDs + Elton PMC7404113 rail), #032 (Valentini Born-rule rel"
+    },
     {
       "date": "2026-12-28",
       "time": "06:30",
@@ -909,12 +915,6 @@
       "time": "14:19",
       "agent": "AFLinks Sync",
       "summary": "+131234 docs — +131234 docs in vault | feed rebuilt"
-    },
-    {
-      "date": "2026-10-16",
-      "time": "14:08",
-      "agent": "citation-harvest (The Wizard)",
-      "summary": "+378 references — batch 30 docs fetched; refs.jsonl 34246 -> 34624 (+378 refs); retro-clean kept 34607, dropped 17 (15 fragment, 2 boilerplate); graph rebuilt to 25745 nodes / 34888 edges / 3051 hubs; archive queue refreshed (131126 docs, 2"
     }
   ]
 }
