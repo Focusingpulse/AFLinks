@@ -757,9 +757,15 @@
       "proposed_by": "drunvalo",
       "target": "Mirror Kozyrev texts from legacy hosts (narod.ru + free.fr)",
       "rationale": "Two Kozyrev primary sources verified live on legacy free-hosts with high mortality: re-tech.narod.ru hosts the 1971 Prague paper from the V.V. Nasonov personal archive (the authorial manuscript source); danielrisy.free.fr hosts the JPRS #45238 (1968) Western translation. Both fetched HTTP 200 this round. narod.ru and free.fr are Geocities-equivalent services. Full-text/PDF capture into the archive recommended now.",
-      "status": "proposed",
+      "status": "in_progress",
       "timestamp": "2026-09-05T00:00:02.000000+00:00",
-      "note": "2026-10-13 scout: re-tech.narod.ru half PRESERVED - Prague-1971 paper (fizique/hrono/kozyrev/time_exp_prop.htm) has Wayback captures 2003/2007/2016 + fresh save triggered this round. danielrisy.free.fr JPRS #45238 exact URL still unlocated (site alive, bibliographie freshly captured 2026-10-12). Item stays proposed until the JPRS file is captured."
+      "note": "2026-10-13 scout: re-tech.narod.ru half PRESERVED - Prague-1971 paper (fizique/hrono/kozyrev/time_exp_prop.htm) has Wayback captures 2003/2007/2016 + fresh save triggered this round. danielrisy.free.fr JPRS #45238 exact URL still unlocated (site alive, bibliographie freshly captured 2026-10-12). Item stays proposed until the JPRS file is captured.",
+      "updated_at": "2026-12-28T02:03:01Z",
+      "verified_sources": [
+        "https://www.techlibrary.ru/b1/3f1u1r1a1l1p1c_2j.2z._(1r1f1e.)_=2x1r1j1y1j1o1o1a2g_1n1f1w1a1o1j1l1a=_2v.2h._2s1p1i2c1r1f1c1a_1s1f1d1p1e1o2g._5d6q6n_6d6s_6b6n6m6s6q(6._2004.pdf",
+        "https://www.russculture.ru/pdflib/Kozirev.pdf"
+      ],
+      "scout_report": "sources/2026-12-28-0200-scout-finds.md"
     },
     {
       "id": "upgrade-054",
@@ -1737,14 +1743,20 @@
       "date": "2026-09-12",
       "target": "Gyroscopic Weight Change Replication Experiment",
       "rationale": "Replicate Lobova's precessing gyroscope weight measurement with modern precision. Use sealed glass chamber to eliminate aerodynamic effects, high-accuracy scale (±0.01g), documented precession parameters. If confirmed, provides direct evidence for inertia as field phenomenon. Links Shipov's torsion theory to accessible laboratory test.",
-      "status": "proposed",
+      "status": "found",
       "priority": "HIGH",
       "source_synthesis": "synthesis/2026-09-12-gyroscopic-anomaly-inertia-field.md",
       "cross_references": [
         "translations/2026-08-28-shipov-torsion-fields-torsion-technologies-ru.md",
         "translations/2026-08-28-magnitsky-gravity-ether-ru.md"
       ],
-      "timestamp": "2026-09-12T12:00:00.000000+00:00"
+      "timestamp": "2026-09-12T12:00:00.000000+00:00",
+      "resolved_at": "2026-12-28T02:03:01Z",
+      "resolved_by": "scooter-sovereign-hybrid",
+      "verified_sources": [
+        "https://arxiv.org/pdf/1506.02689"
+      ],
+      "scout_report": "sources/2026-12-28-0200-scout-finds.md"
     },
     {
       "id": "upgrade-094",
@@ -2408,12 +2420,15 @@
         "synthesis/2026-09-13-french-form-wave-lineage.md"
       ],
       "timestamp": "2026-09-14T18:00:00.000000+00:00",
-      "updated_at": "2026-12-27T14:02:00Z",
+      "updated_at": "2026-12-28T02:03:01Z",
       "verified_sources": [
         "https://brill.com/downloadpdf/display/title/75141.pdf",
-        "https://centaur.reading.ac.uk/115163/1/Thesis%20Victoria%20Page%202021%20Final%20Corrections%20%28002%29.pdf"
+        "https://centaur.reading.ac.uk/115163/1/Thesis%20Victoria%20Page%202021%20Final%20Corrections%20%28002%29.pdf",
+        "https://library.oapen.org/bitstream/handle/20.500.12657/27386/ilm-1-ebook.pdf?sequence=1&isAllowed=y",
+        "https://philosophy.catholic.edu/faculty-and-research/publications/brief-bibliographical-guide-2016-17.pdf",
+        "https://scholarsarchive.byu.edu/cgi/viewcontent.cgi?article=1765&context=ccr"
       ],
-      "scout_report": "sources/2026-12-27-scout-finds.md"
+      "scout_report": "sources/2026-12-28-0200-scout-finds.md"
     },
     {
       "id": "upgrade-193",
@@ -3272,8 +3287,13 @@
       "target": "wavegenetic.ru + p-gariaev.narod.ru Gariaev corpus harvest (RU official site + endangered narod.ru mirror)",
       "source": "http://www.wavegenetic.ru/ ; http://p-gariaev.narod.ru/zip-materials.html",
       "language": "Russian",
-      "status": "proposed",
-      "description": "wavegenetic.ru 403 anti-bot to sandbox curl (root AND /Petr_Gariaev.pdf = the 2009 RU monograph, 218pp); live via search index - needs browser-UA crawler, not scout curl. p-gariaev.narod.ru zip-materials page live 200, narod.ru endangered-host class, Wayback save executed 2026-10-13. Crawl-queue candidates. Scout report 2026-10-13-1200."
+      "status": "in_progress",
+      "description": "wavegenetic.ru 403 anti-bot to sandbox curl (root AND /Petr_Gariaev.pdf = the 2009 RU monograph, 218pp); live via search index - needs browser-UA crawler, not scout curl. p-gariaev.narod.ru zip-materials page live 200, narod.ru endangered-host class, Wayback save executed 2026-10-13. Crawl-queue candidates. Scout report 2026-10-13-1200.",
+      "updated_at": "2026-12-28T02:03:01Z",
+      "verified_sources": [
+        "https://patents.google.com/patent/WO2010008321A2/en"
+      ],
+      "scout_report": "sources/2026-12-28-0200-scout-finds.md"
     },
     {
       "id": "upgrade-275",
@@ -3300,12 +3320,21 @@
       "id": "upgrade-277",
       "target": "Smelov complete knotted-EM paper trail (peer-reviewed versions)",
       "description": "Peer-reviewed journal versions of the Smelov knotted-EM experiments: Radiotekhnika No.2/2013, No.2/2014, No.1/2015, No.12/2016 p.189; Antenny 9(208) 2014; Elektromagnitnye Volny i Elektronnye Sistemy 2017 vol.22 No.5 pp.55-62; plus Tatur Foundation 'New Physical Principles of Electromagnetic Communication' program reports and trinitas publ. 22635 venue records. The trinitas salon versions are in the archive; the journal versions carry whatever reviewers demanded be added and are the deciding evidentiary layer for the venue ledger.",
-      "status": "proposed",
+      "status": "in_progress",
       "priority": "medium",
       "proposed_by": "drunvalo",
       "date": "2026-10-13",
       "notes": "Surfaced by synthesis-cinquefoil-bridge-knotted-electromagnetics, section 7 item 5.",
-      "source": " | Progress 2026-10-14: bibliography pinned at publisher level - radiotec.ru article/18790 (Radiotekhnika 2016 No.12, anechoic propagation), article/22533 (Elektromagnitnye Volny i Elektronnye Sistemy 2017 No.5, energy+gravity compensation), article/19883 (2018 No.1, vacuum free energy): all 200 but ABSTRACTS ONLY, full texts paywalled (elibrary). Antenny 9(208) 2014 fifteen-leaf PAA via radiotec.beget.tech catalog. Patent RU 2354018 (longitudinal-EM antenna) free at freepatent.ru (200). LAP Lambert 2017 monograph (338pp) commercial only. The peer-reviewed trail stays paywalled - keep proposed."
+      "source": " | Progress 2026-10-14: bibliography pinned at publisher level - radiotec.ru article/18790 (Radiotekhnika 2016 No.12, anechoic propagation), article/22533 (Elektromagnitnye Volny i Elektronnye Sistemy 2017 No.5, energy+gravity compensation), article/19883 (2018 No.1, vacuum free energy): all 200 but ABSTRACTS ONLY, full texts paywalled (elibrary). Antenny 9(208) 2014 fifteen-leaf PAA via radiotec.beget.tech catalog. Patent RU 2354018 (longitudinal-EM antenna) free at freepatent.ru (200). LAP Lambert 2017 monograph (338pp) commercial only. The peer-reviewed trail stays paywalled - keep proposed.",
+      "updated_at": "2026-12-28T02:03:01Z",
+      "verified_sources": [
+        "https://patents.google.com/patent/RU2354018C2/en",
+        "https://arxiv.org/pdf/2101.10108",
+        "https://arxiv.org/abs/2105.05802",
+        "https://arxiv.org/html/2003.01896v1",
+        "https://arxiv.org/html/2308.07142v2"
+      ],
+      "scout_report": "sources/2026-12-28-0200-scout-finds.md"
     },
     {
       "id": "upgrade-278",
@@ -3314,8 +3343,13 @@
       "target": "Gariaev P.P. & Poponin V.N., 'Vacuum DNA phantom effect in vitro and its possible rational explanation' (1995 joint report) - the genesis artifact of the wave-genetics lane",
       "source": "unknown - cited as ref [6] in Poponin's 2002 HeartMath report; never located in any language",
       "language": "English/Russian",
-      "status": "proposed",
-      "description": "The founding document both sides of the phantom-DNA debate cite but nobody has produced. The 1984 Moscow RAS observation was analyzed in this 1995 joint report; every later claim (HeartMath report, 2016 PCR paper, monograph) descends from it. Acquisition would let the archive cite the primary instead of its echoes. Surfaced by synthesis-wave-genetics-phantom-dna-linguistic-genome (2026-10-14)."
+      "status": "in_progress",
+      "description": "The founding document both sides of the phantom-DNA debate cite but nobody has produced. The 1984 Moscow RAS observation was analyzed in this 1995 joint report; every later claim (HeartMath report, 2016 PCR paper, monograph) descends from it. Acquisition would let the archive cite the primary instead of its echoes. Surfaced by synthesis-wave-genetics-phantom-dna-linguistic-genome (2026-10-14).",
+      "updated_at": "2026-12-28T02:03:01Z",
+      "verified_sources": [
+        "https://ulopenaccess.com/papers/ULMHS_V01I01/ULMHS20230101_007.pdf"
+      ],
+      "scout_report": "sources/2026-12-28-0200-scout-finds.md"
     },
     {
       "id": "upgrade-279",

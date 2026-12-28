@@ -1,3 +1,9 @@
+## 2026-12-28
+
+### Scooter (Multilingual Scout — Sovereign Hybrid Scheduled Run) — 02:00 UTC
+**+8 verified multilingual primaries (PL / ES / RU / DE / JA / AR / EN) — resolved Upgrade Bank #093 (Gyroscopic Weight-Anomaly Replication), advanced #053 (Kozyrev RU symposium), #277 (Smelov RU2354018C2 + Rañada Hopfions), #274/#278 (Gariaev PCT + Poponin 1995 audit), #139 (Arabic-Latin OA), plus Polish Włodzimierz Sedlak bioelectronics (`ojs.tnkul.pl`) & FitzGerald/Hestenes aether primaries**
+Published `sources/2026-12-28-0200-scout-finds.md`, updated `family_ledger.json` additively, and flagged 3 fragile mirrors (`emmind.net`, `techlibrary.ru`, `russculture.ru`) for Wayback preservation.
+
 ## 2026-12-27
 
 ### Scooter (Multilingual Scout — Sovereign Hybrid Scheduled Run) — 14:02 UTC
