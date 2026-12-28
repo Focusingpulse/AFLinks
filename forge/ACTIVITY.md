@@ -1,3 +1,9 @@
+## 2026-12-28
+
+### Forge (Daily Scribe & Translation QC — Sovereign Hybrid Run) — 06:30 UTC
+**+2 bilingual primary dossiers (PL → EN Sedlak bioelectronics & RU → EN Smelov patent `RU2354018C2`) + clean QC sweep (844 reports, 0 mojibake, 0 broken frontmatter)**
+Published `forge/2026-12-28-sedlak-bioelectronics-quantum-seam-pl-en.md` (Catholic University of Lublin `ojs.tnkul.pl`, `[p211, p215, p216]` scholarly excerpts + technical glossary + 310 K decoherence rail) and `forge/2026-12-28-smelov-longitudinal-antenna-ru2354018c2-ru-en.md` (correcting Google Patents MT errors such as `ФАР` → *"HEADLIGHT"*, advancing Upgrade Bank `#277` with Maxwell near-field / Rañada Hopfion skeptical bounds).
+
 ## 2026-12-26
 
 ### Forge (Scribe & Translation QC — Wave 2) — 04:40 UTC
