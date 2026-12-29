@@ -1,7 +1,7 @@
 {
   "schema": "death-certificates-index-v1",
-  "generated_at": "2026-12-29T07:01:07Z",
-  "count": 9,
+  "generated_at": "2026-12-29T13:03:27Z",
+  "count": 10,
   "certificates": [
     {
       "slug": "ball-lightning-gatchina-matsumoto-plasmoid-mechanism",
@@ -158,6 +158,43 @@
         217817
       ],
       "file": "synthesis/death-certificates/golden-section-morphological-law.json"
+    },
+    {
+      "slug": "gyroscope-weight-anomaly-torsion-antigravity",
+      "claim": "Macroscopic spinning gyroscopes and rotating steel spheres (Hayasaka & Takeuchi 1989, Bruce DePalma 1974-1995, Eric Laithwaite 1974, Nikolai Kozyrev 1951-1983, and Gennady Shipov 4D-gyroscope / Alain Boudet torsion syntheses) exhibit asymmetric gravitational weight reduction, inertial-mass modification, or long-range macroscopic 'torsion antigravity' violating the Weak Equivalence Principle",
+      "status": "retired",
+      "confidence": "",
+      "cause_of_death": [
+        "unshielded-aerodynamic-magnus-and-convection-buoyancy-confounds",
+        "bearing-vibration-rectification-and-eddy-current-magnetic-coupling",
+        "conflation-of-gyroscopic-precession-torque-with-gravitational-weight-loss",
+        "conflation-of-local-einstein-cartan-spin-torsion-with-unverified-macroscopic-torsion-radiation"
+      ],
+      "wrong_mechanism": "Attributing unshielded benchtop balance drifts, air-coupled spinning-ball trajectory differences, or precessional reaction torques in rotating masses to an asymmetric modification of gravitational mass or a macroscopic long-range 'torsion antigravity' field",
+      "retry_now": "Mount a balanced, brushless high-RPM rotor inside a sealed vacuum chamber (< 10 Pa) surrounded by concentric mu-metal magnetic shielding on a vibration-isolated analytical microbalance (0.1 mg or better). Run randomized, pre-registered pairs of clockwise (CW), counter-clockwise (CCW), and matched-heat-load static dummy runs while logging internal chamber temperature, pressure, residual magnetic flux, and 3-axis accelerometer RMS. Any genuine spin-gravity anomaly must survive vacuum evacuation, invert cleanly (or remain symmetric as predicted) between CW/CCW at identical thermal power, and scale independently of residual vertical B-field.",
+      "contradictions": [
+        {
+          "critic": "Faller et al. (PRL 1990), Nitschke & Wilmarth (PRL 1990), Quinn & Picard (Nature 1990), Luo et al. (PRD 2002), and Taiji (2011)",
+          "claim_challenged": "A vertically aligned right-spinning gyroscope or rapidly rotating steel sphere loses measurable weight (mg-scale or fractional 10^-5-10^-4 shifts) independent of classical aerodynamics, thermal convection, or vibration",
+          "verdict": "Refuted — every controlled vacuum/shielded replication returned null weight change within 10^-7-10^-8 fractional sensitivity"
+        },
+        {
+          "critic": "CNES MICROSCOPE Collaboration (arXiv:2209.15487, 2022) & Geometric Trinity / Einstein-Cartan Analysis (arXiv:2501.06487v1, 2025)",
+          "claim_challenged": "Cartan spacetime torsion justifies macroscopic 'torsion drives', instantaneous spin-field communication, or observable lab-scale WEP violations",
+          "verdict": "Refuted for standard Einstein-Cartan / TEGR gravity — Cartan torsion is non-propagating in vacuum and negligible below nuclear/Planck spin densities (~10^47 g/cm^3), while orbital WEP holds to 10^-15"
+        }
+      ],
+      "archive_docs": [
+        1890,
+        2283,
+        3400,
+        1284985,
+        1285528,
+        1508309,
+        1524145,
+        2435348
+      ],
+      "file": "synthesis/death-certificates/gyroscope-weight-anomaly-torsion-antigravity.json"
     },
     {
       "slug": "lenr-pons-epstein-cavitation",
