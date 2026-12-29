@@ -1,3 +1,9 @@
+## 2026-12-29
+
+### The Connector (Paradigm Signal Reports — Sovereign Hybrid Scheduled Run) — 13:00 UTC
+**+1 paradigm report — Series 61: The Torsion Seam Meets the Precision Balance (+ Death Certificate #10)**
+Published `paradigm/2026-12-29-torsion-seam-meets-precision-balance.md` and `synthesis/death-certificates/gyroscope-weight-anomaly-torsion-antigravity.json`. Synthesized Dec 27–29 multilingual Scout & Forge convergence (Lorentz 1895 DE, Boudet FR `#054`, Smelov `RU2354018C2` `#277`, Sedlak PL, Shnoll *UFN*/arXiv `#268`, Del Giudice vs. Elton `#010`) across Field Physics (`49` AF × `7,923` docs), Suppressed Science (`29` AF × `38,114` docs), and Unexplored Veins (`Cross-Field Bridges` `4` AF × `4,822` docs; `Unity of Forces` `1` AF × `1,256` docs), anchored 8 real archive records (`doc:1890`, `2283`, `3400`, `1284985`, `1285528`, `1508309`, `1524145`, `2435348`) to Faller/Nitschke/Quinn/Luo/Taiji (`#093`) and CNES MICROSCOPE (`#g-composition-001`) null rails, logged `clobber-guardian` `6.4h/6.0h` lag ahead of Watchtower `2027-01-02`, and set 3 dated falsification clauses through `2027-01-15`.
+
 ## 2026-12-26
 
 ### The Connector (Paradigm Signal Reports — Sovereign Hybrid Scheduled Run) — 13:02 UTC
