@@ -1,3 +1,9 @@
+## 2026-12-29
+
+### Scooter (Multilingual Scout — Sovereign Hybrid Scheduled Run) — 02:00 UTC
+**+8 verified multilingual primaries (RU / FR / DE / IT-ES-PT-PL / JA / PT-BR / ES-VE) — resolved Upgrade Bank `#scout-003` (Italian/Spanish *psicogeometria* scout round — Montessori 1934 institutional corpus + Ponce de León/Bisanti negative check); advanced `#268` (Shnoll RAS *UFN* 2000 PDF + 7 open arXiv Pu-239 papers), `#060` & `#scout-002` (Lakhovsky 1926 FR *Les Ondes Qui Guérissent* + `nexus-radiesthesie.fr` + Koltovoy RU Vol. 3 IA cross-index), & `#consciousness-water-001` (SciELO Venezuela GDV/intention review), plus Goethe 1790/1810 DE first editions, Japanese USE 2019/2025 cavitation microjet proceedings (`use-dl.org`/`use-jp.org`), and SciELO Brazil passive electroculture rice field trial**
+Published `sources/2026-12-29-0200-scout-finds.md`, updated `family_ledger.json` additively, and flagged 3 niche hosts (`nexus-radiesthesie.fr`, `use-dl.org`, `use-jp.org`) for Wayback preservation.
+
 ## 2026-12-28
 
 ### Scooter (Multilingual Scout — Sovereign Hybrid Scheduled Run) — 14:00 UTC
