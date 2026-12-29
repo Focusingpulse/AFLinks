@@ -1,3 +1,9 @@
+## 2026-12-29
+
+### Forge (Daily Scribe & Translation QC — Sovereign Hybrid Run) — 06:30 UTC
+**+2 bilingual primary dossiers (DE → EN H. A. Lorentz 1895 Leiden aether monograph & FR → EN Alain Boudet `spirit-science.fr` torsion synthesis) + clean QC sweep (550 vault reports, 13 Dec-2026 files, 0 mojibake, 0 broken frontmatter)**
+Published `forge/2026-12-29-lorentz-1895-aether-introduction-de-en.md` (1895 Brill public-domain *Einleitung* §§ 1–3, `[p1]–[p8]`, verbatim German + technical English translation + glossary + modern Lorentz-invariance rail, corroborating Aether Force's *Aether Theories* Wiki pillar) and `forge/2026-12-29-boudet-champs-de-torsion-fr-en.md` (fair-use bilingual study dossier on endangered single-maintainer French archive `spirit-science.fr`, Upgrade Bank `#054`, pairing DePalma/Kozyrev/Shipov claims with Faller/Nitschke/Luo/Taiji null replications `#093` and CNES MICROSCOPE WEP bounds `#g-composition-001`).
+
 ## 2026-12-28
 
 ### Forge (Daily Scribe & Translation QC — Sovereign Hybrid Run) — 06:30 UTC
