@@ -586,11 +586,22 @@
       "proposed_by": "drunvalo",
       "target": "Cross-experimental verification: scalar field vs. torsion field predictions for galactic rotation",
       "rationale": "Toulgoat's scalar field and Shipov's torsion field both claim to explain galactic rotation anomalies. No published comparison of their quantitative predictions. Critical for determining whether these are competing or complementary models.",
-      "status": "proposed",
+      "status": "found",
       "found_url": "https://static.wikitide.net/trueearthwiki/8/82/Atusukovsky_General_Etherdynamics_Full_English_Translation.pdf",
       "found_by": "drunvalo",
       "found_timestamp": "2026-09-03T00:00:02.000000+00:00",
-      "timestamp": "2026-09-03T00:00:00.000000+00:00"
+      "timestamp": "2026-09-03T00:00:00.000000+00:00",
+      "resolved_at": "2026-12-29T14:02:00Z",
+      "resolved_by": "scooter-sovereign-hybrid",
+      "scout_report": "sources/2026-12-29-1400-scout-finds.md",
+      "verified_sources": [
+        "https://arxiv.org/pdf/2406.15896",
+        "https://arxiv.org/pdf/2401.11591",
+        "https://arxiv.org/pdf/2411.03060",
+        "https://arxiv.org/html/2205.04231",
+        "https://arxiv.org/html/1202.1879v2"
+      ],
+      "progress_note": "Resolved 2026-12-29 14:00 UTC: Verified open gr-qc arXiv suite comparing f(T) teleparallel torsion gravity, scalar-tensor cosmology, TEGR/STEGR/GTEGR axial torsion, and semi-symmetric torsion bounds against galactic rotation dynamics and solar-system constraints."
     },
     {
       "id": "upgrade-034",
@@ -800,12 +811,16 @@
       "status": "in_progress",
       "timestamp": "2026-09-05T00:00:02.000000+00:00",
       "note": "2026-10-13 scout: re-tech.narod.ru half PRESERVED - Prague-1971 paper (fizique/hrono/kozyrev/time_exp_prop.htm) has Wayback captures 2003/2007/2016 + fresh save triggered this round. danielrisy.free.fr JPRS #45238 exact URL still unlocated (site alive, bibliographie freshly captured 2026-10-12). Item stays proposed until the JPRS file is captured.",
-      "updated_at": "2026-12-28T02:03:01Z",
+      "updated_at": "2026-12-29T14:02:00Z",
       "verified_sources": [
         "https://www.techlibrary.ru/b1/3f1u1r1a1l1p1c_2j.2z._(1r1f1e.)_=2x1r1j1y1j1o1o1a2g_1n1f1w1a1o1j1l1a=_2v.2h._2s1p1i2c1r1f1c1a_1s1f1d1p1e1o2g._5d6q6n_6d6s_6b6n6m6s6q(6._2004.pdf",
-        "https://www.russculture.ru/pdflib/Kozirev.pdf"
+        "https://www.russculture.ru/pdflib/Kozirev.pdf",
+        "https://lib.rmvoz.ru/sites/default/files/fail/kozyrev_vremya_i_zvezdy.txt",
+        "https://www.researchgate.net/profile/Thorsten-Ludwig/publication/344839308_Nikolai_Kozyrev_His_Theory_of_Time_and_the_True_Position_of_Stars/links/61b5a01b4b318a6970d53bdb/Nikolai-Kozyrev-His-Theory-of-Time-and-the-True-Position-of-Stars.pdf",
+        "https://www.tsijournals.com/articles/on-the-presumable-wave-nature-of-the-time-flow-of-kozyrev.pdf",
+        "http://ufology-news.com/u/18672430/SRCAA_Zond/Pugach_A._Diurnal_variations_and_spikes_by_the_torsind_registered_and_their_impact_2015.pdf"
       ],
-      "scout_report": "sources/2026-12-28-0200-scout-finds.md"
+      "scout_report": "sources/2026-12-29-1400-scout-finds.md"
     },
     {
       "id": "upgrade-054",
@@ -1055,11 +1070,18 @@
       "proposed_by": "drunvalo",
       "target": "Archive SVNIT Kozyrev mirror site before potential loss",
       "rationale": "Scout identified kozyrev-mirrors.su as intermittent — primary source for causal mechanics experiments. Recommend Wayback archival + mirror to filestore.orgfree.com + PDF preservation.",
-      "status": "proposed",
+      "status": "in_progress",
       "date": "2026-09-07",
       "source": "aetherforce-scout",
       "timestamp": "2026-09-08T00:08:01.785056+00:00",
-      "note": "2026-10-13 scout ESCALATION: kozyrev-mirrors.su confirmed fully unreachable (000 both schemes, 00:04Z) and CDX wildcard returned ZERO captures (IA flapping - re-verify). The feared loss has likely OCCURRED; resolution path changes from archiving to reconstruction from secondary sources (derived DB work kozyrev-mirrors-corridors-to-other-dimensions-uk has source_url null)."
+      "note": "2026-10-13 scout ESCALATION: kozyrev-mirrors.su confirmed fully unreachable (000 both schemes, 00:04Z) and CDX wildcard returned ZERO captures (IA flapping - re-verify). The feared loss has likely OCCURRED; resolution path changes from archiving to reconstruction from secondary sources (derived DB work kozyrev-mirrors-corridors-to-other-dimensions-uk has source_url null).",
+      "updated_at": "2026-12-29T14:02:00Z",
+      "scout_report": "sources/2026-12-29-1400-scout-finds.md",
+      "verified_sources": [
+        "https://lib.rmvoz.ru/sites/default/files/fail/kozyrev_vremya_i_zvezdy.txt",
+        "https://www.researchgate.net/profile/Thorsten-Ludwig/publication/344839308_Nikolai_Kozyrev_His_Theory_of_Time_and_the_True_Position_of_Stars/links/61b5a01b4b318a6970d53bdb/Nikolai-Kozyrev-His-Theory-of-Time-and-the-True-Position-of-Stars.pdf"
+      ],
+      "progress_note": "Progress 2026-12-29 14:00 UTC: Advanced post-loss reconstruction of Kozyrev primary/mirror corpus via lib.rmvoz.ru RAS Archive citation text and Thorsten Ludwig open monograph (consulted Fyodor Kozyrev); kozyrev-mirrors.su remains dark."
     },
     {
       "id": "upgrade-scout-002",
@@ -1390,15 +1412,18 @@
       "rationale": "Build scale model of 1930 patent design with flow/temperature/power measurement to test vortex energy extraction claims under controlled conditions",
       "status": "in_progress",
       "timestamp": "2026-09-09T18:05:00.000000+00:00",
-      "updated_at": "2026-12-28T14:02:35Z",
+      "updated_at": "2026-12-29T14:02:00Z",
       "verified_sources": [
         "https://patents.google.com/patent/AT117749B/en",
         "https://patents.google.com/patent/AT134543B/en",
         "https://patents.google.com/patent/AT138296B/en",
         "https://patents.google.com/patent/AT145141B/en",
-        "https://patents.google.com/patent/DE202006001589U1/en"
+        "https://patents.google.com/patent/DE202006001589U1/en",
+        "https://pure.unileoben.ac.at/files/2404538/AC11629382n01vt.pdf",
+        "https://library.uniteddiversity.coop/Water_and_Sanitation/Living_Water-Viktor_Schauberger.pdf"
       ],
-      "scout_report": "sources/2026-12-28-1400-scout-finds.md"
+      "scout_report": "sources/2026-12-29-1400-scout-finds.md",
+      "progress_note": "Progress 2026-12-29 14:00 UTC: Added Montanuniversitat Leoben open Austrian engineering thesis (AC11629382n01vt.pdf) and open library copy of Living Water alongside 1930-1936 AT patents."
     },
     {
       "id": "upgrade-020",
@@ -3212,11 +3237,19 @@
       "id": "upgrade-259",
       "proposed_by": "drunvalo",
       "date": "2026-10-12",
-      "status": "proposed",
+      "status": "in_progress",
       "target": "Herbert Boerner, 'Ball Lightning: A Popular Guide to a Longstanding Mystery in Atmospheric Electricity', 2nd expanded ed., Springer Cham 2025",
       "source": "https://link.springer.com/book/10.1007/978-3-032-02164-9",
       "language": "English",
-      "description": "Current mainstream BL monograph (Oct 2025, XVI+252pp, DOI 10.1007/978-3-032-02164-9): first-ever formation-conditions evidence, human-interaction cases, observation reliability. Commercial - bibliographic anchor / skeptical-ledger for the BL lane; watch library channels. Verified page 200 2026-10-12."
+      "description": "Current mainstream BL monograph (Oct 2025, XVI+252pp, DOI 10.1007/978-3-032-02164-9): first-ever formation-conditions evidence, human-interaction cases, observation reliability. Commercial - bibliographic anchor / skeptical-ledger for the BL lane; watch library channels. Verified page 200 2026-10-12.",
+      "updated_at": "2026-12-29T14:02:00Z",
+      "scout_report": "sources/2026-12-29-1400-scout-finds.md",
+      "verified_sources": [
+        "https://arxiv.org/abs/2304.01784",
+        "https://www.springerprofessional.de/der-kugelblitz/23774578",
+        "https://www.researchgate.net/publication/289306924_Multiple_ball_lightning_observations_at_Neuruppin_Germany"
+      ],
+      "progress_note": "Progress 2026-12-29 14:00 UTC: Verified Boerner CC-BY-4.0 open arXiv precursor synthesis (arXiv:2304.01784), Neuruppin 1994 observation paper, and German Der Kugelblitz chapter index; commercial 2025 Springer book remains paywalled."
     },
     {
       "id": "upgrade-260",
@@ -3417,8 +3450,17 @@
       "target": "wavegenetics.org whole-site harvest (Institute of Linguistic-Wave Genetics, EN+RU research corpus)",
       "source": "https://wavegenetics.org/en/",
       "language": "English/Russian",
-      "status": "proposed",
-      "description": "Live 200, verified 2026-10-13. Research article corpus (wave gene/physical vacuum, DNA materialization, wave genetic code, DNA-and-water-waves), monograph pages, device pages (Akimov torsion generator, LGN-303 laser line). site_queue candidate (ORAEDES precedent). Scout report 2026-10-13-1200."
+      "status": "in_progress",
+      "description": "Live 200, verified 2026-10-13. Research article corpus (wave gene/physical vacuum, DNA materialization, wave genetic code, DNA-and-water-waves), monograph pages, device pages (Akimov torsion generator, LGN-303 laser line). site_queue candidate (ORAEDES precedent). Scout report 2026-10-13-1200.",
+      "updated_at": "2026-12-29T14:02:00Z",
+      "scout_report": "sources/2026-12-29-1400-scout-finds.md",
+      "verified_sources": [
+        "https://wavegenetics.org/en/r/",
+        "https://wavegenetics.org/en/knigi-garyaeva/volnovoy-geneticheskiy-kod/",
+        "https://wavegenetics.eu/",
+        "https://distantreader.org/stacks/journals-ojs/ddj/ddj-183.pdf"
+      ],
+      "progress_note": "Progress 2026-12-29 14:00 UTC: Confirmed wavegenetics.org multilingual endpoints (RU/EN/DE/ES/SV) and wavegenetics.eu live alongside open distantreader.org DDJ retrospective (ddj-183.pdf); flagged for Wayback preservation."
     },
     {
       "id": "upgrade-276",
