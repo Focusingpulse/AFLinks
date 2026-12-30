@@ -1,14 +1,14 @@
 {
   "schema_version": 2,
   "architecture": "sovereign-hybrid",
-  "generated_at": "2026-12-30T02:01:54Z",
-  "input_head": "df35765f6 2026-12-29 19:56:11 +0000",
-  "tracked_files": 126808,
+  "generated_at": "2026-12-30T02:03:43Z",
+  "input_head": "1b26b4aec 2026-12-29 19:02:30 -0700",
+  "tracked_files": 126809,
   "summary": {
     "total_lanes": 24,
     "active_configured": 14,
-    "live": 13,
-    "aging": 1,
+    "live": 14,
+    "aging": 0,
     "stale": 0,
     "paused": 9,
     "completed": 1,
@@ -24,7 +24,7 @@
     "pages_translated": 16595,
     "declassified": 249,
     "paradigm_lenses_docs": 131518,
-    "paradigm_lenses_generated_at": "2026-12-29T19:56:09Z",
+    "paradigm_lenses_generated_at": "2026-12-30T02:03:42Z",
     "briefings_count": 190,
     "newest_briefing_date": "2026-12-30"
   },
@@ -47,11 +47,11 @@
         "fleet/heartbeat-status.json"
       ],
       "mission": "Zero-cost mechanical backbone — rebuilds the Fleet HUD, Paradigm Map, Evidence Trails, Entity Graph, AI Pack, and 6-Step Release Gate with 40k-file safety checks.",
-      "last_run": "2026-12-29T19:55:47Z",
+      "last_run": "2026-12-30T02:03:17Z",
       "last_status": "ok",
-      "last_summary": "Sovereign Hybrid Heartbeat (schedule, run 52601239242) — rebuilt fleet_hud, paradigm_lenses, briefings, Aetherforce Evidence Trails, Archive Graph v2, Curated Recall, and AI Retrieval Pack.",
+      "last_summary": "Sovereign Hybrid Heartbeat (push, run 52659475855) — rebuilt fleet_hud, paradigm_lenses, briefings, Aetherforce Evidence Trails, Archive Graph v2, Curated Recall, and AI Retrieval Pack.",
       "health": "live",
-      "age_hours": 6.1
+      "age_hours": 0.0
     },
     {
       "member": "clobber-guardian",
@@ -68,11 +68,11 @@
         "main (restore-only on mass-deletion alarm)"
       ],
       "mission": "Inspects every commit's root tree via API without checkout — auto-restores main and raises an alarm if site files are ever mass-deleted.",
-      "last_run": "2026-12-29T14:03:02Z",
+      "last_run": "2026-12-30T02:02:42Z",
       "last_status": "ok",
-      "last_summary": "Clobber Guardian run #52536799616 (push) completed with conclusion=success; root tree intact.",
-      "health": "aging",
-      "age_hours": 12.0
+      "last_summary": "Clobber Guardian run #52659475762 (push) completed with conclusion=success; root tree intact.",
+      "health": "live",
+      "age_hours": 0.0
     },
     {
       "member": "aetherforce-companion-sync",
@@ -228,7 +228,7 @@
       "last_status": "ok",
       "last_summary": "Wave 2 Sovereign Hybrid activation verified: PR #1 merged to main, Clobber Guardian passed, Vault Heartbeat + Link Sentinel GitHub Actions armed, 9 active lanes green, 0 overdue, 126,753+ tracked files intact, publish boundary clean. Weekly synthesis Issue 6 armed for Fridays 16:00 UTC.",
       "health": "live",
-      "age_hours": 93.3
+      "age_hours": 93.4
     },
     {
       "member": "legal-watch",
@@ -249,7 +249,7 @@
       "last_status": "ok",
       "last_summary": "Wave 2 custodian armed (paired with Watchtower Fridays 16:00 UTC). Verified provenance notices on inaugural Wave 2 Scout & Paradigm reports; ready for weekly scientific-research copyright & fair-use horizon scans.",
       "health": "live",
-      "age_hours": 93.3
+      "age_hours": 93.4
     },
     {
       "member": "takedown-watch",
@@ -270,7 +270,7 @@
       "last_status": "ok",
       "last_summary": "Wave 2 boundary custodian armed (Fridays 16:00 UTC). Verified public/private publish boundary clean (0 unauthorized full-text mirrors; third-party provenance notices present on all new Wave 2 source links).",
       "health": "live",
-      "age_hours": 93.3
+      "age_hours": 93.4
     },
     {
       "member": "drunvalo",
@@ -423,7 +423,7 @@
       "last_status": "ok",
       "last_summary": "74 finds total (first recorded) | 12 finds across es/fr/pt-BR/ro/fi in 2 files: SPIRO structured-water Wi-Fi-RF GDV study, Schauberger implosion design thesis, Theron water-memory protocol, Acfas dowsing trial, 2 Brazilian radiesthesia pieces, 4 Romanian inforenergetics items, 2 Finnish counter-inte",
       "health": "paused",
-      "age_hours": 1793.7
+      "age_hours": 1793.8
     },
     {
       "member": "translation-curator",
@@ -509,7 +509,7 @@
       "last_status": "ok",
       "last_summary": "+25 patents since last run 5->30 | 24 new patents indexed: US20260167359A1 photonic propulsion, US20260072053A1 Poynting-vortex gravity modification, US20260085669A1 thrust+reverse-rotation, US12722807 electron-momentum propulsion, WO2026022486 H2 plasma reactor, US20260159382 H2 from humid air, US2",
       "health": "paused",
-      "age_hours": 1820.8
+      "age_hours": 1820.9
     },
     {
       "member": "wizard",
