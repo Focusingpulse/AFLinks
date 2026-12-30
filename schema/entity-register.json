@@ -2,7 +2,7 @@
   "schema_version": 1,
   "protocol": "stayfound-identity-architecture-v1",
   "base_url": "https://focusingpulse.github.io/AFLinks/",
-  "updated_at": "2026-12-26T05:20:00Z",
+  "updated_at": "2026-12-30T16:05:58Z",
   "governance": {
     "principle": "Map the entity architecture first, then mark it up. Full Organization/DataCatalog core lives on index.html; interior pages emit lean Page Overlays referencing approved @ids only.",
     "privacy_rule": "Zero private phone numbers or private street addresses in public schema or agent discovery manifests.",
@@ -14,7 +14,10 @@
       "@type": "Organization",
       "fact_owner": "Focusingpulse (Vault Maintainer)",
       "name": "Aetherforce Knowledge Vault",
-      "alternateName": ["AFLinks", "Aetherforce Living Library"],
+      "alternateName": [
+        "AFLinks",
+        "Aetherforce Living Library"
+      ],
       "url": "https://focusingpulse.github.io/AFLinks/",
       "logo": "https://focusingpulse.github.io/AFLinks/favicon.svg",
       "description": "Open, sovereign, primary-source research archive preserving frontier-science patents, foreign-language translations, concept graphs, and empirical replication protocols.",
@@ -37,8 +40,12 @@
       "name": "Aetherforce Knowledge Vault",
       "url": "https://focusingpulse.github.io/AFLinks/",
       "inLanguage": "en",
-      "publisher": { "@id": "https://focusingpulse.github.io/AFLinks/#organization" },
-      "about": { "@id": "https://focusingpulse.github.io/AFLinks/#aetherforce" },
+      "publisher": {
+        "@id": "https://focusingpulse.github.io/AFLinks/#organization"
+      },
+      "about": {
+        "@id": "https://focusingpulse.github.io/AFLinks/#aetherforce"
+      },
       "potentialAction": {
         "@type": "SearchAction",
         "target": {
@@ -54,14 +61,24 @@
       "fact_owner": "Focusingpulse / Vault Heartbeat",
       "name": "Aetherforce Knowledge Vault Primary-Source Archive",
       "url": "https://focusingpulse.github.io/AFLinks/",
-      "description": "Searchable open archive of 131,518+ cataloged primary-source documents, 3,079 patents, 2,062 researchers, 938 translations, 249 declassified records, 181 fleet briefings, and 288 Replication Yard records.",
+      "description": "Searchable open archive of 131,717+ cataloged primary-source documents, 3,085 patents, 2,062 researchers, 944 translations, 249 declassified records, 191 fleet briefings, and 288 Replication Yard records.",
       "isAccessibleForFree": true,
-      "publisher": { "@id": "https://focusingpulse.github.io/AFLinks/#organization" },
+      "publisher": {
+        "@id": "https://focusingpulse.github.io/AFLinks/#organization"
+      },
       "dataset": [
-        { "@id": "https://focusingpulse.github.io/AFLinks/#dataset-corpus" },
-        { "@id": "https://focusingpulse.github.io/AFLinks/#dataset-graph" },
-        { "@id": "https://focusingpulse.github.io/AFLinks/#dataset-evidence" },
-        { "@id": "https://focusingpulse.github.io/AFLinks/#dataset-death-certs" }
+        {
+          "@id": "https://focusingpulse.github.io/AFLinks/#dataset-corpus"
+        },
+        {
+          "@id": "https://focusingpulse.github.io/AFLinks/#dataset-graph"
+        },
+        {
+          "@id": "https://focusingpulse.github.io/AFLinks/#dataset-evidence"
+        },
+        {
+          "@id": "https://focusingpulse.github.io/AFLinks/#dataset-death-certs"
+        }
       ]
     },
     "dataset-corpus": {
@@ -69,11 +86,15 @@
       "@type": "Dataset",
       "fact_owner": "Vault Heartbeat / stats.json",
       "name": "Aetherforce Primary-Source Document Corpus",
-      "description": "Sharded metadata, full-text previews, and L2 concept tags across 131,518 primary-source alternative and frontier-science documents.",
+      "description": "Sharded metadata, full-text previews, and L2 concept tags across 131,717 primary-source alternative and frontier-science documents.",
       "url": "https://focusingpulse.github.io/AFLinks/index.html",
       "isAccessibleForFree": true,
-      "includedInDataCatalog": { "@id": "https://focusingpulse.github.io/AFLinks/#catalog" },
-      "creator": { "@id": "https://focusingpulse.github.io/AFLinks/#organization" },
+      "includedInDataCatalog": {
+        "@id": "https://focusingpulse.github.io/AFLinks/#catalog"
+      },
+      "creator": {
+        "@id": "https://focusingpulse.github.io/AFLinks/#organization"
+      },
       "distribution": [
         {
           "@type": "DataDownload",
@@ -92,11 +113,15 @@
       "@type": "Dataset",
       "fact_owner": "build_archive_graph.py",
       "name": "Aetherforce Concept-Lineage Entity Graph (v2)",
-      "description": "Typed knowledge graph linking 4,324+ researchers, concepts, curated works, Fleet Briefings, Wrong-Turn Death Certificates, and empirical critics across 9,309+ verified edges.",
+      "description": "Typed knowledge graph linking 4,339+ researchers, concepts, curated works, Fleet Briefings, Wrong-Turn Death Certificates, and empirical critics across 9,356+ verified edges.",
       "url": "https://focusingpulse.github.io/AFLinks/graph.html",
       "isAccessibleForFree": true,
-      "includedInDataCatalog": { "@id": "https://focusingpulse.github.io/AFLinks/#catalog" },
-      "creator": { "@id": "https://focusingpulse.github.io/AFLinks/#organization" },
+      "includedInDataCatalog": {
+        "@id": "https://focusingpulse.github.io/AFLinks/#catalog"
+      },
+      "creator": {
+        "@id": "https://focusingpulse.github.io/AFLinks/#organization"
+      },
       "distribution": [
         {
           "@type": "DataDownload",
@@ -115,12 +140,18 @@
       "@type": "Dataset",
       "fact_owner": "build_aetherforce_evidence.py",
       "name": "Aetherforce Validation & Evidence Trails",
-      "description": "Empirical cross-mapping between 550 Aetherforce posts, 10 cross-cutting Paradigm Lenses over 131,518 documents, 1,127 curated works, and 700 researchers, highlighting High-Conviction Anchors and Unexplored Veins.",
+      "description": "Empirical cross-mapping between 550 Aetherforce posts, 10 cross-cutting Paradigm Lenses over 131,717 documents, 1,127 curated works, and 700 researchers, highlighting High-Conviction Anchors and Unexplored Veins.",
       "url": "https://focusingpulse.github.io/AFLinks/library.html#evidenceSection",
       "isAccessibleForFree": true,
-      "includedInDataCatalog": { "@id": "https://focusingpulse.github.io/AFLinks/#catalog" },
-      "creator": { "@id": "https://focusingpulse.github.io/AFLinks/#organization" },
-      "about": { "@id": "https://focusingpulse.github.io/AFLinks/#aetherforce" },
+      "includedInDataCatalog": {
+        "@id": "https://focusingpulse.github.io/AFLinks/#catalog"
+      },
+      "creator": {
+        "@id": "https://focusingpulse.github.io/AFLinks/#organization"
+      },
+      "about": {
+        "@id": "https://focusingpulse.github.io/AFLinks/#aetherforce"
+      },
       "distribution": [
         {
           "@type": "DataDownload",
@@ -142,8 +173,12 @@
       "description": "Structured historical lineage audits pairing frontier claims with documented empirical critics (CONTRADICTS edges) and modern bench Re-Try-Now test protocols.",
       "url": "https://focusingpulse.github.io/AFLinks/library.html#deathCertSection",
       "isAccessibleForFree": true,
-      "includedInDataCatalog": { "@id": "https://focusingpulse.github.io/AFLinks/#catalog" },
-      "creator": { "@id": "https://focusingpulse.github.io/AFLinks/#organization" },
+      "includedInDataCatalog": {
+        "@id": "https://focusingpulse.github.io/AFLinks/#catalog"
+      },
+      "creator": {
+        "@id": "https://focusingpulse.github.io/AFLinks/#organization"
+      },
       "distribution": [
         {
           "@type": "DataDownload",
