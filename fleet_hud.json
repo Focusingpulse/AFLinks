@@ -1,9 +1,9 @@
 {
   "schema_version": 2,
   "architecture": "sovereign-hybrid",
-  "generated_at": "2026-12-30T06:32:34Z",
-  "input_head": "430de8add 2026-12-30 06:15:46 +0000",
-  "tracked_files": 126809,
+  "generated_at": "2026-12-30T06:34:14Z",
+  "input_head": "bcc03de8c 2026-12-29 23:33:11 -0700",
+  "tracked_files": 126811,
   "summary": {
     "total_lanes": 24,
     "active_configured": 14,
@@ -24,7 +24,7 @@
     "pages_translated": 16595,
     "declassified": 249,
     "paradigm_lenses_docs": 131518,
-    "paradigm_lenses_generated_at": "2026-12-30T06:15:44Z",
+    "paradigm_lenses_generated_at": "2026-12-30T06:34:13Z",
     "briefings_count": 190,
     "newest_briefing_date": "2026-12-30"
   },
@@ -47,11 +47,11 @@
         "fleet/heartbeat-status.json"
       ],
       "mission": "Zero-cost mechanical backbone — rebuilds the Fleet HUD, Paradigm Map, Evidence Trails, Entity Graph, AI Pack, and 6-Step Release Gate with 40k-file safety checks.",
-      "last_run": "2026-12-30T06:15:21Z",
+      "last_run": "2026-12-30T06:33:54Z",
       "last_status": "ok",
-      "last_summary": "Sovereign Hybrid Heartbeat (schedule, run 52693024430) — rebuilt fleet_hud, paradigm_lenses, briefings, Aetherforce Evidence Trails, Archive Graph v2, Curated Recall, and AI Retrieval Pack.",
+      "last_summary": "Sovereign Hybrid Heartbeat (push, run 52695556756) — rebuilt fleet_hud, paradigm_lenses, briefings, Aetherforce Evidence Trails, Archive Graph v2, Curated Recall, and AI Retrieval Pack.",
       "health": "live",
-      "age_hours": 0.3
+      "age_hours": 0.0
     },
     {
       "member": "clobber-guardian",
@@ -68,11 +68,11 @@
         "main (restore-only on mass-deletion alarm)"
       ],
       "mission": "Inspects every commit's root tree via API without checkout — auto-restores main and raises an alarm if site files are ever mass-deleted.",
-      "last_run": "2026-12-30T02:02:42Z",
+      "last_run": "2026-12-30T06:33:24Z",
       "last_status": "ok",
-      "last_summary": "Clobber Guardian run #52659475762 (push) completed with conclusion=success; root tree intact.",
+      "last_summary": "Clobber Guardian run #52695556754 (push) completed with conclusion=success; root tree intact.",
       "health": "live",
-      "age_hours": 4.5
+      "age_hours": 0.0
     },
     {
       "member": "aetherforce-companion-sync",
@@ -358,7 +358,7 @@
       "last_status": "ok",
       "last_summary": "sync: 131428 docs, feed rebuilt",
       "health": "paused",
-      "age_hours": 1788.0
+      "age_hours": 1788.1
     },
     {
       "member": "db-entity-extractor",
@@ -509,7 +509,7 @@
       "last_status": "ok",
       "last_summary": "+25 patents since last run 5->30 | 24 new patents indexed: US20260167359A1 photonic propulsion, US20260072053A1 Poynting-vortex gravity modification, US20260085669A1 thrust+reverse-rotation, US12722807 electron-momentum propulsion, WO2026022486 H2 plasma reactor, US20260159382 H2 from humid air, US2",
       "health": "paused",
-      "age_hours": 1825.3
+      "age_hours": 1825.4
     },
     {
       "member": "wizard",
