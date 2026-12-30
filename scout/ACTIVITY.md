@@ -1,3 +1,9 @@
+## 2026-12-30
+
+### Scooter (Multilingual Scout — Sovereign Hybrid Scheduled Run) — 02:00 UTC
+**+7 verified multilingual primaries (FR / BE / RU / DE / JA / EN) — resolved Upgrade Bank `#263` (Smirnov RAS *UFN* 1990 45-page ball-lightning corpus + Grigoriev/CyberLeninka 2025) & `#057` (emergent $E_8$ golden-ratio spin excitations in $\text{CoNb}_2\text{O}_6$ & $\text{BaCo}_2\text{V}_2\text{O}_8$ + `arXiv:1801.01369`); advanced `#038` (CERN ALPHA-g antimatter gravity test of Chardin Dirac–Milne), `#101` & `#scout-002` (Chaumery/de Bélizal *Essai de Radiesthésie Vibratoire* FR PDF + Ravatin *ARK'ALL*), & `#197` (Servranx IA/BnF records), plus Ernst Chladni 1787 public-domain nodal plates and Japanese J-STAGE ESR plasma-activated water & cavitation studies**
+Published `sources/2026-12-30-0200-scout-finds.md`, updated `family_ledger.json` additively, and flagged `amrm.fr` and `rexresearch1.com` for Wayback preservation.
+
 ## 2026-12-29
 
 ### Scooter (Multilingual Scout — Sovereign Hybrid Scheduled Run) — 14:00 UTC
