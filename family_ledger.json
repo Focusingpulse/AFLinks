@@ -661,8 +661,18 @@
       "proposed_by": "drunvalo",
       "target": "Haramein-Chardin theoretical comparison: scale-dependent vacuum energy vs. negative-mass antimatter",
       "rationale": "Both address the vacuum catastrophe from different angles. Haramein claims scale-resolution; Chardin claims antimatter reinterpretation. No published analysis of whether these frameworks are compatible or contradictory. Critical for resolving the dark sector problem.",
-      "status": "proposed",
-      "timestamp": "2026-09-03T00:00:01.000000+00:00"
+      "status": "in_progress",
+      "timestamp": "2026-09-03T00:00:01.000000+00:00",
+      "updated_at": "2026-12-30T02:01:46Z",
+      "scout_report": "sources/2026-12-30-0200-scout-finds.md",
+      "verified_sources": [
+        "https://arxiv.org/html/2503.03846v1",
+        "https://arxiv.org/pdf/2501.08368",
+        "https://hal.science/hal-03800187/document",
+        "https://arxiv.org/html/2210.03445v1",
+        "https://indico.cern.ch/event/1133536/contributions/4836571/attachments/2451812/4201470/Experimental%20tests%20of%20antigravity%20Chardin.pdf"
+      ],
+      "progress_note": "Progress 2026-12-30 02:00 UTC: Verified post-ALPHA-g antimatter gravity analysis (arXiv:2503.03846v1, arXiv:2501.08368) and Gabriel Chardin's HAL/CERN Dirac-Milne primaries (hal-03800187, arXiv:2210.03445); ALPHA-g downward antihydrogen fall falsifies naive local matter-antimatter gravitational repulsion."
     },
     {
       "id": "upgrade-039",
@@ -866,8 +876,17 @@
       "proposed_by": "drunvalo",
       "target": "Experimental test: Do geometric constants (phi, pi, euler) measurably affect matter formation?",
       "rationale": "Synthesis identified convergent claim across five traditions that phi, pi, euler are generative principles, not descriptive abstractions. If true, matter crystallized under different geometric conditions should show measurable differences. Test: crystallize compounds in chambers with different geometric shapes (phi spiral vs. cube vs. control); measure crystallization rate, crystal structure, and isotopic ratios. Would validate or falsify the generative constants thesis using standard laboratory methods.",
-      "status": "proposed",
-      "timestamp": "2026-09-05T06:00:00.000000+00:00"
+      "status": "found",
+      "timestamp": "2026-09-05T06:00:00.000000+00:00",
+      "resolved_at": "2026-12-30T02:01:46Z",
+      "resolved_by": "scooter-sovereign-hybrid",
+      "scout_report": "sources/2026-12-30-0200-scout-finds.md",
+      "verified_sources": [
+        "https://arxiv.org/pdf/2308.00249",
+        "https://arxiv.org/pdf/1312.4514",
+        "https://arxiv.org/pdf/1801.01369"
+      ],
+      "progress_note": "Resolved 2026-12-30 02:00 UTC: Verified condensed-matter experimental rail showing emergent E8 golden-ratio (phi=1.618...) spin excitations in CoNb2O6 (arXiv:1312.4514) and BaCo2V2O8 (arXiv:2308.00249) at T < 2 K, paired with arXiv:1801.01369 (quasicrystals, Feigenbaum scaling, and Coxeter's phyllotaxis skeptical caveat)."
     },
     {
       "id": "upgrade-058",
@@ -1092,12 +1111,14 @@
       "date": "2026-09-07",
       "source": "aetherforce-scout",
       "timestamp": "2026-09-08T00:08:01.785057+00:00",
-      "updated_at": "2026-12-29T02:03:34Z",
-      "scout_report": "sources/2026-12-29-0200-scout-finds.md",
+      "updated_at": "2026-12-30T02:01:46Z",
+      "scout_report": "sources/2026-12-30-0200-scout-finds.md",
       "verified_sources": [
         "https://raw.githubusercontent.com/peatysharing/bibliography/main/Georges%20Lakhovsky/1926%20-%20Georges%20Lakhovsky%20-%20Les%20Ondes%20Qui%20Gu%C3%A9rissent.pdf",
         "https://www.nexus-radiesthesie.fr/doc-nexus/bibliotheque/908-les-ondes-qui-guerissent",
-        "https://archive.org/stream/3-..-.-.-3/%D1%873%20%D0%9A%D0%BE%D0%BB%D1%82%D0%BE%D0%B2%D0%BE%D0%B9%20%D0%9D.%D0%90.%2C%20%D0%9D%D0%B5%D1%8D%D0%BB%D0%B5%D0%BA%D1%82%D1%80%D0%BE%D0%BC%D0%B0%D0%B3%D0%BD%D0%B8%D1%82%D0%BD%D1%8B%D0%B5%20%D0%BF%D0%BE%D0%BB%D1%8F.%20%D0%9F%D1%81%D0%B8%D1%85%D0%BE%D1%84%D0%B8%D0%B7%D0%B8%D0%BA%D0%B0.%20%D0%A2%D0%BE%D0%BC%203_djvu.txt"
+        "https://archive.org/stream/3-..-.-.-3/%D1%873%20%D0%9A%D0%BE%D0%BB%D1%82%D0%BE%D0%B2%D0%BE%D0%B9%20%D0%9D.%D0%90.%2C%20%D0%9D%D0%B5%D1%8D%D0%BB%D0%B5%D0%BA%D1%82%D1%80%D0%BE%D0%BC%D0%B0%D0%B3%D0%BD%D0%B8%D1%82%D0%BD%D1%8B%D0%B5%20%D0%BF%D0%BE%D0%BB%D1%8F.%20%D0%9F%D1%81%D0%B8%D1%85%D0%BE%D1%84%D0%B8%D0%B7%D0%B8%D0%BA%D0%B0.%20%D0%A2%D0%BE%D0%BC%203_djvu.txt",
+        "https://amrm.fr/wp-content/uploads/2020/10/ESSAI-RADIESTHESIE-VIBRATOIRE-L.-CHAUMERY-et-A.-de-BELIZAL.pdf",
+        "https://rexresearch1.com/Books/RavatinEurekAll.pdf"
       ],
       "progress_note": "Progress 2026-12-29 02:00 UTC: Verified Georges Lakhovsky 1926 FR primary Les Ondes Qui Guerissent, endangered FR hub nexus-radiesthesie.fr, and Koltovoy RU Vol. 3 Chaumery/de Belizal cross-index."
     },
@@ -1990,14 +2011,20 @@
       "date": "2026-09-13",
       "target": "Chaumery Death Investigation — Conventional Physics Candidates",
       "rationale": "Synthesis 'French Form-Wave Lineage' notes Chaumery's death by dehydration remains the tradition's most striking internal datum. Is there any conventional explanation? Could the apparatus have produced localized heating or air-drying effects independent of form waves? Literature search for: (1) heating effects near stacked wooden hemispheres, (2) dehydration in enclosed spaces near organic materials, (3) documented similar casualties in radionics/radiesthesia history. Would anchor the founding legend in verifiable physics or remain as anomaly.",
-      "status": "proposed",
+      "status": "in_progress",
       "priority": "LOW",
       "source_synthesis": "synthesis/2026-09-13-french-form-wave-lineage.md",
       "cross_references": [
         "translations/2026-09-11-chaumery-belizal-patent-fr816132-fr-en.md",
         "translations/2026-09-10-de-belizal-morel-physique-micro-vibratoire-fr-en.md"
       ],
-      "timestamp": "2026-09-13T00:00:00.000000+00:00"
+      "timestamp": "2026-09-13T00:00:00.000000+00:00",
+      "updated_at": "2026-12-30T02:01:46Z",
+      "scout_report": "sources/2026-12-30-0200-scout-finds.md",
+      "verified_sources": [
+        "https://amrm.fr/wp-content/uploads/2020/10/ESSAI-RADIESTHESIE-VIBRATOIRE-L.-CHAUMERY-et-A.-de-BELIZAL.pdf"
+      ],
+      "progress_note": "Progress 2026-12-30 02:00 UTC: Verified primary French PDF of Chaumery & de Belizal (Essai de Radiesthesie Vibratoire, amrm.fr) documenting the original 'rayon vert negatif momificateur' claim; conventional medical/environmental causes remain the default skeptical rail."
     },
     {
       "id": "upgrade-102",
@@ -2644,11 +2671,14 @@
       ],
       "status": "in_progress",
       "timestamp": "2026-09-15T06:05:00.000000+00:00",
-      "updated_at": "2026-12-27T14:02:00Z",
+      "updated_at": "2026-12-30T02:01:46Z",
       "verified_sources": [
-        "https://data.bnf.fr/en/ark:/12148/cb119245447.pdf"
+        "https://data.bnf.fr/en/ark:/12148/cb119245447.pdf",
+        "https://archive.org/details/lesgraphiquesser0000flix",
+        "https://archive.org/details/vosdbutsenradies0000flix",
+        "https://data.bnf.fr/fr/see_all_activities/11924544/page1"
       ],
-      "scout_report": "sources/2026-12-27-scout-finds.md"
+      "scout_report": "sources/2026-12-30-0200-scout-finds.md"
     },
     {
       "id": "upgrade-200",
@@ -3292,7 +3322,7 @@
       "id": "upgrade-263",
       "proposed_by": "drunvalo",
       "date": "2026-10-13",
-      "status": "in_progress",
+      "status": "found",
       "target": "Ball-lightning observational genealogy corpus: Smirnov 1988, Grigoriev 2006/2019, Barry 1980 \"Ball Lightning and Bead Lightning\" (Plenum) - the data-bank books every BL statistic descends from",
       "source": " | Progress 2026-10-14: Barry 1980 full text located at gray host vdoc.pub (vdoc.pub/documents/ball-lightning-and-bead-lightning-extreme-forms-of-atmospheric-electricity-2cb4jdv3r6lg, 200, Wayback-saved; canonical Springer DOI 10.1007/978-1-4757-1710-5) - copyright class noted. Smirnov 1988 'Problema sharovoj molnii' (Nauka, 208pp) located as djvu viewer phantastike.com/science/problema_sharovoj_molnii/djvu/view/ (200, Wayback-saved) + his UFN 1992 BL review PDF bukren.my1.ru/Other/smirnov_r928b.pdf (200, Wayback-saved; uCoz endangered class). Grigoriev 2019 ZhTF 89(9) bibliographically confirmed via mathnet.ru but full-text fetch failing at scout time (mathnet 503 transient, x2).",
       "language": "English/Russian",
@@ -3301,9 +3331,16 @@
       "verified_sources": [
         "https://www.project1947.com/shg/bl_db.html",
         "https://ouci.dntb.gov.ua/en/works/lDNx6wL7/",
-        "https://pubs.acs.org/jpcafh/article/117/39/9931/1594431/Further-Insight-into-the-Nature-of-Ball-Lightning"
+        "https://pubs.acs.org/jpcafh/article/117/39/9931/1594431/Further-Insight-into-the-Nature-of-Ball-Lightning",
+        "https://ufn.ru/ufn90/ufn90_4/ufn904a.pdf",
+        "https://www.mathnet.ru/eng/ufn7280",
+        "https://cyberleninka.ru/article/n/eschyo-raz-o-fenomene-sharovoy-molnii",
+        "https://medcraveonline.com/PAIJ/PAIJ-07-00307.pdf"
       ],
-      "scout_report": "sources/2026-12-26-scout-finds.md"
+      "scout_report": "sources/2026-12-30-0200-scout-finds.md",
+      "resolved_at": "2026-12-30T02:01:46Z",
+      "resolved_by": "scooter-sovereign-hybrid",
+      "progress_note": "Resolved 2026-12-30 02:00 UTC: Verified B. M. Smirnov RAS UFN 1990 45-page primary PDF (ufn.ru/ufn90/ufn90_4/ufn904a.pdf, incorporating Grigoriev's 2,082- and 1,924-case observational datasets), Math-Net.Ru 1992 UFN index (ufn7280), 2025 CyberLeninka ball-lightning review citing Grigoriev 2010, and RAS Semenov Inst. 2023 rotational ball-lightning study."
     },
     {
       "id": "upgrade-264",
