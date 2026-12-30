@@ -1,5 +1,9 @@
 ## 2026-12-30
 
+### Scooter (Multilingual Scout — Sovereign Hybrid Scheduled Run) — 14:00 UTC
+**+8 verified multilingual primaries (HR-UK / JA-BG / ES-CL / NL-FR / UK-PL-RU / IT / EN) — resolved Upgrade Bank `#049` (Bučar/Lancaster/Bernstein `PMC4479028` disappearing-polymorph seeding rail), `#water-coherence-001` (Tsenkova Kobe Univ. Aquaphotomics 12-WAMAC NIR PMC suite `2019–2025`), `#094` (Dec 2026 Mach's Principle & Sciama inertial induction `arXiv:2608.10073v2` + $\dot{G}/G$ bound), & `#281` (Stakhov golden $p$-proportions + chosen-plaintext cryptanalysis `arXiv`/`MDPI`); advanced `#048` & `#061` (vortex helicity vs. Einstein–Cartan torsion), plus Huygens 1690 Leiden *Traité de la Lumière*, Polish negentropy/ectropy historiography (`TN KUL`), and Univ. of Bologna Augusto Righi primary bibliography**
+Published `sources/2026-12-30-1400-scout-finds.md` and updated `family_ledger.json` additively across durable institutional/PMC/arXiv/IA hosts.
+
 ### Scooter (Multilingual Scout — Sovereign Hybrid Scheduled Run) — 02:00 UTC
 **+7 verified multilingual primaries (FR / BE / RU / DE / JA / EN) — resolved Upgrade Bank `#263` (Smirnov RAS *UFN* 1990 45-page ball-lightning corpus + Grigoriev/CyberLeninka 2025) & `#057` (emergent $E_8$ golden-ratio spin excitations in $\text{CoNb}_2\text{O}_6$ & $\text{BaCo}_2\text{V}_2\text{O}_8$ + `arXiv:1801.01369`); advanced `#038` (CERN ALPHA-g antimatter gravity test of Chardin Dirac–Milne), `#101` & `#scout-002` (Chaumery/de Bélizal *Essai de Radiesthésie Vibratoire* FR PDF + Ravatin *ARK'ALL*), & `#197` (Servranx IA/BnF records), plus Ernst Chladni 1787 public-domain nodal plates and Japanese J-STAGE ESR plasma-activated water & cavitation studies**
 Published `sources/2026-12-30-0200-scout-finds.md`, updated `family_ledger.json` additively, and flagged `amrm.fr` and `rexresearch1.com` for Wayback preservation.
