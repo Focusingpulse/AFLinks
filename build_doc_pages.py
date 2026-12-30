@@ -482,43 +482,50 @@ def main():
     if ipfs_pins:
         print(f"  loaded {len(ipfs_pins)} IPFS pins")
     all_flag = "--all" in sys.argv
+    incremental_flag = "--incremental" in sys.argv
     DOCS_DIR.mkdir(exist_ok=True)
-    write_css()
+    if not (DOCS_DIR / "style.css").is_file() or not incremental_flag:
+        write_css()
 
     n = 0
+    written = 0
     urls = []
     for doc in docs:
         pid = doc.get("content_preview")
         if not all_flag and not pid:
             continue
         out = DOCS_DIR / f"{int(doc['id']):08d}.html"
-        out.write_text(render_page(doc, bool(pid), dc_map, rg_guides, ipfs_pins), encoding="utf-8")
         urls.append("https://focusingpulse.github.io" + doc_url(doc["id"]))
         n += 1
-        if n % 5000 == 0:
-            print(f"  {n} pages...")
+        if incremental_flag and out.is_file():
+            continue
+        out.write_text(render_page(doc, bool(pid), dc_map, rg_guides, ipfs_pins), encoding="utf-8")
+        written += 1
+        if written % 5000 == 0:
+            print(f"  {written} pages written...")
 
-    # sitemap.xml
-    main_urls = [
-        "https://focusingpulse.github.io/AFLinks/",
-        "https://focusingpulse.github.io/AFLinks/library.html",
-        "https://focusingpulse.github.io/AFLinks/translations.html",
-        "https://focusingpulse.github.io/AFLinks/lens.html",
-        "https://focusingpulse.github.io/AFLinks/synthesis.html",
-        "https://focusingpulse.github.io/AFLinks/vault.html",
-        "https://focusingpulse.github.io/AFLinks/stats.json",
-    ]
-    with open(ROOT / "sitemap.xml", "w", encoding="utf-8") as f:
-        f.write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n')
-        for u in main_urls + urls:
-            f.write(f"  <url><loc>{esc(u)}</loc></url>\n")
-        f.write("</urlset>\n")
+    if not incremental_flag:
+        # sitemap.xml (full mode only; chunked sitemaps are managed by build_sitemaps.py)
+        main_urls = [
+            "https://focusingpulse.github.io/AFLinks/",
+            "https://focusingpulse.github.io/AFLinks/library.html",
+            "https://focusingpulse.github.io/AFLinks/translations.html",
+            "https://focusingpulse.github.io/AFLinks/lens.html",
+            "https://focusingpulse.github.io/AFLinks/synthesis.html",
+            "https://focusingpulse.github.io/AFLinks/vault.html",
+            "https://focusingpulse.github.io/AFLinks/stats.json",
+        ]
+        with open(ROOT / "sitemap.xml", "w", encoding="utf-8") as f:
+            f.write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n')
+            for u in main_urls + urls:
+                f.write(f"  <url><loc>{esc(u)}</loc></url>\n")
+            f.write("</urlset>\n")
 
-    # robots.txt
-    with open(ROOT / "robots.txt", "w", encoding="utf-8") as f:
-        f.write("User-agent: *\nAllow: /\nSitemap: https://focusingpulse.github.io/AFLinks/sitemap.xml\n")
+        # robots.txt
+        with open(ROOT / "robots.txt", "w", encoding="utf-8") as f:
+            f.write("User-agent: *\nAllow: /\nSitemap: https://focusingpulse.github.io/AFLinks/sitemap.xml\n")
 
-    print(f"done: {n} doc pages, {len(urls)} URLs in sitemap"
+    print(f"done: {written} written ({n} total previewed doc pages), {len(urls)} URLs"
           f" | unlinked lineage refs: {len(UNLINKED_REFS)}")
     if UNLINKED_REFS:
         # A non-zero count means a certificate cites something that is neither
