@@ -7,8 +7,8 @@
   "summary": {
     "total_lanes": 24,
     "active_configured": 14,
-    "live": 13,
-    "aging": 1,
+    "live": 14,
+    "aging": 0,
     "stale": 0,
     "paused": 9,
     "completed": 1,
@@ -47,9 +47,9 @@
         "fleet/heartbeat-status.json"
       ],
       "mission": "Zero-cost mechanical backbone — rebuilds the Fleet HUD, Paradigm Map, Evidence Trails, Entity Graph, AI Pack, and 6-Step Release Gate with 40k-file safety checks.",
-      "last_run": "2026-12-30T06:33:54Z",
+      "last_run": "2026-12-30T14:21:46Z",
       "last_status": "ok",
-      "last_summary": "Sovereign Hybrid Heartbeat (push, run 52695556756) — rebuilt fleet_hud, paradigm_lenses, briefings, Aetherforce Evidence Trails, Archive Graph v2, Curated Recall, and AI Retrieval Pack.",
+      "last_summary": "Sovereign Hybrid Heartbeat (schedule, run 52768834898) — rebuilt fleet_hud, paradigm_lenses, briefings, Aetherforce Evidence Trails, Archive Graph v2, Curated Recall, and AI Retrieval Pack.",
       "health": "live",
       "age_hours": 9.5
     },
@@ -68,7 +68,7 @@
         "main (restore-only on mass-deletion alarm)"
       ],
       "mission": "Inspects every commit's root tree via API without checkout — auto-restores main and raises an alarm if site files are ever mass-deleted.",
-      "last_run": "2026-12-30T06:33:24Z",
+      "last_run": "2026-12-30T14:02:58Z",
       "last_status": "ok",
       "last_summary": "Clobber Guardian run #52695556754 (push) completed with conclusion=success; root tree intact.",
       "health": "aging",
