@@ -1,3 +1,9 @@
+## 2026-12-30
+
+### Forge (Daily Scribe & Translation QC — Sovereign Hybrid Run) — 06:30 UTC
+**+2 bilingual primary dossiers & forensic QC audits (ES → EN Ernesto Bonilla 2008 SciELO Venezuela & PT → EN Budianto et al. 2026 SciELO Brazil passive electroculture) + clean QC sweep (555 vault reports, 18 Dec-2026 files, 0 mojibake, 0 broken frontmatter)**
+Published `forge/2026-12-30-bonilla-evidencias-poder-intencion-scielo-es-en.md` (SciELO Venezuela `S0535-51332008000400012`, advancing Upgrade Bank `#consciousness-water-001` with verbatim Spanish excerpts + forensic audit exposing McTaggart secondary-conduit reliance, $K_w(T)$/HVAC temperature-pH coupling in Tiller IIED, and 6-minute pre-window drift in Korotkov's Jan 18 2008 GDV water test) and `forge/2026-12-30-budianto-eletrocultura-arroz-scielo-pt-en.md` (*Braz. J. Biol.* 86, 2026, exposing 4 internal methodological defects: pre-treatment baseline CEC/fertility confound in Plot A, missing electroculture-only/dummy-pole control, treatment-letter & electrode-metal contradictions raising a Zn/Fe–Cu galvanic micronutrient cell confound in acidic `pH < 5` soil, and unedited proposal future tense).
+
 ## 2026-12-29
 
 ### Forge (Daily Scribe & Translation QC — Sovereign Hybrid Run) — 06:30 UTC
