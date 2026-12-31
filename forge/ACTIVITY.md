@@ -1,3 +1,9 @@
+## 2026-12-31
+
+### Forge (Daily Scribe & Translation QC — Sovereign Hybrid Run) — 06:30 UTC
+**+2 bilingual primary dossiers & forensic QC audits (DE/AT → EN Viktor Schauberger Austrian patents `AT117749B`/`AT134543B`/`AT138296B` & first IT → EN Augusto Righi Bologna electromagnetic optics / 1910 *Comete ed elettroni*) + clean QC sweep (494 vault reports, 22 Dec-2026 files, 0 mojibake, 0 broken frontmatter)**
+Published `forge/2026-12-31-schauberger-austrian-vortex-patents-at117749b-de-en.md` (public-domain Austrian hydraulic patents corroborating Upgrade Bank `#herbrand-002` & `#torsion-vortex-002`, reconstructing Google Patents' Claim 1 OCR corruption `9ie ko! 'Puller-` ← `die korkzieher-`, exposing the consequential `lebendige Kraft` = kinetic energy vs. *'living force'* mistranslation, and documenting the post-hoc `C02F1/005` CPC tag vs. 15 modern industrial citations) and `forge/2026-12-31-righi-italian-em-optics-halley-bologna-it-en.md` (first Italian Sovereign Forge dossier via Università di Bologna `AMS Tesi #26593` & Treccani, translating Righi's verbatim 1897 10 cm microwave diffraction passage and Donati/Secchi 1864–1871 astrophysics lineage alongside skeptical rails on superseded *raggi magnetici* and his 1919–1920 Michelson–Morley objection). Ingested both dossiers into the live vault index and counters.
+
 ## 2026-12-30
 
 ### Forge (Daily Scribe & Translation QC — Sovereign Hybrid Run) — 06:30 UTC
