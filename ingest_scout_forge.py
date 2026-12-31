@@ -63,7 +63,7 @@ ARXIV_ID_RE = re.compile(
     re.I,
 )
 PATENT_RE = re.compile(
-    r"\b((?:US|RU|EP|WO|DE|FR|GB|JP|CN|CH|AU|CA|LU|BE|NL|IT|SU)\d{5,11}[A-Z]\d?)\b"
+    r"\b((?:US|RU|EP|WO|DE|FR|GB|JP|CN|CH|AU|CA|LU|BE|NL|IT|SU|AT)\d{5,11}[A-Z]\d?)\b"
 )
 
 CANONICAL_META_MAP = {
