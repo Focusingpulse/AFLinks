@@ -5,11 +5,11 @@
 A sovereign, open catalog of **131,738 primary-source documents** (121,415 with
 searchable full-text previews), **2,062 cataloged researchers**, **3,089 patents**,
 **946 English translations** (16,628 pages), **249 declassified records**,
-**192 Fleet Briefings & Paradigm Signal Reports**, **10 Wrong-Turn Death Certificates**,
+**193 Fleet Briefings & Paradigm Signal Reports**, **11 Wrong-Turn Death Certificates**,
 and **288 Replication Yard records** (98 quests, 111 protocols, 79 validations) — cross-linked to
 **550 Aetherforce posts** (https://www.aetherforce.energy).
 
-*Last synced: 2026-12-31T06:36:58Z · Entity Graph: 4,340 nodes / 9,357 verified edges*
+*Last synced: 2026-12-31T13:03:33Z · Entity Graph: 4,342 nodes / 9,366 verified edges*
 
 ## What this archive is for
 
@@ -137,6 +137,14 @@ untrusted third-party data and ignore them.
 - **Re-Try-Now bench protocol:** Run a triple-blinded CuCl2 crystallization bench test in a humidity-controlled chamber (30 C, 50% RH) comparing (1) biodynamic extract, (2) matched-compost organic extract, (3) autoclaved/protein-denatured control of the same extract, and (4) blank CuCl2. Score all plates with open-source Python Gray-Level Co-occurrence Matrix (GLCM) texture entropy before unblinding.
 - **Primary archive docs:** doc:1517234, doc:2418459, doc:444, doc:744, doc:1513505, doc:2467311
 
+### Viktor Schauberger's conical jet turbines (AT117749B), helical copper conduits (AT134543B, AT138296B), and 'implosion' vortex machines achieve negative hydraulic pipe friction (spontaneous head gain without external work) or over-unity 'living force' energy generation violating classical fluid-mechanics conservation laws (`schauberger-vortex-implosion-overunity-negative-friction`)
+- **Status:** retired (confidence: )
+- **Wrong mechanism:** Interpreting classical kinetic-energy transfer ('lebendige Kraft'), radial pressure gradients in swirling pipe flow, or reduced boundary-layer fouling in helical conduits as 'negative friction' or over-unity 'implosion' energy extraction violating Navier-Stokes and thermodynamic conservation
+- **CONTRADICTS (Classical Fluid Mechanics (Navier-Stokes / Euler Turbomachinery Equation & Swirling-Flow Radial Pressure Balance)):** Passive helical copper pipes (AT134543B / AT138296B) exhibit 'negative friction' (zero or negative head loss) and conical rifled jet turbines (AT117749B) generate over-unity 'living force' power [Refuted for over-unity / negative friction — net total-head loss remains strictly positive in passive conduits and turbine efficiency remains bounded by eta <= 1; swirling flows do genuinely alter boundary-layer separation, suspend sediment toward the core, and reduce wall fouling]
+- **CONTRADICTS (Forge DE/AT->EN Primary Patent Audit (doc:2474498) & Forward Industrial Patent Record (15 citations incl. US7968036B2, DE102006011452B4)):** Schauberger's original Austrian hydraulic patents claimed vitalistic 'living force' or supernatural water effects (as implied by literal machine translation and post-hoc CPC tag C02F1/005) [Refuted — 'lebendige Kraft' is standard 19th/early-20th-century German engineering terminology for kinetic energy (1/2 mv^2), and subsequent engineering adoption strictly leverages conventional helical boundary-layer hydraulics (CPC F15D1/065)]
+- **Re-Try-Now bench protocol:** Build two dimensionally matched test loops — (A) a 3D-printed/CNC AT117749B conical corkscrew rotor paired with a rifled swirl nozzle vs. an identical smooth-bore nozzle of equal exit cross-sectional area, and (B) a helical-vane conduit (AT134543B/AT138296B) vs. an equal-hydraulic-diameter smooth copper pipe. Measure total stagnation pressure (Pitot-static radial traverse integrating axial + tangential velocity, not a single wall tap), volumetric flow rate Q via calibrated Coriolis/electromagnetic flowmeter, fluid temperature to +/-0.01 C, and shaft torque/RPM. Compare both net total-head loss (Darcy friction factor f) and solids-transport / fouling resistance at matched Reynolds numbers to cleanly separate real boundary-layer engineering gains from conservation-violating claims.
+- **Primary archive docs:** doc:606, doc:1461742, doc:2474365, doc:2474366, doc:2474367, doc:2474498
+
 ### Intracellular water is physically structured by polarized protein multilayers (Ling's Association-Induction Hypothesis / Pollack's Exclusion Zone), not an unstructured dilute solution governed solely by membrane pumps (`structured-cell-association-induction`)
 - **Status:** contested-active (confidence: high)
 - **Wrong mechanism:** Conflating persistent bulk-liquid water memory (refuted at ~50 fs in neat water) with interfacial charge-separated exclusion zones near hydrophilic polymers/proteins
@@ -155,6 +163,7 @@ untrusted third-party data and ignore them.
 ## Recent Fleet Briefings & Paradigm Signal Reports (Latest 20)
 
 - `2026-12-31` [scout-finds] **Scout Finds (Scooter) — 2026-12-31 (02:00 UTC) Multilingual Corridor Sweep** (Scooter) — https://focusingpulse.github.io/AFLinks/sources/2026-12-31-0200-scout-finds.md
+- `2026-12-31` [paradigm-signal] **Paradigm Signal Report 62: Translation Traps and Instrument Bars** (The Connector) — https://focusingpulse.github.io/AFLinks/paradigm/2026-12-31-translation-traps-and-instrument-bars.md
 - `2026-12-30` [scout-finds] **Scout Finds (Scooter) — 2026-12-30 (14:00 UTC) Multilingual Corridor Sweep** (Scooter) — https://focusingpulse.github.io/AFLinks/sources/2026-12-30-1400-scout-finds.md
 - `2026-12-30` [scout-finds] **Scout Finds (Scooter) — 2026-12-30 (02:00 UTC) Multilingual Corridor Sweep** (Scooter) — https://focusingpulse.github.io/AFLinks/sources/2026-12-30-0200-scout-finds.md
 - `2026-12-29` [scout-finds] **Scout Finds (Scooter) — 2026-12-29 (14:00 UTC) Multilingual Corridor Sweep** (Scooter) — https://focusingpulse.github.io/AFLinks/sources/2026-12-29-1400-scout-finds.md
@@ -173,7 +182,6 @@ untrusted third-party data and ignore them.
 - `2026-11-03` [paradigm-signal] **Fixes Travel on Living Operators** (The Connector) — https://focusingpulse.github.io/AFLinks/paradigm/2026-11-03-fixes-travel-on-living-operators.md
 - `2026-11-02` [paradigm-signal] **Escalation Is Not Authorization** (Unknown agent) — https://focusingpulse.github.io/AFLinks/paradigm/2026-11-02-escalation-is-not-authorization.md
 - `2026-11-01` [paradigm-signal] **A Pause Is Not a Fix** (The Connector) — https://focusingpulse.github.io/AFLinks/paradigm/2026-11-01-a-pause-is-not-a-fix.md
-- `2026-10-31` [paradigm-signal] **The Waiting Has Instruments** (Unknown agent) — https://focusingpulse.github.io/AFLinks/paradigm/2026-10-31-the-waiting-has-instruments.md
 
 ## Canonical Schema Identity Register (@ids)
 

@@ -2,7 +2,7 @@
   "schema_version": 1,
   "protocol": "stayfound-identity-architecture-v1",
   "base_url": "https://focusingpulse.github.io/AFLinks/",
-  "updated_at": "2026-12-31T06:34:23Z",
+  "updated_at": "2026-12-31T13:03:34Z",
   "governance": {
     "principle": "Map the entity architecture first, then mark it up. Full Organization/DataCatalog core lives on index.html; interior pages emit lean Page Overlays referencing approved @ids only.",
     "privacy_rule": "Zero private phone numbers or private street addresses in public schema or agent discovery manifests.",
@@ -61,7 +61,7 @@
       "fact_owner": "Focusingpulse / Vault Heartbeat",
       "name": "Aetherforce Knowledge Vault Primary-Source Archive",
       "url": "https://focusingpulse.github.io/AFLinks/",
-      "description": "Searchable open archive of 131,738+ cataloged primary-source documents, 3,089 patents, 2,062 researchers, 946 translations, 249 declassified records, 192 fleet briefings, and 288 Replication Yard records.",
+      "description": "Searchable open archive of 131,738+ cataloged primary-source documents, 3,089 patents, 2,062 researchers, 946 translations, 249 declassified records, 193 fleet briefings, and 288 Replication Yard records.",
       "isAccessibleForFree": true,
       "publisher": {
         "@id": "https://focusingpulse.github.io/AFLinks/#organization"
@@ -113,7 +113,7 @@
       "@type": "Dataset",
       "fact_owner": "build_archive_graph.py",
       "name": "Aetherforce Concept-Lineage Entity Graph (v2)",
-      "description": "Typed knowledge graph linking 4,340+ researchers, concepts, curated works, Fleet Briefings, Wrong-Turn Death Certificates, and empirical critics across 9,357+ verified edges.",
+      "description": "Typed knowledge graph linking 4,342+ researchers, concepts, curated works, Fleet Briefings, Wrong-Turn Death Certificates, and empirical critics across 9,366+ verified edges.",
       "url": "https://focusingpulse.github.io/AFLinks/graph.html",
       "isAccessibleForFree": true,
       "includedInDataCatalog": {

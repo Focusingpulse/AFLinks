@@ -1,0 +1,74 @@
+{
+  "schema": "wrong-turn-death-certificate-v1",
+  "slug": "schauberger-vortex-implosion-overunity-negative-friction",
+  "claim": "Viktor Schauberger's conical jet turbines (AT117749B), helical copper conduits (AT134543B, AT138296B), and 'implosion' vortex machines achieve negative hydraulic pipe friction (spontaneous head gain without external work) or over-unity 'living force' energy generation violating classical fluid-mechanics conservation laws",
+  "lineage": [
+    {
+      "date": "1926-1934",
+      "event": "Viktor Schauberger files and receives Austrian mechanical patents AT113487 (wild-brook flow regulation, 1929; doc:606), AT117749B (Strahlturbine / conical jet turbine, 1930; doc:2474365), AT134543B (Wasserführung in Rohren und Gerinnen, 1933; doc:2474366), and AT138296B (helical boundary-layer guide vanes, 1934; doc:2474367)",
+      "doc_id": "doc:2474365",
+      "notes": "Original German specifications are strictly mechanical hydraulic disclosures describing coaxial conical jet splitters, rifled nozzles, and internal swirl guide vanes; AT117749B uses standard German physics term 'lebendige Kraft' (vis viva = kinetic energy, 1/2 mv^2)"
+    },
+    {
+      "date": "1952",
+      "event": "Prof. Dr.-Ing. habil. Franz Pöpel conducts preliminary hydraulic tests of straight and double-spiral helicoid copper pipes at the Institute of Hygiene, Stuttgart University of Technology (doc:1461742)",
+      "doc_id": "doc:1461742",
+      "notes": "Secondary implosion literature later popularized Pöpel's preliminary head-loss curve anomalies as 'negative friction', overlooking pressure-tap placement errors in swirling flows, limited Reynolds-number coverage, and absence of independent peer-reviewed replication"
+    },
+    {
+      "date": "1971-2026",
+      "event": "Schauberger's helical conduit geometry (AT134543B) is cited by 15 mainstream industrial and medical fluid-dynamics patents (including Tayside Flow Technologies US7968036B2 and Flottweg SE DE102006011452B4) for boundary-layer swirl control and sediment centering, while Forge's 2026 DE/AT->EN forensic audit (doc:2474498) exposes the Google Patents OCR corruption ('9ie ko! Puller-') and the vitalistic mistranslation of 'lebendige Kraft' as 'living force'",
+      "doc_id": "doc:2474498",
+      "notes": "Cleanly splits the retired over-unity / negative-friction vitalist myth from the genuinely useful, conservation-bound helical boundary-layer engineering kernel"
+    }
+  ],
+  "status": "retired",
+  "cause_of_death": [
+    "mistranslation-of-lebendige-kraft-kinetic-energy-as-vitalistic-living-force",
+    "swirling-flow-static-pressure-tap-artifact-misread-as-negative-pipe-friction",
+    "conservation-of-energy-and-euler-turbine-momentum-limits",
+    "absence-of-replicated-calibrated-overunity-efficiency-above-unity"
+  ],
+  "wrong_mechanism": "Interpreting classical kinetic-energy transfer ('lebendige Kraft'), radial pressure gradients in swirling pipe flow, or reduced boundary-layer fouling in helical conduits as 'negative friction' or over-unity 'implosion' energy extraction violating Navier-Stokes and thermodynamic conservation",
+  "killed_by": [
+    "Standard Navier-Stokes / Darcy-Weisbach and Euler turbomachinery conservation laws establishing that passive internal rifling increases wetted wall area and cannot yield net hydraulic head gain (Delta P < 0) or turbine efficiency eta > 1 without external power input",
+    "Radial static-pressure gradient physics in swirling pipe flows (dp/dr = rho * v_theta^2 / r), explaining why wall-mounted manometer taps can show anomalous local readings relative to axial bulk stagnation pressure if swirl velocity is not integrated across the cross-section",
+    "Forge 2026 DE/AT->EN forensic translation audit of AT117749B / AT134543B / AT138296B (doc:2474498) confirming that Schauberger's own 1926-1934 patent claims describe classical impulse momentum transfer ('lebendige Kraft' = kinetic energy) and boundary-layer swirl control rather than supernatural or over-unity energy generation"
+  ],
+  "contradictions": [
+    {
+      "critic": "Classical Fluid Mechanics (Navier-Stokes / Euler Turbomachinery Equation & Swirling-Flow Radial Pressure Balance)",
+      "claim_challenged": "Passive helical copper pipes (AT134543B / AT138296B) exhibit 'negative friction' (zero or negative head loss) and conical rifled jet turbines (AT117749B) generate over-unity 'living force' power",
+      "verdict": "Refuted for over-unity / negative friction — net total-head loss remains strictly positive in passive conduits and turbine efficiency remains bounded by eta <= 1; swirling flows do genuinely alter boundary-layer separation, suspend sediment toward the core, and reduce wall fouling"
+    },
+    {
+      "critic": "Forge DE/AT->EN Primary Patent Audit (doc:2474498) & Forward Industrial Patent Record (15 citations incl. US7968036B2, DE102006011452B4)",
+      "claim_challenged": "Schauberger's original Austrian hydraulic patents claimed vitalistic 'living force' or supernatural water effects (as implied by literal machine translation and post-hoc CPC tag C02F1/005)",
+      "verdict": "Refuted — 'lebendige Kraft' is standard 19th/early-20th-century German engineering terminology for kinetic energy (1/2 mv^2), and subsequent engineering adoption strictly leverages conventional helical boundary-layer hydraulics (CPC F15D1/065)"
+    }
+  ],
+  "retry_now": "Build two dimensionally matched test loops — (A) a 3D-printed/CNC AT117749B conical corkscrew rotor paired with a rifled swirl nozzle vs. an identical smooth-bore nozzle of equal exit cross-sectional area, and (B) a helical-vane conduit (AT134543B/AT138296B) vs. an equal-hydraulic-diameter smooth copper pipe. Measure total stagnation pressure (Pitot-static radial traverse integrating axial + tangential velocity, not a single wall tap), volumetric flow rate Q via calibrated Coriolis/electromagnetic flowmeter, fluid temperature to +/-0.01 C, and shaft torque/RPM. Compare both net total-head loss (Darcy friction factor f) and solids-transport / fouling resistance at matched Reynolds numbers to cleanly separate real boundary-layer engineering gains from conservation-violating claims.",
+  "archive_works": [
+    "2026-10-08-strahlturbine-jet-turbine-at117749-schauberger-de",
+    "herbrand-anomaly-rheinfelden",
+    "schauberger-natural-flow-guidance-patent-analysis-harthun-de-en",
+    "schauberger-1951-luxembourg-patent-method-for-controlling-mo-de",
+    "2026-10-14-spiralrohre-system-e-neumann-schauberger-de",
+    "implosion-negentropy-principle"
+  ],
+  "archive_docs": [
+    606,
+    1461742,
+    2474365,
+    2474366,
+    2474367,
+    2474498
+  ],
+  "persons": [
+    "schauberger",
+    "popel",
+    "herbrand",
+    "walter-schauberger",
+    "alexandersson"
+  ]
+}

@@ -1,7 +1,7 @@
 {
   "schema": "death-certificates-index-v1",
-  "generated_at": "2026-12-31T06:36:58Z",
-  "count": 10,
+  "generated_at": "2026-12-31T13:03:33Z",
+  "count": 11,
   "certificates": [
     {
       "slug": "ball-lightning-gatchina-matsumoto-plasmoid-mechanism",
@@ -266,6 +266,41 @@
         2467311
       ],
       "file": "synthesis/death-certificates/pfeiffer-sensitive-crystallization-biodynamic-mechanism.json"
+    },
+    {
+      "slug": "schauberger-vortex-implosion-overunity-negative-friction",
+      "claim": "Viktor Schauberger's conical jet turbines (AT117749B), helical copper conduits (AT134543B, AT138296B), and 'implosion' vortex machines achieve negative hydraulic pipe friction (spontaneous head gain without external work) or over-unity 'living force' energy generation violating classical fluid-mechanics conservation laws",
+      "status": "retired",
+      "confidence": "",
+      "cause_of_death": [
+        "mistranslation-of-lebendige-kraft-kinetic-energy-as-vitalistic-living-force",
+        "swirling-flow-static-pressure-tap-artifact-misread-as-negative-pipe-friction",
+        "conservation-of-energy-and-euler-turbine-momentum-limits",
+        "absence-of-replicated-calibrated-overunity-efficiency-above-unity"
+      ],
+      "wrong_mechanism": "Interpreting classical kinetic-energy transfer ('lebendige Kraft'), radial pressure gradients in swirling pipe flow, or reduced boundary-layer fouling in helical conduits as 'negative friction' or over-unity 'implosion' energy extraction violating Navier-Stokes and thermodynamic conservation",
+      "retry_now": "Build two dimensionally matched test loops — (A) a 3D-printed/CNC AT117749B conical corkscrew rotor paired with a rifled swirl nozzle vs. an identical smooth-bore nozzle of equal exit cross-sectional area, and (B) a helical-vane conduit (AT134543B/AT138296B) vs. an equal-hydraulic-diameter smooth copper pipe. Measure total stagnation pressure (Pitot-static radial traverse integrating axial + tangential velocity, not a single wall tap), volumetric flow rate Q via calibrated Coriolis/electromagnetic flowmeter, fluid temperature to +/-0.01 C, and shaft torque/RPM. Compare both net total-head loss (Darcy friction factor f) and solids-transport / fouling resistance at matched Reynolds numbers to cleanly separate real boundary-layer engineering gains from conservation-violating claims.",
+      "contradictions": [
+        {
+          "critic": "Classical Fluid Mechanics (Navier-Stokes / Euler Turbomachinery Equation & Swirling-Flow Radial Pressure Balance)",
+          "claim_challenged": "Passive helical copper pipes (AT134543B / AT138296B) exhibit 'negative friction' (zero or negative head loss) and conical rifled jet turbines (AT117749B) generate over-unity 'living force' power",
+          "verdict": "Refuted for over-unity / negative friction — net total-head loss remains strictly positive in passive conduits and turbine efficiency remains bounded by eta <= 1; swirling flows do genuinely alter boundary-layer separation, suspend sediment toward the core, and reduce wall fouling"
+        },
+        {
+          "critic": "Forge DE/AT->EN Primary Patent Audit (doc:2474498) & Forward Industrial Patent Record (15 citations incl. US7968036B2, DE102006011452B4)",
+          "claim_challenged": "Schauberger's original Austrian hydraulic patents claimed vitalistic 'living force' or supernatural water effects (as implied by literal machine translation and post-hoc CPC tag C02F1/005)",
+          "verdict": "Refuted — 'lebendige Kraft' is standard 19th/early-20th-century German engineering terminology for kinetic energy (1/2 mv^2), and subsequent engineering adoption strictly leverages conventional helical boundary-layer hydraulics (CPC F15D1/065)"
+        }
+      ],
+      "archive_docs": [
+        606,
+        1461742,
+        2474365,
+        2474366,
+        2474367,
+        2474498
+      ],
+      "file": "synthesis/death-certificates/schauberger-vortex-implosion-overunity-negative-friction.json"
     },
     {
       "slug": "structured-cell-association-induction",
