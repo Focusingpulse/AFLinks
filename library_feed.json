@@ -1,14 +1,14 @@
 {
-  "generated_at": "2026-12-31T02:03:04Z",
+  "generated_at": "2026-12-31T06:33:20Z",
   "library": {
     "researchers": 2062,
     "researchers_cataloged": 2062,
-    "patents": 3085,
-    "categories": 168,
+    "patents": 3089,
+    "categories": 169,
     "meta_categories": 29,
-    "aflinks_docs": 131736,
-    "translations": 944,
-    "pages_translated": 16619,
+    "aflinks_docs": 131738,
+    "translations": 946,
+    "pages_translated": 16628,
     "declassified_finds": 249,
     "active_agents": 15,
     "book5_complete": true,
@@ -24,16 +24,16 @@
       "pages_translated_published": 16595
     },
     "bridges": 29,
-    "archive_entries": 131736,
+    "archive_entries": 131738,
     "meta_counts": {
       "Challenges to the Standard Model": 77435,
       "Biological & Morphogenetic Science": 1527,
-      "Plasma, Torsion & Cosmology": 832,
+      "Plasma, Torsion & Cosmology": 833,
       "Harmonics, Rhythms & Cycles": 513,
-      "Optics & Colour Therapy": 420,
+      "Optics & Colour Therapy": 421,
       "Transhumanism & Psychotronic Warfare": 625,
-      "Energy & Transportation": 2813,
-      "Aether, Light & Electricity": 1960,
+      "Energy & Transportation": 2814,
+      "Aether, Light & Electricity": 1961,
       "Material Sciences & Alchemy": 893,
       "Sacred & Projective Geometry": 317,
       "Water Structure & Memory": 952,
@@ -41,10 +41,10 @@
       "Regenerative Agriculture": 265,
       "Goethean & Anthroposophical Science": 143,
       "Radionics, Radiesthesia & Shape Power": 72,
-      "Alternative Energy Technologies": 65655,
-      "Patents & Inventions": 48598,
+      "Alternative Energy Technologies": 65656,
+      "Patents & Inventions": 48599,
       "Geopolitics & Hidden History": 39363,
-      "Electromagnetic Theory": 20663,
+      "Electromagnetic Theory": 20664,
       "Reference & Technical Data": 4879,
       "Media & Interviews": 4620,
       "Environment & Climate": 13750,
@@ -62,23 +62,58 @@
     "replication_dossiers": 111,
     "validations": 79,
     "counter_snapshot": {
-      "generated_at": "2026-12-31T02:03:04Z",
-      "archive_entries": 131736,
-      "aflinks_docs": 131736,
-      "translations": 944,
-      "pages_translated": 16619,
+      "generated_at": "2026-12-31T06:33:20Z",
+      "archive_entries": 131738,
+      "aflinks_docs": 131738,
+      "translations": 946,
+      "pages_translated": 16628,
       "declassified_finds": 249,
       "researchers": 2062,
-      "patents": 3085,
+      "patents": 3089,
       "active_agents": 15,
       "atsuyskovsky_books": 1,
       "radiesthesia_books": 0
     },
-    "sovereign_ingested_docs": 218,
-    "sovereign_forge_dossiers": 6,
-    "sovereign_forge_pages": 24
+    "sovereign_ingested_docs": 220,
+    "sovereign_forge_dossiers": 8,
+    "sovereign_forge_pages": 33
   },
   "latest_translations": [
+    {
+      "date": "2026-12-31",
+      "title": "Forge Bilingual Study Dossier: Viktor Schauberger Austrian Vortex & Jet-Turbine Patents AT117749B / AT134543B / AT138296B (1930–1934, DE/AT → EN)",
+      "domain": "Energy & Transportation",
+      "source_url": "https://patents.google.com/patent/AT117749B/en",
+      "language": "Austrian German",
+      "target_language": "English",
+      "file": "2026-12-31-schauberger-austrian-vortex-patents-at117749b-de-en.md",
+      "content_file": "forge/2026-12-31-schauberger-austrian-vortex-patents-at117749b-de-en.md",
+      "excerpt": "# Forge Bilingual Primary Study Dossier: Viktor Schauberger Austrian Patent Trio (`AT117749B`, `AT134543B`, `AT138296B`, 1930–1934)\n\n**Scribe / Forge Run:** Daily Translation & QC (`2026-12-31 06:30 UTC`)  \n**Source Language → Target:** Austrian German (`de`/`at`) → English (`en`)  \n**Primary Sources (Public Domain Austrian Patent Specifications):**\n- **AT117749B** — Viktor Schauberger, *Strahlturbine* (*Jet turbine*), filed `1926-12-21`, granted & published `1930-05-10`: htt",
+      "summary": "Viktor Schauberger's 1926–1934 Austrian hydraulic patents (AT117749B, AT134543B, AT138296B) form the primary mechanical foundation behind nearly a century of \"implosion,\" \"trout turbine,\" and \"negative pipe-friction\" discourse. Unlike later third-party esoteric retellings, the actual Austrian Patent Office specifications are compact, concrete, strictly mechanical hydraulic disclosures describing conical jet-splitting impulse rotors, helically rifled nozzle tubes, and boundary-layer guide vanes that impart swirling flow inside conduits. Crucially, reading the Austrian German text directly along",
+      "points": [
+        "CPC C02F1/005 Classification Artifact on AT117749B:: Automated patent classifiers tagged AT117749B simultaneously under Y02E10/20 (Hydro energy) and C02F1/005 (\"Systems or processes based on supernatural or anthroposophic principles, cosmic or terrestrial radi",
+        "Separating Real Boundary-Layer Hydraulics from Over-Unity Claims:: Helical internal vanes (AT134543B / AT138296B, cited by 15 subsequent engineering patents including US7968036B2 and Flottweg DE102006011452B4) genuinely alter pipe boundary-layer separation, su",
+        "Bench-Scale Replication Gate (#herbrand-002):: Any modern 3D-printed bench test of AT117749B must log inlet stagnation pressure ($P0$), volumetric flow rate ($Q$), shaft torque ($\\tau$), and RPM ($\\omega$) across both a rifled nozzle and an identical smooth-bo"
+      ]
+    },
+    {
+      "date": "2026-12-31",
+      "title": "Forge Bilingual Study Dossier: Augusto Righi & Italian Electromagnetic Astrophysics — 10 cm Microwave Optics and the 1910 Halley's Comet Debate (Università di Bologna / Treccani, IT → EN)",
+      "domain": "Aether, Light & Electricity",
+      "source_url": "https://amslaurea.unibo.it/id/eprint/26593/1/Tesi_Boni-Matteo.pdf",
+      "language": "Italian",
+      "target_language": "English",
+      "file": "2026-12-31-righi-italian-em-optics-halley-bologna-it-en.md",
+      "content_file": "forge/2026-12-31-righi-italian-em-optics-halley-bologna-it-en.md",
+      "excerpt": "# Forge Bilingual Primary Study Dossier: Augusto Righi & Italian Electromagnetic Astrophysics (`IT → EN`)\n\n**Scribe / Forge Run:** Daily Translation & QC (`2026-12-31 06:30 UTC`)  \n**Source Language → Target:** Italian (`it`) → English (`en`)  \n**Primary Verified Open Institutional Sources:**\n- **Matteo Boni** (Alma Mater Studiorum – Università di Bologna, Dipartimento di Fisica e Astronomia, Corso di Laurea magistrale in Astrofisica e Cosmologia, relatore Prof. Eugenio Berto",
+      "summary": "Augusto Righi (1850–1920) of the University of Bologna is one of the most consequential yet under-translated figures in the history of classical electromagnetism, early wireless optics, and plasma/cometary astrophysics. Mentor to Guglielmo Marconi and inventor of the four-sphere spark-gap microwave oscillator, Righi bridged Maxwell's equations and classical optics by shrinking Hertzian electromagnetic waves down to 10 cm and shorter (L'ottica delle oscillazioni elettriche, 1897), proving directly on a tabletop bench that radio waves exhibit optical reflection, refraction, interference, and pol",
+      "points": [
+        "Confirmed & Foundational Physics:: Righi's 10 cm microwave optics (L'ottica delle oscillazioni elettriche, 1897), his independent discovery of photoelectric discharge (\"Hallwachs–Righi effect\" / ombre elettriche), his work on ponderomotive forces and ion-magne",
+        "Superseded \"Magnetic Rays\" (raggi magnetici) Rail:: Righi's hypothesis that a magnetic field binds an electron and positive ion into a long-lived neutral \"planetary doublet\" (raggi magnetici) failed independent verification (e.g., More & Rieman 1912; later pla",
+        "1919–1920 Michelson–Morley Critique Rail:: In his final papers (1918–1920), Righi argued from classical Huygens-mirror reflection geometry that the Michelson–Morley interferometer should yield a null fringe shift even with a stationary aether. Subsequent mathe",
+        "Historic Precision Note on Treccani:: The Enciclopedia Italiana entry writes \"dal 1915 al 1921\" for Righi's relativity papers even though Righi died on June 8, 1920, because his final memoir and P. Cardani's memorial bibliography in Il Nuovo Cimento Vol. XXI a"
+      ]
+    },
     {
       "date": "2026-12-30",
       "title": "Forge Bilingual Study Dossier & Forensic QC Audit: Budianto et al. (2026, SciELO Brazil) — Passive Electroculture & Biochar Rice Field Trial (PT → EN)",
@@ -1448279,15 +1448314,15 @@
     "queue_url": "synthesis/quest-queue/"
   },
   "daily": {
-    "as_of": "2026-12-31T02:03:04Z",
+    "as_of": "2026-12-31T06:33:20Z",
     "baseline": "2026-09-17T23:09:07Z",
     "deltas": {
-      "docs": 60545,
-      "translations": 779,
-      "pages_translated": 13633,
+      "docs": 60547,
+      "translations": 781,
+      "pages_translated": 13642,
       "declassified": 187,
       "researchers": 924,
-      "patents": 242
+      "patents": 246
     }
   }
 }
