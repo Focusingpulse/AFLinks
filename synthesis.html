@@ -9,7 +9,7 @@
     <link href="https://fonts.googleapis.com/css2?family=Pirata+One&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="tokens.css">
     <link rel="icon" type="image/svg+xml" href="favicon.svg">
-    <meta name="description" content="Fleet Briefings — synthesis reports and what the Aetherforce Knowledge Vault crew is learning from 131,767 primary-source documents.">
+    <meta name="description" content="Fleet Briefings — synthesis reports and what the Aetherforce Knowledge Vault crew is learning from 131,797 primary-source documents.">
     <meta property="og:title" content="Aetherforce Knowledge Vault — Fleet Briefings">
     <meta property="og:description" content="What the fleet is learning — synthesis reports from the Aetherforce Knowledge Vault.">
     <meta property="og:type" content="website">
@@ -725,7 +725,7 @@
                 })
                 .catch(() => {});
             try {
-                const res = await fetch('./synthesis/synthesis_index.json?v=20261231140243');
+                const res = await fetch('./synthesis/synthesis_index.json?v=20270101020324');
                 if (!res.ok) throw new Error('HTTP ' + res.status);
                 synthEntries = await res.json();
                 // Sanity: only keep entries that look like reports
