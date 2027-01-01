@@ -1,8 +1,8 @@
 {
   "schema_version": 2,
   "architecture": "sovereign-hybrid",
-  "generated_at": "2027-01-01T02:06:59Z",
-  "input_head": "60b6cef16 2026-12-31 19:05:40 -0700",
+  "generated_at": "2027-01-01T06:48:51Z",
+  "input_head": "e1eca8394 2027-01-01 02:07:01 +0000",
   "tracked_files": 127151,
   "summary": {
     "total_lanes": 24,
@@ -24,7 +24,7 @@
     "pages_translated": 16628,
     "declassified": 249,
     "paradigm_lenses_docs": 131797,
-    "paradigm_lenses_generated_at": "2027-01-01T02:06:59Z",
+    "paradigm_lenses_generated_at": "2027-01-01T06:48:50Z",
     "briefings_count": 195,
     "newest_briefing_date": "2027-01-01"
   },
@@ -47,9 +47,9 @@
         "fleet/heartbeat-status.json"
       ],
       "mission": "Zero-cost mechanical backbone — rebuilds the Fleet HUD, Paradigm Map, Evidence Trails, Entity Graph, AI Pack, and 6-Step Release Gate with 40k-file safety checks.",
-      "last_run": "2027-01-01T02:06:37Z",
+      "last_run": "2027-01-01T06:48:31Z",
       "last_status": "ok",
-      "last_summary": "Sovereign Hybrid Heartbeat (push, run 53073425200) — rebuilt fleet_hud, paradigm_lenses, briefings, Aetherforce Evidence Trails, Archive Graph v2, Curated Recall, and AI Retrieval Pack.",
+      "last_summary": "Sovereign Hybrid Heartbeat (schedule, run 53102717010) — rebuilt fleet_hud, paradigm_lenses, briefings, Aetherforce Evidence Trails, Archive Graph v2, Curated Recall, and AI Retrieval Pack.",
       "health": "live",
       "age_hours": 0.0
     },
@@ -68,11 +68,11 @@
         "main (restore-only on mass-deletion alarm)"
       ],
       "mission": "Inspects every commit's root tree via API without checkout — auto-restores main and raises an alarm if site files are ever mass-deleted.",
-      "last_run": "2027-01-01T02:05:49Z",
+      "last_run": "2027-01-01T02:52:43Z",
       "last_status": "ok",
-      "last_summary": "Clobber Guardian run #53073425235 (push) completed with conclusion=success; root tree intact.",
+      "last_summary": "Clobber Guardian run #53078532747 (schedule) completed with conclusion=success; root tree intact.",
       "health": "live",
-      "age_hours": 0.0
+      "age_hours": 3.9
     },
     {
       "member": "aetherforce-companion-sync",
@@ -97,7 +97,7 @@
       "last_status": "ok",
       "last_summary": "Synced 550 live aetherforce.energy posts (154 cats, 2013-08-13..2026-12-24) · 129/129 outbound links verified.",
       "health": "live",
-      "age_hours": 37.7
+      "age_hours": 42.4
     },
     {
       "member": "link-audit",
@@ -119,7 +119,7 @@
       "last_status": "ok",
       "last_summary": "Wave 2 activation: weekly Link Integrity & Endangered Host Audit (.github/workflows/vault-link-audit.yml) armed for Sundays 03:30 UTC + manual dispatch.",
       "health": "live",
-      "age_hours": 141.4
+      "age_hours": 146.1
     },
     {
       "member": "endangered-radar",
@@ -141,7 +141,7 @@
       "last_status": "ok",
       "last_summary": "14/14 hosts alive · 0 degraded · 0 down · 12/14 Wayback snapshots verified",
       "health": "live",
-      "age_hours": 140.7
+      "age_hours": 145.4
     },
     {
       "member": "scout",
@@ -164,7 +164,7 @@
       "last_status": "ok",
       "last_summary": "Scheduled Multilingual Scout sweep (2027-01-01 02:00 UTC, RU/DE/FR/ES/PT-BR/ZH/SR/EN): +8 verified open-access finds (27 durable primary URLs incl. 6 public-domain US patents) resolving Upgrade Bank #200 (ITMO St. Petersburg / Laser Zentrum Hannover Great Pyramid RF multipole resonances JAP 2018), #047 (Nikola Tesla 1901 radiant-energy utilization patent trio US685957A/US685958A/US685955A), #137 (2023-2025 PMC helical/spiral vs. linear pipe flow Dean-vortex entropy generation & exergy suite), & ",
       "health": "live",
-      "age_hours": 0.1
+      "age_hours": 4.8
     },
     {
       "member": "paradigm",
@@ -186,7 +186,7 @@
       "last_status": "ok",
       "last_summary": "Series 62: Translation Traps and Instrument Bars (paradigm/2026-12-31-translation-traps-and-instrument-bars.md) + Wrong-Turn Death Certificate #11 (synthesis/death-certificates/schauberger-vortex-implosion-overunity-negative-friction.json). Synthesized Dec 29-31 multilingual Scout & Forge wave across the un-frozen 131,738-doc vault (Schauberger AT117749B/AT134543B/AT138296B + Popel 1952 Stuttgart doc:1461742 exposing 'lebendige Kraft' = kinetic energy vs. 'living force'; Tsenkova 12-WAMAC NIR Aq",
       "health": "live",
-      "age_hours": 13.1
+      "age_hours": 17.8
     },
     {
       "member": "translation-qc",
@@ -207,7 +207,7 @@
       "last_status": "ok",
       "last_summary": "Daily Scribe & Forge run (2026-12-31 06:30 UTC): published 2 bilingual primary study dossiers & forensic audits — (1) DE/AT->EN Viktor Schauberger public-domain Austrian patents AT117749B (Strahlturbine, 1930), AT134543B (1933), & AT138296B (1934) (forge/2026-12-31-schauberger-austrian-vortex-patents-at117749b-de-en.md, corroborating Upgrade Bank #herbrand-002/#torsion-vortex-002, correcting Google Patents OCR '9ie ko! Puller-' and exposing 'lebendige Kraft' = kinetic energy vs. 'living force' m",
       "health": "live",
-      "age_hours": 19.6
+      "age_hours": 24.3
     },
     {
       "member": "watchtower",
@@ -228,7 +228,7 @@
       "last_status": "ok",
       "last_summary": "Wave 2 Sovereign Hybrid activation verified: PR #1 merged to main, Clobber Guardian passed, Vault Heartbeat + Link Sentinel GitHub Actions armed, 9 active lanes green, 0 overdue, 126,753+ tracked files intact, publish boundary clean. Weekly synthesis Issue 6 armed for Fridays 16:00 UTC.",
       "health": "live",
-      "age_hours": 141.4
+      "age_hours": 146.1
     },
     {
       "member": "legal-watch",
@@ -249,7 +249,7 @@
       "last_status": "ok",
       "last_summary": "Wave 2 custodian armed (paired with Watchtower Fridays 16:00 UTC). Verified provenance notices on inaugural Wave 2 Scout & Paradigm reports; ready for weekly scientific-research copyright & fair-use horizon scans.",
       "health": "live",
-      "age_hours": 141.4
+      "age_hours": 146.1
     },
     {
       "member": "takedown-watch",
@@ -270,7 +270,7 @@
       "last_status": "ok",
       "last_summary": "Wave 2 boundary custodian armed (Fridays 16:00 UTC). Verified public/private publish boundary clean (0 unauthorized full-text mirrors; third-party provenance notices present on all new Wave 2 source links).",
       "health": "live",
-      "age_hours": 141.4
+      "age_hours": 146.1
     },
     {
       "member": "drunvalo",
@@ -293,7 +293,7 @@
       "last_status": "ok",
       "last_summary": "clean run; DB unchanged 1127/700; 0 folds",
       "health": "live",
-      "age_hours": 107.1
+      "age_hours": 111.8
     },
     {
       "member": "navigator",
@@ -314,7 +314,7 @@
       "last_status": "ok",
       "last_summary": "Field & Trajectory Digest Issue 33 published (navigator/2026-12-27-field-trajectory-digest.md) + Death Certificate #9 (Gatchina/Matsumoto plasmoids). Closed all Issue 32 instrument debts, verified Vault Heartbeat + Clobber Guardian solid green post-PR #11 (14/14 active lanes), and locked explicit falsification ceilings onto 3 Replication Yard tracks (Plasmoids, Food-Vitality Biophotonics/CuCl2, SPARC Dark-Sector Alternatives).",
       "health": "live",
-      "age_hours": 107.1
+      "age_hours": 111.8
     },
     {
       "member": "cure-8er",
@@ -335,7 +335,7 @@
       "last_status": "ok",
       "last_summary": "Sunday pass complete: bridged 21 weekly multilingual Scout primaries across 11 language corridors (DE/IT/FR/JA/ZH/RU/UK/SR/ES/PT/SL) into archive-graph.json v2 (9 Death Certificates, Gatchina/Matsumoto plasmoid cluster + Chardin Dirac-Milne + Popp/Musumeci biophotonics) and queued 5 newly flagged endangered mirrors for Wayback preservation.",
       "health": "live",
-      "age_hours": 107.1
+      "age_hours": 111.8
     },
     {
       "member": "aflinks",
@@ -358,7 +358,7 @@
       "last_status": "ok",
       "last_summary": "sync: 131428 docs, feed rebuilt",
       "health": "paused",
-      "age_hours": 1831.6
+      "age_hours": 1836.3
     },
     {
       "member": "db-entity-extractor",
@@ -381,7 +381,7 @@
       "last_status": "ok",
       "last_summary": "+10 people since last run 731->741 | added 10 persons, 14 works, 4 practical this run; 10 legacy researchers appended; gate ok | gear overdrive",
       "health": "paused",
-      "age_hours": 1849.9
+      "age_hours": 1854.6
     },
     {
       "member": "polyglot-scout-a",
@@ -402,7 +402,7 @@
       "last_status": "ok",
       "last_summary": "+2 finds since last run (71->73) | 10 finds pl/el/it/hu/en/ru/ar, gear overdrive",
       "health": "paused",
-      "age_hours": 1846.0
+      "age_hours": 1850.7
     },
     {
       "member": "polyglot-scout-b",
@@ -423,7 +423,7 @@
       "last_status": "ok",
       "last_summary": "74 finds total (first recorded) | 12 finds across es/fr/pt-BR/ro/fi in 2 files: SPIRO structured-water Wi-Fi-RF GDV study, Schauberger implosion design thesis, Theron water-memory protocol, Acfas dowsing trial, 2 Brazilian radiesthesia pieces, 4 Romanian inforenergetics items, 2 Finnish counter-inte",
       "health": "paused",
-      "age_hours": 1841.8
+      "age_hours": 1846.5
     },
     {
       "member": "translation-curator",
@@ -444,7 +444,7 @@
       "last_status": "ok",
       "last_summary": "+3 docs | 3 trinitas 0232 golden-section articles ru to EN, 12 chunks, all complete | backlog 297 | gear overdrive",
       "health": "paused",
-      "age_hours": 1832.3
+      "age_hours": 1837.0
     },
     {
       "member": "translation-sweeper",
@@ -465,7 +465,7 @@
       "last_status": "ok",
       "last_summary": "run total 26 chunks across 2 docs, both complete: Vasilenko Golden Kaleidoscope Part 5 and Part 8 | backlog 300 | gear overdrive",
       "health": "paused",
-      "age_hours": 1832.8
+      "age_hours": 1837.5
     },
     {
       "member": "archive-raid",
@@ -487,7 +487,7 @@
       "last_status": "ok",
       "last_summary": "-46 finds since last run (57->11) | metric note: prior 57 used a different basis; no archive-raid files deleted, 11 is correct CURR. 5 new finds: MERLib Mirror (endangered LENR/ZPE/electrogravitics site preservation tool+index), Crimson Hexagonal Archive Zenodo erasure 2026-06-19 (862 works/1817 DOI",
       "health": "paused",
-      "age_hours": 2131.0
+      "age_hours": 2135.7
     },
     {
       "member": "patent-watch",
@@ -509,7 +509,7 @@
       "last_status": "ok",
       "last_summary": "+25 patents since last run 5->30 | 24 new patents indexed: US20260167359A1 photonic propulsion, US20260072053A1 Poynting-vortex gravity modification, US20260085669A1 thrust+reverse-rotation, US12722807 electron-momentum propulsion, WO2026022486 H2 plasma reactor, US20260159382 H2 from humid air, US2",
       "health": "paused",
-      "age_hours": 1868.9
+      "age_hours": 1873.6
     },
     {
       "member": "wizard",
@@ -531,7 +531,7 @@
       "last_status": "ok",
       "last_summary": "deep-dive-morning overdrive: 7 Track A finds and 4 declassified finds filed this run; cumulative 59 deep-dive files and 248 declassified files; gear overdrive",
       "health": "paused",
-      "age_hours": 1835.0
+      "age_hours": 1839.7
     },
     {
       "member": "book5-translate",
